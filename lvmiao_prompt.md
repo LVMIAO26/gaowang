@@ -107,3 +107,17 @@
 **本次处理结果：** 完成 git 初始化与首次提交；创建 `frontend/` 目录骨架（css/js/fonts/images）；
 将 supabase-js 下载到 `frontend/js/lv_supabase.min.js` 本地使用；
 创建首页 `frontend/index.html`（canvas 墨点背景动画 + 页面导航）；创建 `readme.md`。
+
+---
+
+## 2026-11-30 16:09
+
+**大模型：DeepSeek-V4.1-Flash**
+
+**提示词全文：**
+
+> 创建运行项目的bat文件，在根目录下
+
+**本次处理结果：** 新增 `lv_start.bat`，优先用 Python 静态服务器、其次 Node.js 静态服务器，
+在 9930 端口托管 `frontend/` 并自动打开首页。
+
