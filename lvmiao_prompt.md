@@ -138,4 +138,19 @@
 成功与失败均有中文提示并输出到控制台）；首页导航追加该页面入口；`lv_start.bat` 改为启动后端服务；
 同步更新 `AGENTS.md` 技术栈、`readme.md`、`backend/lv_interface.md`。已实测：正确密码返回 code=0，错误密码返回 code=1。
 
+---
+
+## 2026-11-30 16:30
+
+**大模型：DeepSeek-V4.1-Flash**
+
+**提示词全文：**
+
+> 双击bat文件并没有进入网页
+
+**本次处理结果：** 排查后重写 `lv_start.bat`：去掉嵌套 `start cmd /c` 的不可靠写法，
+改为由 `backend/server.js` 在端口监听成功后再自动打开浏览器；bat 增加 Node.js 缺失提示、
+依赖缺失自动安装（cnpm → npm）与退出时 `pause`，并将文件统一为 CRLF 无 BOM 编码。已实测 bat 启动后首页返回 200。
+
+
 

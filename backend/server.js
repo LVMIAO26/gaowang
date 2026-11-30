@@ -37,10 +37,22 @@ lv_app.use(function (lv_err, req, res, next) {
 });
 
 lv_app.listen(lv_port, function () {
+  const lv_url = "http://localhost:" + lv_port + "/index.html";
   console.log("==============================================");
   console.log(" 传统非遗文化 · 吕淼 · 24001010930");
-  console.log(" 服务已启动：http://localhost:" + lv_port + "/index.html");
+  console.log(" 服务已启动：" + lv_url);
   console.log(" 静态目录：" + lv_frontend_dir);
   console.log(" 接口前缀：/api");
   console.log("==============================================");
+
+  /* 服务就绪后自动打开浏览器（仅 Windows） */
+  if (process.platform === "win32") {
+    const { exec } = require("child_process");
+    exec('start "" "' + lv_url + '"', function (lv_err) {
+      if (lv_err) {
+        console.error("[lv_server] 自动打开浏览器失败，请手动访问：" + lv_url);
+      }
+    });
+    console.log(" 已尝试自动打开浏览器，若未弹出请手动访问上面的地址");
+  }
 });
