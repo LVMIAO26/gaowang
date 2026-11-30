@@ -19,3 +19,6 @@ npm-debug.log*
 
 # Trae 临时截图目录
 .screenshots/
+
+# Trae 分享打包产物
+.trae-html-share-packages/
