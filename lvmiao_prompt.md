@@ -121,3 +121,21 @@
 **本次处理结果：** 新增 `lv_start.bat`，优先用 Python 静态服务器、其次 Node.js 静态服务器，
 在 9930 端口托管 `frontend/` 并自动打开首页。
 
+---
+
+## 2026-11-30 16:20
+
+**大模型：DeepSeek-V4.1-Flash**
+
+**提示词全文：**
+
+> （四）测试数据库链接
+> 创建database.html页面，输入用户名，密码，链接数据库，数据库使用mysql，成功和错误都有提示，默认用户名root，密码lvmiao。
+
+**本次处理结果：** 浏览器无法直连 MySQL，因此新增 `backend/`（Express + mysql2，MVC 结构，端口 9930，
+托管 frontend 并开放跨域），提供 `POST /api/lv_db_test` 连接测试接口；
+新增 `frontend/database.html` + `lv_database.css` + `lv_database.js`（默认账号 root/lvmiao，
+成功与失败均有中文提示并输出到控制台）；首页导航追加该页面入口；`lv_start.bat` 改为启动后端服务；
+同步更新 `AGENTS.md` 技术栈、`readme.md`、`backend/lv_interface.md`。已实测：正确密码返回 code=0，错误密码返回 code=1。
+
+

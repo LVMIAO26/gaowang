@@ -7,12 +7,17 @@
 ## 项目结构与技术栈
 
 - 前端：`frontend/` 目录
-  - 原生 HTML、CSS、JavaScript
+  - 原生 HTML、CSS、JavaScript，禁止使用第三方库、框架、CDN 链接（所需 CDN 资源一律下载到本地使用）
   - 目录结构：`frontend/` 下建 `css/`、`js/`、`fonts/`、`images/` 子目录；
     `fonts/` 存放 iconfont 图标文件（如果有）
-- 后台与数据库使用 supabase，所需 CDN 资源一律下载到本地使用
+- 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格，
+  所有接口以 `/api/` 为前缀，端口固定为 **9930**，
+  并以 `express.static` 托管 `frontend/` 目录，支持所有跨域访问
+- 后端依赖安装：优先 `cnpm i 包名`；失败或超时则使用 `npm i 包名`
+- 数据库：MySQL；凭据写入 `backend/.env`（`DB_USER`、`DB_PASSWORD`、`DB_HOST`、
+  `DB_PORT`、`DB_NAME`、`SERVER_PORT`），不得出现在后端代码或 AGENTS.md 中，`.env` 已在 `.gitignore` 中排除
+  （仅 `frontend/database.html` 连接测试页预填本地课程演示账号）
 - 每个表里有 20 条有意义的模拟数据
-- 所有修改的文件都在 `frontend/` 目录内，使用 supabase mcp
 
 ## 命名与注释
 

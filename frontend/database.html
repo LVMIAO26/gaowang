@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：数据库连接测试页（调用后端 /api/lv_db_test 测试 MySQL 连接）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接测试 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_database.css" />
+</head>
+<body>
+  <div class="lv_page">
+    <a class="lv_back" href="./index.html">← 返回首页</a>
+
+    <header class="lv_header">
+      <p class="lv_header__tag">数据库连接测试</p>
+      <h1 class="lv_header__title">MySQL 连接检测</h1>
+      <p class="lv_header__subtitle">输入数据库账号后点击“测试连接”，成功与失败都会给出提示</p>
+    </header>
+
+    <main class="lv_main">
+      <section class="lv_card">
+        <form id="lv_db_form" class="lv_form" autocomplete="off">
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_user">用户名</label>
+            <input class="lv_input" id="lv_user" name="lv_user" type="text" value="root" placeholder="请输入数据库用户名" />
+          </div>
+
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_password">密码</label>
+            <input class="lv_input" id="lv_password" name="lv_password" type="password" value="lvmiao" placeholder="请输入数据库密码" />
+          </div>
+
+          <div class="lv_field_row">
+            <div class="lv_field">
+              <label class="lv_field__label" for="lv_host">主机</label>
+              <input class="lv_input" id="lv_host" name="lv_host" type="text" value="127.0.0.1" placeholder="默认 127.0.0.1" />
+            </div>
+            <div class="lv_field lv_field--narrow">
+              <label class="lv_field__label" for="lv_port">端口</label>
+              <input class="lv_input" id="lv_port" name="lv_port" type="number" value="3306" min="1" max="65535" placeholder="默认 3306" />
+            </div>
+          </div>
+
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_database">数据库（可选）</label>
+            <input class="lv_input" id="lv_database" name="lv_database" type="text" value="" placeholder="不填则只测试账号是否可连接" />
+          </div>
+
+          <button class="lv_btn" id="lv_submit" type="submit">测试连接</button>
+        </form>
+
+        <div class="lv_result" id="lv_result" hidden>
+          <p class="lv_result__title" id="lv_result_title"></p>
+          <p class="lv_result__msg" id="lv_result_msg"></p>
+          <dl class="lv_result__detail" id="lv_result_detail"></dl>
+        </div>
+
+        <p class="lv_hint">提示：本页面需要后端服务处于运行状态（双击根目录 lv_start.bat 或执行 npm start）。</p>
+      </section>
+    </main>
+
+    <footer class="lv_footer">
+      <p>吕淼 · 24001010930 · 传统非遗文化</p>
+    </footer>
+  </div>
+
+  <script src="./js/lv_database.js"></script>
+</body>
+</html>
