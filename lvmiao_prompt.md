@@ -180,6 +180,22 @@
 首页与 database.html 均改为顶部导航栏（首页 / 数据库连接测试，含 active 状态），删除首页原位于正文的导航卡片区与 database.html 的返回按钮；
 首页底部说明改为 Node.js + Express + MySQL。已用浏览器验证：导航吸顶、跳转正常、无控制台错误，并更新记录文件。
 
+---
+
+## 2026-11-30 17:05
+
+**大模型：DeepSeek-V4.1-Flash**
+
+**提示词全文：**
+
+> 给我一些可做的页面推荐，然后告诉我需要的对应页面图标名称，我去图标库找，推荐的页面可以先加进项目不写具体内容
+
+**本次处理结果：** 新增 `frontend/js/lv_topbar.js`（统一维护 9 个导航项，支持 icon 字段填入 iconfont 类名）；
+index.html、database.html 改为使用公用导航；新增 10 个占位页面（categories / list / project_detail / inheritor /
+inheritor_detail / map / craft / news / message / about）与占位样式 `css/lv_stub.css`；首页页脚加入数据库连接测试入口。
+已用浏览器验证：导航跨页一致、当前页高亮正确、无 404 与控制台错误。
+
+
 
 
 
