@@ -42,6 +42,8 @@ body {
   display: block;
   z-index: 0;
   pointer-events: none;
+  /* 让墨晕像渗进宣纸里 */
+  mix-blend-mode: multiply;
 }
 
 /* ---------- 页面容器 ---------- */

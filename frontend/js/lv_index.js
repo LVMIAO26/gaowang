@@ -1,6 +1,6 @@
 /*
   姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  脚本说明：首页 canvas 背景动画（飘动的墨点与金线）+ 页面基础信息输出
+  脚本说明：首页 canvas 背景动画（宣纸上的墨韵晕染 + 金色浮尘）+ 页面基础信息输出
 */
 
 (function () {
@@ -16,33 +16,93 @@
   var lv_dpr = Math.min(window.devicePixelRatio || 1, 2);
   var lv_width = 0;
   var lv_height = 0;
-  var lv_dots = [];
+  var lv_blobs = [];
+  var lv_specks = [];
   var lv_raf_id = null;
-  var lv_last_time = 0;
+  var lv_start_time = 0;
 
-  var lv_colors = [
-    "rgba(179, 38, 30, ",
-    "rgba(201, 162, 39, ",
-    "rgba(90, 62, 44, "
-  ];
+  var lv_reduce_motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 根据画布面积决定粒子数量 */
-  function lv_getDotCount() {
-    var lv_area = lv_width * lv_height;
-    return Math.max(28, Math.min(90, Math.round(lv_area / 18000)));
+  /* ---------- 墨晕：预渲染成离屏画布，避免每帧重复创建渐变 ---------- */
+  function lv_make_blob(lv_radius, lv_rgb, lv_strength) {
+    var lv_size = Math.ceil(lv_radius * 2);
+    var lv_off = document.createElement("canvas");
+    lv_off.width = lv_size;
+    lv_off.height = lv_size;
+    var lv_g = lv_off.getContext("2d");
+
+    var lv_main = lv_g.createRadialGradient(lv_radius, lv_radius, 0, lv_radius, lv_radius, lv_radius);
+    lv_main.addColorStop(0, "rgba(" + lv_rgb + "," + (0.2 * lv_strength).toFixed(3) + ")");
+    lv_main.addColorStop(0.45, "rgba(" + lv_rgb + "," + (0.09 * lv_strength).toFixed(3) + ")");
+    lv_main.addColorStop(1, "rgba(" + lv_rgb + ",0)");
+    lv_g.fillStyle = lv_main;
+    lv_g.fillRect(0, 0, lv_size, lv_size);
+
+    /* 叠加两团偏移的小晕，让边缘不那么规整 */
+    for (var lv_i = 0; lv_i < 2; lv_i++) {
+      var lv_ox = lv_radius * (0.35 + Math.random() * 0.3) * (lv_i === 0 ? 1 : -1);
+      var lv_oy = lv_radius * (0.2 + Math.random() * 0.3);
+      var lv_r2 = lv_radius * (0.45 + Math.random() * 0.2);
+      var lv_sub = lv_g.createRadialGradient(
+        lv_radius + lv_ox, lv_radius + lv_oy, 0,
+        lv_radius + lv_ox, lv_radius + lv_oy, lv_r2
+      );
+      lv_sub.addColorStop(0, "rgba(" + lv_rgb + "," + (0.1 * lv_strength).toFixed(3) + ")");
+      lv_sub.addColorStop(1, "rgba(" + lv_rgb + ",0)");
+      lv_g.fillStyle = lv_sub;
+      lv_g.fillRect(0, 0, lv_size, lv_size);
+    }
+
+    return { lv_img: lv_off, lv_size: lv_size };
   }
 
-  function lv_createDot() {
-    return {
-      lv_x: Math.random() * lv_width,
-      lv_y: Math.random() * lv_height,
-      lv_r: 1 + Math.random() * 2.6,
-      lv_speed_y: 0.12 + Math.random() * 0.35,
-      lv_speed_x: (Math.random() - 0.5) * 0.18,
-      lv_alpha: 0.25 + Math.random() * 0.45,
-      lv_color: lv_colors[Math.floor(Math.random() * lv_colors.length)],
-      lv_phase: Math.random() * Math.PI * 2
-    };
+  /* ---------- 初始化墨晕与浮尘 ---------- */
+  function lv_build_scene() {
+    var lv_min_side = Math.min(lv_width, lv_height);
+    var lv_base_radius = Math.max(160, lv_min_side * 0.34);
+
+    /* 水墨为主：墨、青灰、赭石，朱红只做一点点暖色 */
+    var lv_palette = [
+      { lv_rgb: "43,29,22", lv_strength: 0.95 },
+      { lv_rgb: "70,92,102", lv_strength: 0.8 },
+      { lv_rgb: "43,29,22", lv_strength: 0.85 },
+      { lv_rgb: "140,110,72", lv_strength: 0.7 },
+      { lv_rgb: "179,38,30", lv_strength: 0.45 }
+    ];
+
+    lv_blobs = [];
+    for (var lv_i = 0; lv_i < lv_palette.length; lv_i++) {
+      var lv_radius = lv_base_radius * (0.75 + Math.random() * 0.55);
+      var lv_blob_img = lv_make_blob(lv_radius, lv_palette[lv_i].lv_rgb, lv_palette[lv_i].lv_strength);
+
+      lv_blobs.push({
+        lv_img: lv_blob_img.lv_img,
+        lv_size: lv_blob_img.lv_size,
+        lv_base_x: lv_width * (0.08 + Math.random() * 0.84),
+        lv_base_y: lv_height * (0.06 + Math.random() * 0.88),
+        lv_amp_x: 26 + Math.random() * 46,
+        lv_amp_y: 20 + Math.random() * 40,
+        lv_speed: 0.05 + Math.random() * 0.06,
+        lv_phase: Math.random() * Math.PI * 2,
+        lv_alpha: 0.5 + Math.random() * 0.3,
+        lv_breath: 0.04 + Math.random() * 0.05
+      });
+    }
+
+    lv_specks = [];
+    var lv_count = Math.max(18, Math.min(42, Math.round((lv_width * lv_height) / 42000)));
+    for (var lv_j = 0; lv_j < lv_count; lv_j++) {
+      lv_specks.push({
+        lv_x: Math.random() * lv_width,
+        lv_y: Math.random() * lv_height,
+        lv_r: 0.7 + Math.random() * 1.6,
+        lv_speed_y: 0.06 + Math.random() * 0.18,
+        lv_drift: (Math.random() - 0.5) * 0.12,
+        lv_alpha: 0.25 + Math.random() * 0.4,
+        lv_phase: Math.random() * Math.PI * 2,
+        lv_phase_speed: 0.008 + Math.random() * 0.014
+      });
+    }
   }
 
   function lv_resize() {
@@ -53,85 +113,69 @@
     lv_canvas.style.width = lv_width + "px";
     lv_canvas.style.height = lv_height + "px";
     lv_ctx.setTransform(lv_dpr, 0, 0, lv_dpr, 0, 0);
-
-    var lv_target = lv_getDotCount();
-    lv_dots = [];
-    for (var lv_i = 0; lv_i < lv_target; lv_i++) {
-      lv_dots.push(lv_createDot());
-    }
+    lv_build_scene();
     lv_drawFrame(0);
   }
 
-  /* 相邻粒子之间画淡金色连线 */
-  function lv_drawLinks() {
-    for (var lv_i = 0; lv_i < lv_dots.length; lv_i++) {
-      for (var lv_j = lv_i + 1; lv_j < lv_dots.length; lv_j++) {
-        var lv_dx = lv_dots[lv_i].lv_x - lv_dots[lv_j].lv_x;
-        var lv_dy = lv_dots[lv_i].lv_y - lv_dots[lv_j].lv_y;
-        var lv_dist = Math.sqrt(lv_dx * lv_dx + lv_dy * lv_dy);
-        if (lv_dist < 130) {
-          var lv_opacity = (1 - lv_dist / 130) * 0.16;
-          lv_ctx.beginPath();
-          lv_ctx.strokeStyle = "rgba(201, 162, 39, " + lv_opacity.toFixed(3) + ")";
-          lv_ctx.lineWidth = 1;
-          lv_ctx.moveTo(lv_dots[lv_i].lv_x, lv_dots[lv_i].lv_y);
-          lv_ctx.lineTo(lv_dots[lv_j].lv_x, lv_dots[lv_j].lv_y);
-          lv_ctx.stroke();
-        }
-      }
-    }
-  }
-
-  function lv_drawFrame(lv_delta) {
+  function lv_drawFrame(lv_time) {
     lv_ctx.clearRect(0, 0, lv_width, lv_height);
-    lv_drawLinks();
 
-    for (var lv_i = 0; lv_i < lv_dots.length; lv_i++) {
-      var lv_dot = lv_dots[lv_i];
+    /* 墨晕：缓慢漂移 + 呼吸缩放 */
+    for (var lv_i = 0; lv_i < lv_blobs.length; lv_i++) {
+      var lv_blob = lv_blobs[lv_i];
+      var lv_t = lv_time * lv_blob.lv_speed + lv_blob.lv_phase;
 
-      lv_dot.lv_phase += 0.008;
-      lv_dot.lv_y -= lv_dot.lv_speed_y * lv_delta;
-      lv_dot.lv_x += (lv_dot.lv_speed_x + Math.sin(lv_dot.lv_phase) * 0.14) * lv_delta;
+      var lv_x = lv_blob.lv_base_x + Math.sin(lv_t) * lv_blob.lv_amp_x;
+      var lv_y = lv_blob.lv_base_y + Math.cos(lv_t * 0.8) * lv_blob.lv_amp_y;
+      var lv_scale = 1 + Math.sin(lv_t * 0.9) * lv_blob.lv_breath;
+      var lv_draw_size = lv_blob.lv_size * lv_scale;
 
-      if (lv_dot.lv_y < -12) {
-        lv_dot.lv_y = lv_height + 12;
-        lv_dot.lv_x = Math.random() * lv_width;
-      }
-      if (lv_dot.lv_x < -12) {
-        lv_dot.lv_x = lv_width + 12;
-      } else if (lv_dot.lv_x > lv_width + 12) {
-        lv_dot.lv_x = -12;
-      }
-
-      var lv_glow = lv_ctx.createRadialGradient(
-        lv_dot.lv_x, lv_dot.lv_y, 0,
-        lv_dot.lv_x, lv_dot.lv_y, lv_dot.lv_r * 6
+      lv_ctx.globalAlpha = lv_blob.lv_alpha;
+      lv_ctx.drawImage(
+        lv_blob.lv_img,
+        lv_x - lv_draw_size / 2,
+        lv_y - lv_draw_size / 2,
+        lv_draw_size,
+        lv_draw_size
       );
-      lv_glow.addColorStop(0, lv_dot.lv_color + lv_dot.lv_alpha.toFixed(2) + ")");
-      lv_glow.addColorStop(1, lv_dot.lv_color + "0)");
+    }
+    lv_ctx.globalAlpha = 1;
 
-      lv_ctx.beginPath();
-      lv_ctx.fillStyle = lv_glow;
-      lv_ctx.arc(lv_dot.lv_x, lv_dot.lv_y, lv_dot.lv_r * 6, 0, Math.PI * 2);
-      lv_ctx.fill();
+    /* 金色浮尘：缓慢上浮、明暗呼吸 */
+    for (var lv_j = 0; lv_j < lv_specks.length; lv_j++) {
+      var lv_speck = lv_specks[lv_j];
+      lv_speck.lv_phase += lv_speck.lv_phase_speed;
+      lv_speck.lv_y -= lv_speck.lv_speed_y;
+      lv_speck.lv_x += lv_speck.lv_drift + Math.sin(lv_speck.lv_phase) * 0.1;
 
+      if (lv_speck.lv_y < -6) {
+        lv_speck.lv_y = lv_height + 6;
+        lv_speck.lv_x = Math.random() * lv_width;
+      }
+      if (lv_speck.lv_x < -6) {
+        lv_speck.lv_x = lv_width + 6;
+      } else if (lv_speck.lv_x > lv_width + 6) {
+        lv_speck.lv_x = -6;
+      }
+
+      var lv_alpha = lv_speck.lv_alpha * (0.55 + 0.45 * Math.sin(lv_speck.lv_phase * 2));
       lv_ctx.beginPath();
-      lv_ctx.fillStyle = lv_dot.lv_color + Math.min(1, lv_dot.lv_alpha + 0.25).toFixed(2) + ")";
-      lv_ctx.arc(lv_dot.lv_x, lv_dot.lv_y, lv_dot.lv_r, 0, Math.PI * 2);
+      lv_ctx.fillStyle = "rgba(201,162,39," + Math.max(0.05, lv_alpha).toFixed(3) + ")";
+      lv_ctx.arc(lv_speck.lv_x, lv_speck.lv_y, lv_speck.lv_r, 0, Math.PI * 2);
       lv_ctx.fill();
     }
   }
 
-  function lv_loop(lv_time) {
-    var lv_delta = lv_last_time ? Math.min((lv_time - lv_last_time) / 16.67, 3) : 1;
-    lv_last_time = lv_time;
-    lv_drawFrame(lv_delta);
+  function lv_loop(lv_now) {
+    if (!lv_start_time) {
+      lv_start_time = lv_now;
+    }
+    lv_drawFrame((lv_now - lv_start_time) / 1000);
     lv_raf_id = window.requestAnimationFrame(lv_loop);
   }
 
   function lv_start() {
     if (lv_raf_id === null) {
-      lv_last_time = 0;
       lv_raf_id = window.requestAnimationFrame(lv_loop);
     }
   }
@@ -142,8 +186,6 @@
       lv_raf_id = null;
     }
   }
-
-  var lv_reduce_motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   lv_resize();
 
@@ -161,7 +203,7 @@
       if (!lv_reduce_motion && lv_raf_id === null) {
         lv_start();
       }
-    }, 150);
+    }, 180);
   });
 
   document.addEventListener("visibilitychange", function () {
