@@ -8,12 +8,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>数据库连接测试 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_topbar.css" />
   <link rel="stylesheet" href="./css/lv_database.css" />
 </head>
 <body>
-  <div class="lv_page">
-    <a class="lv_back" href="./index.html">← 返回首页</a>
+  <!-- 顶部导航栏 -->
+  <header class="lv_topbar">
+    <div class="lv_topbar__inner">
+      <a class="lv_topbar__brand" href="./index.html">
+        <span class="lv_topbar__brand_title">传统非遗文化</span>
+        <span class="lv_topbar__brand_sub">吕淼 · 24001010930</span>
+      </a>
+      <nav aria-label="站点导航">
+        <ul class="lv_topbar__nav">
+          <li><a class="lv_topbar__link" href="./index.html">首页</a></li>
+          <li><a class="lv_topbar__link lv_topbar__link--active" href="./database.html">数据库连接测试</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <div class="lv_page">
     <header class="lv_header">
       <p class="lv_header__tag">数据库连接测试</p>
       <h1 class="lv_header__title">MySQL 连接检测</h1>

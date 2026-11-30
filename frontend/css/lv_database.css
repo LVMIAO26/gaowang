@@ -37,29 +37,11 @@ body {
 .lv_page {
   max-width: 860px;
   margin: 0 auto;
-  min-height: 100vh;
-  padding: 28px 24px 36px;
+  min-height: calc(100vh - 64px);
+  padding: 40px 24px 36px;
   display: flex;
   flex-direction: column;
   gap: 26px;
-}
-
-/* ---------- 返回 ---------- */
-.lv_back {
-  align-self: flex-start;
-  color: var(--lv_color_red_deep);
-  text-decoration: none;
-  font-size: 14px;
-  padding: 6px 14px;
-  border: 1px solid rgba(179, 38, 30, 0.3);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.lv_back:hover {
-  background: #fff;
-  transform: translateX(-3px);
 }
 
 /* ---------- 头部 ---------- */

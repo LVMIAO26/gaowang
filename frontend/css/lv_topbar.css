@@ -1,0 +1,115 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：全站顶部导航栏（宣纸毛玻璃 + 朱红高亮）
+*/
+
+.lv_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(255, 251, 242, 0.94) 0%, rgba(250, 243, 230, 0.82) 100%);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.4);
+  box-shadow: 0 6px 20px rgba(120, 84, 48, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.lv_topbar__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+}
+
+.lv_topbar__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.lv_topbar__brand_title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #8c1a14;
+}
+
+.lv_topbar__brand_sub {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #6f5c4c;
+}
+
+.lv_topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lv_topbar__link {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #8c1a14;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.lv_topbar__link:hover,
+.lv_topbar__link:focus-visible {
+  background: rgba(179, 38, 30, 0.08);
+  border-color: rgba(179, 38, 30, 0.28);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.lv_topbar__link--active {
+  color: #fffaf0;
+  background: linear-gradient(135deg, #b3261e 0%, #8c1a14 100%);
+  box-shadow: 0 6px 16px rgba(140, 26, 20, 0.22);
+}
+
+.lv_topbar__link--active:hover,
+.lv_topbar__link--active:focus-visible {
+  background: linear-gradient(135deg, #b3261e 0%, #8c1a14 100%);
+  border-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .lv_topbar__inner {
+    padding: 10px 16px;
+    justify-content: center;
+  }
+
+  .lv_topbar__brand_title {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .lv_topbar__brand_sub {
+    display: none;
+  }
+
+  .lv_topbar__link {
+    padding: 7px 14px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_topbar__link {
+    transition: none;
+  }
+}
