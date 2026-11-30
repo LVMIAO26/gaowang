@@ -55,16 +55,23 @@
 }
 
 .lv_topbar__link {
-  display: inline-block;
-  padding: 8px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: 15px;
-  letter-spacing: 2px;
+  font-size: 14px;
+  letter-spacing: 1px;
   color: #8c1a14;
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.lv_topbar__link .iconfont {
+  font-size: 16px;
+  line-height: 1;
 }
 
 .lv_topbar__link:hover,
@@ -85,6 +92,16 @@
 .lv_topbar__link--active:focus-visible {
   background: linear-gradient(135deg, #b3261e 0%, #8c1a14 100%);
   border-color: transparent;
+}
+
+@media (max-width: 1100px) {
+  .lv_topbar__inner {
+    justify-content: center;
+  }
+
+  .lv_topbar__nav {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 640px) {

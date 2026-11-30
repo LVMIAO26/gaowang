@@ -133,6 +133,16 @@ body {
   font-size: 12px;
 }
 
+.lv_footer__link {
+  color: #8c1a14;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(179, 38, 30, 0.45);
+}
+
+.lv_footer__link:hover {
+  border-bottom-style: solid;
+}
+
 /* ---------- 响应式 ---------- */
 @media (max-width: 640px) {
   .lv_page {

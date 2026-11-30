@@ -15,21 +15,8 @@
   <!-- 背景动画画布 -->
   <canvas id="lv_bg_canvas" class="lv_bg_canvas"></canvas>
 
-  <!-- 顶部导航栏：新建 HTML 页面后在此追加超链接（文件名含 detail 的页面除外） -->
-  <header class="lv_topbar">
-    <div class="lv_topbar__inner">
-      <a class="lv_topbar__brand" href="./index.html">
-        <span class="lv_topbar__brand_title">传统非遗文化</span>
-        <span class="lv_topbar__brand_sub">吕淼 · 24001010930</span>
-      </a>
-      <nav aria-label="站点导航">
-        <ul class="lv_topbar__nav">
-          <li><a class="lv_topbar__link lv_topbar__link--active" href="./index.html">首页</a></li>
-          <li><a class="lv_topbar__link" href="./database.html">数据库连接测试</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <!-- 顶部导航栏（导航项统一在 js/lv_topbar.js 中维护） -->
+  <div id="lv_topbar"></div>
 
   <div class="lv_page">
     <header class="lv_header">
@@ -45,11 +32,13 @@
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
       <p class="lv_footer__dim">原生 HTML / CSS / JavaScript · 后端 Node.js + Express · 数据库 MySQL</p>
+      <p class="lv_footer__dim"><a class="lv_footer__link" href="./database.html">数据库连接测试</a></p>
     </footer>
   </div>
 
   <!-- 本地化的 supabase-js（CDN 资源已下载到本地） -->
   <script src="./js/lv_supabase.min.js"></script>
+  <script src="./js/lv_topbar.js"></script>
   <script src="./js/lv_index.js"></script>
 </body>
 </html>

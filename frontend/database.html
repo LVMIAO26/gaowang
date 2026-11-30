@@ -12,21 +12,8 @@
   <link rel="stylesheet" href="./css/lv_database.css" />
 </head>
 <body>
-  <!-- 顶部导航栏 -->
-  <header class="lv_topbar">
-    <div class="lv_topbar__inner">
-      <a class="lv_topbar__brand" href="./index.html">
-        <span class="lv_topbar__brand_title">传统非遗文化</span>
-        <span class="lv_topbar__brand_sub">吕淼 · 24001010930</span>
-      </a>
-      <nav aria-label="站点导航">
-        <ul class="lv_topbar__nav">
-          <li><a class="lv_topbar__link" href="./index.html">首页</a></li>
-          <li><a class="lv_topbar__link lv_topbar__link--active" href="./database.html">数据库连接测试</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <!-- 顶部导航栏（导航项统一在 js/lv_topbar.js 中维护） -->
+  <div id="lv_topbar"></div>
 
   <div class="lv_page">
     <header class="lv_header">
@@ -82,6 +69,7 @@
     </footer>
   </div>
 
+  <script src="./js/lv_topbar.js"></script>
   <script src="./js/lv_database.js"></script>
 </body>
 </html>
