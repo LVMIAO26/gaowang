@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：传统非遗文化项目首页（canvas 背景动画 + 页面导航）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>传统非遗文化 | 首页</title>
+  <link rel="stylesheet" href="./css/lv_index.css" />
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="lv_bg_canvas" class="lv_bg_canvas"></canvas>
+
+  <div class="lv_page">
+    <header class="lv_header">
+      <p class="lv_header__tag">项目类别：自选</p>
+      <h1 class="lv_header__title">传统非遗文化</h1>
+      <p class="lv_header__subtitle">拾起散落民间的手艺与记忆 · 感受中华非物质文化遗产之美</p>
+      <ul class="lv_header__meta">
+        <li><span class="lv_meta__label">姓名</span>吕淼</li>
+        <li><span class="lv_meta__label">学号</span>24001010930</li>
+      </ul>
+    </header>
+
+    <main class="lv_main">
+      <section class="lv_section" aria-labelledby="lv_nav_title">
+        <div class="lv_section__head">
+          <h2 class="lv_section__title" id="lv_nav_title">页面导航</h2>
+          <span class="lv_section__line"></span>
+        </div>
+
+        <nav class="lv_nav" aria-label="页面导航">
+          <!-- 新建 HTML 页面后，在此追加超链接卡片（文件名含 detail 的页面除外） -->
+          <a class="lv_nav__card" href="./index.html">
+            <span class="lv_nav__index">01</span>
+            <span class="lv_nav__name">首页</span>
+            <span class="lv_nav__desc">项目入口 · 非遗文化概览</span>
+            <span class="lv_nav__arrow">→</span>
+          </a>
+        </nav>
+
+        <p class="lv_nav__tip">更多非遗主题页面正在制作中，完成后会在此自动列出。</p>
+      </section>
+    </main>
+
+    <footer class="lv_footer">
+      <p>吕淼 · 24001010930 · 传统非遗文化</p>
+      <p class="lv_footer__dim">原生 HTML / CSS / JavaScript · 数据存储：Supabase</p>
+    </footer>
+  </div>
+
+  <!-- 本地化的 supabase-js（CDN 资源已下载到本地） -->
+  <script src="./js/lv_supabase.min.js"></script>
+  <script src="./js/lv_index.js"></script>
+</body>
+</html>
