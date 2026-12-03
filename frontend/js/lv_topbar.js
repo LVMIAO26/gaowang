@@ -1,6 +1,6 @@
 /*
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  脚本说明：全站顶部导航栏（统一在此处增删导航项与图标，页面只需放 <div id="lv_topbar"></div>）
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  脚本说明：全站顶部导航栏（深色非遗风，统一在此处增删导航项与图标）
 */
 
 (function () {
@@ -15,14 +15,12 @@
   */
   var lv_nav_items = [
     { name: "首页", href: "index.html", icon: "", match: ["index.html", ""] },
-    { name: "非遗分类", href: "categories.html", icon: "" },
+    { name: "非遗百科", href: "categories.html", icon: "" },
     { name: "项目库", href: "list.html", icon: "", match: ["list.html", "project_detail.html"] },
-    { name: "传承人", href: "inheritor.html", icon: "", match: ["inheritor.html", "inheritor_detail.html"] },
-    { name: "非遗地图", href: "map.html", icon: "" },
-    { name: "技艺流程", href: "craft.html", icon: "" },
-    { name: "资讯", href: "news.html", icon: "" },
-    { name: "留言", href: "message.html", icon: "" },
-    { name: "关于我们", href: "about.html", icon: "" }
+    { name: "传承档案", href: "inheritor.html", icon: "", match: ["inheritor.html", "inheritor_detail.html"] },
+    { name: "地图探索", href: "map.html", icon: "" },
+    { name: "资讯中心", href: "news.html", icon: "" },
+    { name: "非遗文创", href: "craft.html", icon: "" }
   ];
 
   var lv_holder = document.getElementById("lv_topbar");
@@ -59,13 +57,22 @@
   lv_holder.outerHTML =
     '<header class="lv_topbar">' +
       '<div class="lv_topbar__inner">' +
-        '<a class="lv_topbar__brand" href="./index.html">' +
-          '<span class="lv_topbar__brand_title">传统非遗文化</span>' +
-          '<span class="lv_topbar__brand_sub">吕淼 · 24001010930</span>' +
-        "</a>" +
+        '<a class="lv_topbar__brand" href="./index.html">传统非遗文化</a>' +
         '<nav aria-label="站点导航"><ul class="lv_topbar__nav">' + lv_links + "</ul></nav>" +
+        '<div class="lv_topbar__actions">' +
+          '<button class="lv_topbar__btn lv_topbar__btn--ghost" type="button" data-lv_action="登录">登录</button>' +
+          '<button class="lv_topbar__btn lv_topbar__btn--solid" type="button" data-lv_action="注册">注册</button>' +
+        "</div>" +
       "</div>" +
     "</header>";
+
+  /* 登录 / 注册暂未开发，点击仅提示 */
+  document.querySelectorAll("[data-lv_action]").forEach(function (lv_btn) {
+    lv_btn.addEventListener("click", function () {
+      console.log("[lv_topbar] 功能待开发：", lv_btn.getAttribute("data-lv_action"));
+      window.alert(lv_btn.getAttribute("data-lv_action") + "功能开发中，敬请期待");
+    });
+  });
 
   console.log("[lv_topbar] 导航已渲染，当前页面：", lv_current);
 })();

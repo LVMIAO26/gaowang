@@ -1,16 +1,16 @@
 /*
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  样式说明：传统非遗文化项目首页样式（宣纸底色 + 朱红金线，导航在顶部栏）
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：首页样式（深墨底、鎏金渐变主标题、水印大字、四个快捷入口，仿非遗万象首页）
 */
 
 :root {
-  --lv_color_ink: #2b1d16;
-  --lv_color_red: #b3261e;
-  --lv_color_red_deep: #8c1a14;
-  --lv_color_gold: #c9a227;
-  --lv_color_paper: #f6efe1;
-  --lv_color_paper_deep: #efe4d0;
-  --lv_color_muted: #6f5c4c;
+  --lv_gold_light: #f0d18a;
+  --lv_gold: #d9a94a;
+  --lv_gold_deep: #a9752f;
+  --lv_cream: #efe6d6;
+  --lv_bg_top: #3a1f19;
+  --lv_bg_mid: #2a1512;
+  --lv_bg_bottom: #1c0f0d;
 }
 
 * {
@@ -25,133 +25,232 @@ body {
 }
 
 body {
-  font-family: "KaiTi", "STKaiti", "Songti SC", "SimSun", "Microsoft YaHei", serif;
-  color: var(--lv_color_ink);
-  background: radial-gradient(circle at 12% 8%, #fffaf0 0%, var(--lv_color_paper) 42%, var(--lv_color_paper_deep) 100%);
-  line-height: 1.7;
+  font-family: "STZhongsong", "Songti SC", "KaiTi", "STKaiti", "SimSun", "Microsoft YaHei", serif;
+  color: var(--lv_cream);
+  background: radial-gradient(circle at 50% -10%, var(--lv_bg_top) 0%, var(--lv_bg_mid) 42%, var(--lv_bg_bottom) 100%);
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- canvas 背景 ---------- */
-.lv_bg_canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 0;
-  pointer-events: none;
-  /* 让墨晕像渗进宣纸里 */
-  mix-blend-mode: multiply;
-}
-
-/* ---------- 页面容器 ---------- */
-.lv_page {
+/* ---------- 首页容器 ---------- */
+.lv_home {
   position: relative;
-  z-index: 1;
   min-height: calc(100vh - 64px);
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 72px 28px 40px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
 }
 
-/* ---------- 头部 ---------- */
-.lv_header {
-  text-align: center;
-  padding: 8px 0 4px;
-}
-
-.lv_header__tag {
-  display: inline-block;
-  padding: 4px 16px;
-  border: 1px solid var(--lv_color_gold);
-  border-radius: 999px;
-  color: var(--lv_color_red_deep);
-  font-size: 13px;
-  letter-spacing: 2px;
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.lv_header__title {
-  margin-top: 18px;
-  font-size: clamp(34px, 6vw, 60px);
-  letter-spacing: 10px;
-  text-indent: 10px;
+/* ---------- 背景大字水印 ---------- */
+.lv_home__watermark {
+  position: absolute;
+  top: -12vh;
+  right: -3vw;
+  font-size: 78vh;
+  line-height: 1;
   font-weight: 700;
-  color: var(--lv_color_red_deep);
-  text-shadow: 0 2px 0 rgba(201, 162, 39, 0.28);
+  color: rgba(226, 180, 101, 0.045);
+  pointer-events: none;
+  user-select: none;
 }
 
-.lv_header__subtitle {
-  margin-top: 12px;
-  font-size: 15px;
-  color: var(--lv_color_muted);
-  letter-spacing: 1px;
-}
-
-.lv_header__meta {
-  margin-top: 22px;
-  list-style: none;
+/* ---------- 主视觉 ---------- */
+.lv_home__hero {
+  position: relative;
+  z-index: 1;
+  flex: 1;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  font-size: 15px;
+  text-align: center;
+  padding: 60px 24px 40px;
+  gap: 18px;
 }
 
-.lv_header__meta li {
+.lv_home__badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-.lv_meta__label {
-  color: #fff;
-  background: var(--lv_color_red);
-  border-radius: 4px;
-  font-size: 12px;
-  padding: 1px 8px;
-  letter-spacing: 1px;
-}
-
-/* ---------- 底部 ---------- */
-.lv_footer {
-  text-align: center;
+  padding: 6px 22px;
+  border: 1px solid rgba(226, 180, 101, 0.45);
+  border-radius: 999px;
   font-size: 13px;
-  color: var(--lv_color_muted);
-  letter-spacing: 1px;
-  padding-bottom: 8px;
+  letter-spacing: 3px;
+  color: #d9c08a;
+  background: rgba(255, 236, 200, 0.03);
 }
 
-.lv_footer__dim {
-  margin-top: 4px;
-  color: #9d8a78;
-  font-size: 12px;
+.lv_home__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d0473b;
+  box-shadow: 0 0 8px rgba(208, 71, 59, 0.7);
 }
 
-.lv_footer__link {
-  color: #8c1a14;
+.lv_home__title {
+  margin-top: 6px;
+  font-size: clamp(46px, 8vw, 92px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+  line-height: 1.2;
+  background: linear-gradient(180deg, var(--lv_gold_light) 8%, var(--lv_gold) 55%, var(--lv_gold_deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
+}
+
+.lv_home__subtitle {
+  font-size: 16px;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  color: rgba(226, 205, 170, 0.68);
+}
+
+.lv_home__tagline {
+  margin-top: 12px;
+  font-size: clamp(20px, 2.4vw, 27px);
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: var(--lv_cream);
+}
+
+.lv_home__meta {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: rgba(214, 190, 155, 0.5);
+}
+
+/* ---------- 快捷入口 ---------- */
+.lv_home__entries {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lv_home__entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 20px;
+  border: 1px solid rgba(226, 180, 101, 0.3);
+  border-radius: 6px;
+  background: rgba(255, 240, 214, 0.035);
+  color: #e3d3b8;
+  font-size: 14px;
+  letter-spacing: 1.5px;
   text-decoration: none;
-  border-bottom: 1px dashed rgba(179, 38, 30, 0.45);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
 }
 
-.lv_footer__link:hover {
-  border-bottom-style: solid;
+.lv_home__entry:hover,
+.lv_home__entry:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(231, 192, 122, 0.75);
+  background: rgba(226, 180, 101, 0.1);
+  color: #f6e7c7;
+  outline: none;
+}
+
+.lv_home__entry_icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+}
+
+.lv_home__entry_icon--green {
+  background: #4f8f5c;
+}
+
+.lv_home__entry_icon--blue {
+  background: #4a7f9e;
+}
+
+.lv_home__entry_icon--purple {
+  background: #7b5f9e;
+}
+
+.lv_home__entry_icon--amber {
+  background: #b07a33;
+}
+
+/* ---------- 页脚 ---------- */
+.lv_home__footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 22px 24px 26px;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: rgba(206, 184, 152, 0.42);
+  border-top: 1px solid rgba(226, 180, 101, 0.1);
+}
+
+.lv_home__footer_links {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.lv_home__footer_links a {
+  color: rgba(226, 180, 101, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lv_home__footer_links a:hover {
+  color: #e7c07a;
 }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 640px) {
-  .lv_page {
-    padding: 42px 16px 28px;
-    gap: 26px;
+  .lv_home__hero {
+    padding: 42px 18px 30px;
+    gap: 14px;
   }
 
-  .lv_header__title {
-    letter-spacing: 6px;
-    text-indent: 6px;
+  .lv_home__badge {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+  }
+
+  .lv_home__subtitle {
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+
+  .lv_home__entries {
+    gap: 10px;
+  }
+
+  .lv_home__entry {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+
+  .lv_home__watermark {
+    font-size: 60vh;
+    top: -6vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_home__entry,
+  .lv_home__footer_links a {
+    transition: none;
   }
 }

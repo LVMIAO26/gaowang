@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：传统非遗文化项目首页（canvas 背景动画 + 顶部导航）
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：传统非遗文化项目首页（深墨底 + 鎏金标题 + 快捷入口，仿非遗万象首页布局）
 -->
 <html lang="zh-CN">
 <head>
@@ -12,33 +12,54 @@
   <link rel="stylesheet" href="./css/lv_index.css" />
 </head>
 <body>
-  <!-- 背景动画画布 -->
-  <canvas id="lv_bg_canvas" class="lv_bg_canvas"></canvas>
-
   <!-- 顶部导航栏（导航项统一在 js/lv_topbar.js 中维护） -->
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
-    <header class="lv_header">
-      <p class="lv_header__tag">项目类别：自选</p>
-      <h1 class="lv_header__title">传统非遗文化</h1>
-      <p class="lv_header__subtitle">拾起散落民间的手艺与记忆 · 感受中华非物质文化遗产之美</p>
-      <ul class="lv_header__meta">
-        <li><span class="lv_meta__label">姓名</span>吕淼</li>
-        <li><span class="lv_meta__label">学号</span>24001010930</li>
-      </ul>
-    </header>
+  <main class="lv_home">
+    <!-- 背景大字水印 -->
+    <span class="lv_home__watermark" aria-hidden="true">遗</span>
 
-    <footer class="lv_footer">
+    <section class="lv_home__hero">
+      <p class="lv_home__badge">
+        <span class="lv_home__dot"></span>非物质文化遗产数字平台 · V1.0 · 2026
+      </p>
+
+      <h1 class="lv_home__title">传统非遗文化</h1>
+
+      <p class="lv_home__subtitle">非物质文化遗产数字平台</p>
+
+      <p class="lv_home__tagline">万象非遗 · 生生不息</p>
+
+      <p class="lv_home__meta">吕淼 · 24001010930 · 项目类别：自选</p>
+
+      <div class="lv_home__entries">
+        <a class="lv_home__entry" href="./categories.html">
+          <span class="lv_home__entry_icon lv_home__entry_icon--green">百</span>非遗百科
+        </a>
+        <a class="lv_home__entry" href="./list.html">
+          <span class="lv_home__entry_icon lv_home__entry_icon--blue">项</span>项目库
+        </a>
+        <a class="lv_home__entry" href="./inheritor.html">
+          <span class="lv_home__entry_icon lv_home__entry_icon--purple">档</span>传承档案
+        </a>
+        <a class="lv_home__entry" href="./map.html">
+          <span class="lv_home__entry_icon lv_home__entry_icon--amber">图</span>地图探索
+        </a>
+      </div>
+    </section>
+
+    <footer class="lv_home__footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
-      <p class="lv_footer__dim">原生 HTML / CSS / JavaScript · 后端 Node.js + Express · 数据库 MySQL</p>
-      <p class="lv_footer__dim"><a class="lv_footer__link" href="./database.html">数据库连接测试</a></p>
+      <p class="lv_home__footer_links">
+        <a href="./message.html">互动留言</a>
+        <span>/</span>
+        <a href="./about.html">关于我们</a>
+        <span>/</span>
+        <a href="./database.html">数据库连接测试</a>
+      </p>
     </footer>
-  </div>
+  </main>
 
-  <!-- 本地化的 supabase-js（CDN 资源已下载到本地） -->
-  <script src="./js/lv_supabase.min.js"></script>
   <script src="./js/lv_topbar.js"></script>
-  <script src="./js/lv_index.js"></script>
 </body>
 </html>
