@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：后台管理登录页（深色渐变背景 + 居中登录卡，管理员账号校验）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>非遗文化后台管理系统 | 登录</title>
+  <link rel="stylesheet" href="./css/lv_admin.css" />
+</head>
+<body>
+  <main class="lv_admin_login">
+    <section class="lv_admin_login__card">
+      <div class="lv_admin_login__brand">
+        <span class="lv_admin_login__mark">遗</span>
+        <div>
+          <p class="lv_admin_login__brand_text">FEIYI CULTURE · ADMIN</p>
+          <p class="lv_admin_login__brand_text">非物质文化遗产数字平台</p>
+        </div>
+      </div>
+
+      <h1 class="lv_admin_login__title">非遗文化后台管理系统</h1>
+      <p class="lv_admin_login__subtitle">仅限管理员登录，管理项目、传承人与分类数据</p>
+
+      <form class="lv_admin_login__form" id="lv_login_form" novalidate>
+        <label class="lv_admin_login__field">
+          <span class="lv_admin_login__label">用户名</span>
+          <input
+            class="lv_admin_login__input"
+            id="lv_login_username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            placeholder="请输入管理员用户名"
+          />
+        </label>
+
+        <label class="lv_admin_login__field">
+          <span class="lv_admin_login__label">密码</span>
+          <input
+            class="lv_admin_login__input"
+            id="lv_login_password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="请输入密码"
+          />
+        </label>
+
+        <p class="lv_admin_login__error" id="lv_login_error" role="alert"></p>
+
+        <button class="lv_admin_login__submit" id="lv_login_submit" type="submit">登 录</button>
+      </form>
+
+      <div class="lv_admin_login__foot">
+        <span>吕淼 · 24001010930</span>
+        <a href="./index.html">返回前台</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
+  <script src="./js/lv_md5.js"></script>
+  <script src="./js/lv_admin.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const lv_form = document.getElementById("lv_login_form");
+      const lv_username_input = document.getElementById("lv_login_username");
+      const lv_password_input = document.getElementById("lv_login_password");
+      const lv_error_box = document.getElementById("lv_login_error");
+      const lv_submit_btn = document.getElementById("lv_login_submit");
+
+      function lv_show_error(lv_msg) {
+        lv_error_box.textContent = lv_msg || "登录失败";
+        lv_error_box.classList.add("is-show");
+      }
+
+      function lv_clear_error() {
+        lv_error_box.textContent = "";
+        lv_error_box.classList.remove("is-show");
+      }
+
+      /* 已登录管理员直接进入仪表盘 */
+      const lv_token = lv_api.getToken();
+      const lv_user = lv_api.getUser();
+      if (lv_token && lv_user && Number(lv_user.is_admin) === 1) {
+        console.log("[admin-login] 已登录管理员，直接进入后台");
+        window.location.replace("./admin-index.html");
+        return;
+      }
+
+      if (lv_query("error") === "1") {
+        lv_show_error("登录状态已失效，请重新登录");
+      }
+
+      lv_form.addEventListener("submit", async function (lv_event) {
+        lv_event.preventDefault();
+        lv_clear_error();
+
+        const lv_username = (lv_username_input.value || "").trim();
+        const lv_password = lv_password_input.value || "";
+
+        if (!lv_username || !lv_password) {
+          lv_show_error("请输入用户名和密码");
+          lv_toast("请输入用户名和密码", "error");
+          return;
+        }
+
+        lv_submit_btn.disabled = true;
+        lv_submit_btn.textContent = "登录中…";
+
+        try {
+          const lv_res = await lv_api.post("/api/lv_user/login", {
+            username: lv_username,
+            password: lv_md5(lv_password)
+          });
+          console.log("[admin-login] 登录响应：", lv_res);
+
+          if (!lv_res || lv_res.code !== 0) {
+            lv_show_error((lv_res && lv_res.msg) || "登录失败，请稍后重试");
+            lv_toast((lv_res && lv_res.msg) || "登录失败", "error");
+            return;
+          }
+
+          const lv_data = lv_res.data || {};
+          if (!lv_data.user || Number(lv_data.user.is_admin) !== 1) {
+            lv_api.clearAuth();
+            lv_show_error("该账号不是管理员，无法进入后台");
+            lv_toast("该账号不是管理员", "error");
+            return;
+          }
+
+          lv_api.setToken(lv_data.token);
+          lv_api.setUser(lv_data.user);
+          console.log("[admin-login] 登录成功：", lv_data.user);
+          lv_toast("登录成功");
+          window.setTimeout(function () {
+            window.location.href = "./admin-index.html";
+          }, 260);
+        } catch (lv_err) {
+          console.error("[admin-login] 登录异常：", lv_err);
+          lv_show_error(lv_err.message || "登录失败，请检查后端服务");
+          lv_toast(lv_err.message || "登录失败", "error");
+        } finally {
+          lv_submit_btn.disabled = false;
+          lv_submit_btn.textContent = "登 录";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

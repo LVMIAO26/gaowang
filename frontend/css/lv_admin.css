@@ -1,0 +1,1212 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：后台管理样式（深墨色侧边栏 + 浅色内容区、登录页、统计卡、表格、表单、弹窗、分页）
+*/
+
+:root {
+  --lv_admin_ink: #241811;
+  --lv_admin_sidebar: #1e1510;
+  --lv_admin_sidebar_deep: #170f0b;
+  --lv_admin_red: #b3261e;
+  --lv_admin_red_deep: #8c1a14;
+  --lv_admin_gold: #c9a227;
+  --lv_admin_gold_light: #e7c07a;
+  --lv_admin_gold_deep: #a9752f;
+  --lv_admin_paper: #f4ecdf;
+  --lv_admin_paper_soft: #fbf6ec;
+  --lv_admin_card: #fffdf8;
+  --lv_admin_line: rgba(111, 92, 76, 0.18);
+  --lv_admin_muted: #7a6555;
+  --lv_admin_text: #33241b;
+  --lv_admin_radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "KaiTi", "STKaiti", "SimSun", serif;
+  color: var(--lv_admin_text);
+  background:
+    radial-gradient(circle at 8% 0%, #fffaf0 0%, var(--lv_admin_paper) 46%, #efe5d4 100%);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--lv_admin_gold_deep);
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ==================== 登录页 ==================== */
+.lv_admin_login {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 10%, #4a2b1e 0%, #2a1812 38%, #170d0a 100%);
+}
+
+.lv_admin_login::before {
+  content: "遗";
+  position: absolute;
+  right: -4vw;
+  top: -12vh;
+  font-size: 72vh;
+  line-height: 1;
+  font-weight: 700;
+  color: rgba(226, 180, 101, 0.045);
+  pointer-events: none;
+  user-select: none;
+}
+
+.lv_admin_login__card {
+  position: relative;
+  z-index: 1;
+  width: min(420px, 100%);
+  padding: 38px 36px 26px;
+  border: 1px solid rgba(201, 162, 39, 0.42);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fdf8ee 0%, #f5ecdb 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.46);
+}
+
+.lv_admin_login__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lv_admin_login__mark {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e7c07a 0%, #b8862c 100%);
+  color: #2a1712;
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 24px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(169, 117, 47, 0.3);
+}
+
+.lv_admin_login__brand_text {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #9c805c;
+}
+
+.lv_admin_login__title {
+  margin-top: 22px;
+  font-family: "KaiTi", "STKaiti", "Songti SC", serif;
+  font-size: 27px;
+  letter-spacing: 3px;
+  color: var(--lv_admin_red_deep);
+}
+
+.lv_admin_login__subtitle {
+  margin-top: 6px;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: var(--lv_admin_muted);
+}
+
+.lv_admin_login__form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lv_admin_login__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lv_admin_login__label {
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: var(--lv_admin_muted);
+}
+
+.lv_admin_login__input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid rgba(111, 92, 76, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lv_admin_login__input:focus {
+  outline: none;
+  border-color: var(--lv_admin_gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.16);
+}
+
+.lv_admin_login__error {
+  display: none;
+  padding: 9px 12px;
+  border: 1px solid rgba(179, 38, 30, 0.28);
+  border-radius: 8px;
+  background: rgba(179, 38, 30, 0.08);
+  color: var(--lv_admin_red_deep);
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+}
+
+.lv_admin_login__error.is-show {
+  display: block;
+}
+
+.lv_admin_login__submit {
+  width: 100%;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #c23a30 0%, var(--lv_admin_red_deep) 100%);
+  color: #fdf6e8;
+  font-size: 15px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.lv_admin_login__submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(140, 26, 20, 0.32);
+}
+
+.lv_admin_login__submit:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.lv_admin_login__foot {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(111, 92, 76, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #9d8a78;
+  letter-spacing: 1px;
+}
+
+.lv_admin_login__foot a {
+  color: var(--lv_admin_gold_deep);
+}
+
+.lv_admin_login__foot a:hover {
+  color: var(--lv_admin_red_deep);
+}
+
+/* ==================== 后台布局 ==================== */
+.lv_admin {
+  min-height: 100vh;
+  display: flex;
+  background:
+    radial-gradient(circle at 18% 4%, #fffaf0 0%, var(--lv_admin_paper) 48%, #efe5d4 100%);
+}
+
+.lv_admin_sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 20;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px 18px;
+  background: linear-gradient(180deg, #2a1b13 0%, var(--lv_admin_sidebar) 42%, var(--lv_admin_sidebar_deep) 100%);
+  color: #efe6d6;
+  box-shadow: 6px 0 26px rgba(30, 18, 10, 0.2);
+}
+
+.lv_admin_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 6px 20px;
+  border-bottom: 1px solid rgba(226, 205, 170, 0.13);
+}
+
+.lv_admin_brand__mark {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e7c07a 0%, #b8862c 100%);
+  color: #2a1712;
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lv_admin_brand__text {
+  font-size: 13.5px;
+  line-height: 1.45;
+  letter-spacing: 1px;
+  color: #eadbc1;
+}
+
+.lv_admin_menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.lv_admin_menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  color: #cbb89e;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lv_admin_menu__item:hover {
+  background: rgba(226, 180, 101, 0.08);
+  color: #f3e6cd;
+}
+
+.lv_admin_menu__item--active {
+  border-left-color: #d9a94a;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.24) 0%, rgba(201, 162, 39, 0.03) 100%);
+  color: #f5d99a;
+}
+
+.lv_admin_menu__mark {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 12.5px;
+  color: inherit;
+}
+
+.lv_admin_menu__item--active .lv_admin_menu__mark {
+  background: rgba(201, 162, 39, 0.26);
+}
+
+.lv_admin_sidebar__foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(226, 205, 170, 0.13);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lv_admin_sidebar__link {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #b7a48b;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lv_admin_sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f0dfc1;
+}
+
+.lv_admin_main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.lv_admin_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 30px;
+  background: rgba(251, 246, 236, 0.95);
+  border-bottom: 1px solid var(--lv_admin_line);
+  backdrop-filter: blur(6px);
+}
+
+.lv_admin_topbar__title h1 {
+  font-family: "KaiTi", "STKaiti", "Songti SC", serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--lv_admin_red_deep);
+  line-height: 1.3;
+}
+
+.lv_admin_topbar__title p {
+  margin-top: 2px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--lv_admin_muted);
+}
+
+.lv_admin_topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lv_admin_topbar__avatar {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e7c07a 0%, #b8862c 100%);
+  color: #2a1712;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lv_admin_topbar__name {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--lv_admin_text);
+}
+
+.lv_admin_topbar__logout {
+  margin-left: 4px;
+}
+
+.lv_admin_content {
+  width: 100%;
+  max-width: 1320px;
+  padding: 24px 30px 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==================== 统计卡 ==================== */
+.lv_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.lv_admin_stat_card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--lv_admin_line);
+  border-top: 3px solid var(--lv_admin_accent, var(--lv_admin_red));
+  border-radius: var(--lv_admin_radius);
+  background: linear-gradient(160deg, #fffdf8 0%, #f7efe2 100%);
+  box-shadow: 0 10px 24px rgba(80, 48, 30, 0.06);
+}
+
+.lv_admin_stat_card::after {
+  content: "";
+  position: absolute;
+  right: -26px;
+  top: -30px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--lv_admin_accent, var(--lv_admin_red));
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.lv_admin_stat_card--red {
+  --lv_admin_accent: #b3261e;
+}
+
+.lv_admin_stat_card--gold {
+  --lv_admin_accent: #b8862c;
+}
+
+.lv_admin_stat_card--jade {
+  --lv_admin_accent: #3f7a4f;
+}
+
+.lv_admin_stat_card--blue {
+  --lv_admin_accent: #4a6f8c;
+}
+
+.lv_admin_stat_card__label {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--lv_admin_muted);
+}
+
+.lv_admin_stat_card__value {
+  margin-top: 6px;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--lv_admin_accent, var(--lv_admin_red));
+}
+
+.lv_admin_stat_card__tip {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #9b8875;
+  letter-spacing: 0.5px;
+}
+
+/* ==================== 面板与图表 ==================== */
+.lv_admin_panel {
+  border: 1px solid var(--lv_admin_line);
+  border-radius: var(--lv_admin_radius);
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 10px 24px rgba(80, 48, 30, 0.05);
+}
+
+.lv_admin_panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--lv_admin_line);
+}
+
+.lv_admin_panel__head h2 {
+  font-size: 15.5px;
+  letter-spacing: 1px;
+  color: var(--lv_admin_red_deep);
+  font-weight: 600;
+}
+
+.lv_admin_panel__head p {
+  font-size: 12px;
+  color: var(--lv_admin_muted);
+  letter-spacing: 0.5px;
+}
+
+.lv_admin_panel__link {
+  font-size: 13px;
+  color: var(--lv_admin_gold_deep);
+  letter-spacing: 0.5px;
+}
+
+.lv_admin_panel__link:hover {
+  color: var(--lv_admin_red_deep);
+}
+
+.lv_admin_charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.lv_admin_chart {
+  height: 322px;
+  padding: 8px 10px 4px;
+}
+
+.lv_admin_chart_empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a08c78;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.lv_admin_recent {
+  display: flex;
+  flex-direction: column;
+}
+
+.lv_admin_recent__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 20px;
+  border-bottom: 1px dashed rgba(111, 92, 76, 0.16);
+}
+
+.lv_admin_recent__item:last-child {
+  border-bottom: 0;
+}
+
+.lv_admin_recent__main {
+  min-width: 0;
+}
+
+.lv_admin_recent__title {
+  font-size: 14px;
+  color: var(--lv_admin_text);
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv_admin_recent__meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--lv_admin_muted);
+}
+
+/* ==================== 工具栏 ==================== */
+.lv_admin_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--lv_admin_line);
+}
+
+.lv_admin_toolbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lv_admin_toolbar__search {
+  width: 220px;
+}
+
+.lv_admin_toolbar .lv_admin_select {
+  width: 158px;
+}
+
+/* ==================== 表单控件 ==================== */
+.lv_admin_input,
+.lv_admin_select,
+.lv_admin_textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid rgba(111, 92, 76, 0.26);
+  border-radius: 8px;
+  background: var(--lv_admin_card);
+  color: var(--lv_admin_text);
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lv_admin_select {
+  cursor: pointer;
+}
+
+.lv_admin_textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.lv_admin_input::placeholder,
+.lv_admin_textarea::placeholder {
+  color: #b3a18d;
+}
+
+.lv_admin_input:focus,
+.lv_admin_select:focus,
+.lv_admin_textarea:focus {
+  outline: none;
+  border-color: var(--lv_admin_gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.14);
+}
+
+.lv_admin_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lv_admin_field--full {
+  grid-column: 1 / -1;
+}
+
+.lv_admin_field__label {
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  color: var(--lv_admin_muted);
+}
+
+.lv_admin_field__label em {
+  margin-left: 2px;
+  font-style: normal;
+  color: var(--lv_admin_red);
+}
+
+.lv_admin_field__hint {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #a08c78;
+}
+
+/* ==================== 按钮 ==================== */
+.lv_admin_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.lv_admin_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lv_admin_btn--primary {
+  background: linear-gradient(135deg, #c23a30 0%, var(--lv_admin_red_deep) 100%);
+  color: #fdf6e8;
+  box-shadow: 0 6px 14px rgba(140, 26, 20, 0.2);
+}
+
+.lv_admin_btn--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(140, 26, 20, 0.3);
+}
+
+.lv_admin_btn--gold {
+  background: linear-gradient(135deg, #e7c07a 0%, var(--lv_admin_gold) 100%);
+  color: #3a2410;
+  box-shadow: 0 6px 14px rgba(169, 117, 47, 0.18);
+}
+
+.lv_admin_btn--gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(169, 117, 47, 0.26);
+}
+
+.lv_admin_btn--ghost {
+  background: transparent;
+  border-color: rgba(111, 92, 76, 0.28);
+  color: #6f5a47;
+}
+
+.lv_admin_btn--ghost:hover:not(:disabled) {
+  border-color: var(--lv_admin_gold);
+  color: var(--lv_admin_red_deep);
+  background: rgba(201, 162, 39, 0.06);
+}
+
+.lv_admin_btn--danger {
+  background: rgba(179, 38, 30, 0.08);
+  border-color: rgba(179, 38, 30, 0.32);
+  color: #a0241d;
+}
+
+.lv_admin_btn--danger:hover:not(:disabled) {
+  background: rgba(179, 38, 30, 0.14);
+}
+
+.lv_admin_btn--sm {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+}
+
+/* ==================== 表格 ==================== */
+.lv_admin_table_wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.lv_admin_table {
+  width: 100%;
+  min-width: 880px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.lv_admin_table th {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(111, 92, 76, 0.16);
+  background: #f1e6d3;
+  color: #6f5a47;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lv_admin_table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(111, 92, 76, 0.1);
+  color: var(--lv_admin_text);
+  vertical-align: middle;
+}
+
+.lv_admin_table tbody tr:hover {
+  background: rgba(201, 162, 39, 0.06);
+}
+
+.lv_admin_table__ops {
+  width: 152px;
+  white-space: nowrap;
+}
+
+.lv_admin_table__ops .lv_admin_btn {
+  margin-right: 6px;
+}
+
+.lv_admin_table__ops .lv_admin_btn:last-child {
+  margin-right: 0;
+}
+
+.lv_admin_thumb {
+  display: block;
+  width: 66px;
+  height: 42px;
+  object-fit: cover;
+  border: 1px solid var(--lv_admin_line);
+  border-radius: 6px;
+  background: #1c0f0d;
+}
+
+.lv_admin_avatar {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border: 1px solid var(--lv_admin_line);
+  border-radius: 50%;
+  background: #1c0f0d;
+}
+
+.lv_admin_name_cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.lv_admin_cell_title {
+  font-size: 14px;
+  color: var(--lv_admin_text);
+}
+
+.lv_admin_cell_sub {
+  max-width: 270px;
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 12px;
+  color: #9b8875;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================== 等级标签 ==================== */
+.lv_admin_badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.lv_admin_badge--national {
+  color: var(--lv_admin_red_deep);
+  background: rgba(179, 38, 30, 0.1);
+  border-color: rgba(179, 38, 30, 0.35);
+}
+
+.lv_admin_badge--province {
+  color: #8a6a12;
+  background: rgba(201, 162, 39, 0.14);
+  border-color: rgba(201, 162, 39, 0.4);
+}
+
+.lv_admin_badge--city {
+  color: #5f564d;
+  background: rgba(111, 92, 76, 0.1);
+  border-color: rgba(111, 92, 76, 0.3);
+}
+
+.lv_admin_badge--none {
+  color: #9b8875;
+  background: rgba(111, 92, 76, 0.06);
+  border-color: rgba(111, 92, 76, 0.16);
+}
+
+/* ==================== 分页 ==================== */
+.lv_admin_pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--lv_admin_line);
+}
+
+.lv_admin_pager__info {
+  margin-right: auto;
+  font-size: 12.5px;
+  color: var(--lv_admin_muted);
+  letter-spacing: 0.5px;
+}
+
+.lv_admin_pager__btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(201, 162, 39, 0.38);
+  border-radius: 6px;
+  background: var(--lv_admin_card);
+  color: #6f5a47;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lv_admin_pager__btn:hover:not(:disabled) {
+  border-color: var(--lv_admin_gold);
+  color: var(--lv_admin_red_deep);
+}
+
+.lv_admin_pager__btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.lv_admin_pager__btn--active {
+  background: var(--lv_admin_red_deep);
+  border-color: var(--lv_admin_red_deep);
+  color: #fdf6e8;
+}
+
+.lv_admin_pager__btn--active:hover:not(:disabled) {
+  color: #fdf6e8;
+}
+
+/* ==================== 空态 ==================== */
+.lv_admin_empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 28px;
+  color: #a08c78;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ==================== 弹窗 ==================== */
+.lv_admin_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.lv_admin_modal__mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 13, 10, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.lv_admin_modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 16px;
+  background: #fffaf1;
+  box-shadow: 0 30px 80px rgba(20, 10, 6, 0.45);
+  animation: lv_admin_pop 0.2s ease;
+}
+
+@keyframes lv_admin_pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lv_admin_modal__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 22px;
+  border-bottom: 1px solid var(--lv_admin_line);
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(180deg, #fffaf1 0%, #f7eedf 100%);
+}
+
+.lv_admin_modal__title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--lv_admin_red_deep);
+}
+
+.lv_admin_modal__close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(111, 92, 76, 0.24);
+  border-radius: 50%;
+  background: var(--lv_admin_card);
+  color: #6f5a47;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lv_admin_modal__close:hover {
+  background: #f0e3cf;
+  color: var(--lv_admin_red_deep);
+}
+
+.lv_admin_modal__body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  padding: 20px 22px;
+}
+
+.lv_admin_modal__foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--lv_admin_line);
+  background: #fffaf1;
+}
+
+.lv_admin_modal_open {
+  overflow: hidden;
+}
+
+/* ==================== 轻提示（与 lv_util.lv_toast 配套） ==================== */
+.lv_toast {
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  z-index: 120;
+  max-width: 80vw;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #fdf6e8;
+  box-shadow: 0 12px 30px rgba(30, 15, 8, 0.3);
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  pointer-events: none;
+}
+
+.lv_toast--show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.lv_toast--success {
+  background: #3f7a4f;
+}
+
+.lv_toast--error {
+  background: #a8322a;
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 1024px) {
+  .lv_admin_charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .lv_admin {
+    display: block;
+  }
+
+  .lv_admin_sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 20px rgba(30, 18, 10, 0.18);
+  }
+
+  .lv_admin_brand {
+    flex: 1 1 auto;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .lv_admin_menu {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  .lv_admin_menu__item {
+    padding: 7px 12px;
+    border-left: 0;
+    border-radius: 999px;
+  }
+
+  .lv_admin_menu__item--active {
+    border-left-color: transparent;
+    background: rgba(201, 162, 39, 0.22);
+  }
+
+  .lv_admin_sidebar__foot {
+    flex-direction: row;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .lv_admin_sidebar__link {
+    width: auto;
+    padding: 6px 10px;
+  }
+
+  .lv_admin_main {
+    min-height: 0;
+    margin-left: 0;
+  }
+
+  .lv_admin_topbar {
+    padding: 14px 16px;
+  }
+
+  .lv_admin_content {
+    padding: 18px 16px 38px;
+  }
+
+  .lv_admin_modal__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .lv_admin_toolbar__group {
+    width: 100%;
+  }
+
+  .lv_admin_toolbar__search,
+  .lv_admin_toolbar .lv_admin_select {
+    width: 100%;
+  }
+
+  .lv_admin_topbar__title h1 {
+    font-size: 18px;
+  }
+
+  .lv_admin_topbar__name {
+    display: none;
+  }
+
+  .lv_admin_stat_card__value {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_admin_menu__item,
+  .lv_admin_btn,
+  .lv_admin_login__submit,
+  .lv_admin_input,
+  .lv_admin_select,
+  .lv_admin_textarea,
+  .lv_admin_pager__btn,
+  .lv_toast,
+  .lv_admin_modal__dialog {
+    transition: none;
+    animation: none;
+  }
+}
