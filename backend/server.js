@@ -9,6 +9,7 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const cors = require("cors");
 const lv_db_routes = require("./routes/lv_db_routes");
+const lv_api_routes = require("./routes/lv_api_routes");
 
 const lv_app = express();
 const lv_port = Number(process.env.SERVER_PORT) || 9930;
@@ -24,6 +25,7 @@ lv_app.use(express.static(lv_frontend_dir));
 
 /* 接口统一前缀 /api */
 lv_app.use("/api", lv_db_routes);
+lv_app.use("/api", lv_api_routes);
 
 /* 未匹配到的接口 */
 lv_app.use("/api", function (req, res) {

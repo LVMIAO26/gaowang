@@ -1,6 +1,6 @@
 /*
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  文件说明：数据库连接配置（mysql2 连接工厂，默认值来自 .env）
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：数据库连接配置（mysql2 连接池 + 一次性连接工厂，默认值来自 .env）
 */
 
 const path = require("path");
@@ -15,6 +15,31 @@ const lv_db_default = {
   lv_port: Number(process.env.DB_PORT) || 3306,
   lv_database: process.env.DB_NAME || ""
 };
+
+let lv_pool = null;
+
+/**
+ * 获取全局连接池（懒加载，全项目复用）
+ */
+function lv_get_pool() {
+  if (!lv_pool) {
+    lv_pool = mysql.createPool({
+      host: lv_db_default.lv_host,
+      port: Number(lv_db_default.lv_port) || 3306,
+      user: lv_db_default.lv_user,
+      password: String(lv_db_default.lv_password),
+      database: lv_db_default.lv_database,
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0,
+      dateStrings: true,
+      charset: "utf8mb4",
+      allowPublicKeyRetrieval: true
+    });
+    console.log("[lv_db] 连接池已创建：", lv_db_default.lv_host + ":" + lv_db_default.lv_port + "/" + lv_db_default.lv_database);
+  }
+  return lv_pool;
+}
 
 /**
  * 创建一次性数据库连接（调用方负责 close）
@@ -50,5 +75,6 @@ async function lv_create_connection(lv_options) {
 
 module.exports = {
   lv_db_default: lv_db_default,
+  lv_get_pool: lv_get_pool,
   lv_create_connection: lv_create_connection
 };
