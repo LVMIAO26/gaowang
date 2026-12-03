@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="lv_g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1512"/>
+      <stop offset="100%" stop-color="#1c0f0d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#lv_g)"/>
+  <rect x="14" y="14" width="772" height="472" fill="none" stroke="#d9a94a" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="22" y="22" width="756" height="456" fill="none" stroke="#d9a94a" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="400" y="250" text-anchor="middle" dominant-baseline="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="92" fill="#e7c07a" letter-spacing="4">古琴艺术</text>
+  <line x1="330" y1="322" x2="470" y2="322" stroke="#d9a94a" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="400" y="366" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="18" fill="#c9a227" fill-opacity="0.72" letter-spacing="3">传统非遗文化 · 非遗项目</text>
+</svg>

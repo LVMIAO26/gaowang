@@ -1,0 +1,405 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：内页公共样式（宣纸浅色风格，列表 / 搜索 / 详情 / 登录 / 注册 / 个人中心 / 传承档案通用）
+*/
+
+:root {
+  --lv_color_ink: #2b1d16;
+  --lv_color_red: #b3261e;
+  --lv_color_red_deep: #8c1a14;
+  --lv_color_gold: #c9a227;
+  --lv_color_paper: #f6efe1;
+  --lv_color_paper_deep: #efe4d0;
+  --lv_color_muted: #6f5c4c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "KaiTi", "STKaiti", "Songti SC", "SimSun", "Microsoft YaHei", serif;
+  color: var(--lv_color_ink);
+  background: radial-gradient(circle at 12% 8%, #fffaf0 0%, var(--lv_color_paper) 42%, var(--lv_color_paper_deep) 100%);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 页面容器 ---------- */
+.lv_page {
+  max-width: 1180px;
+  min-height: calc(100vh - 64px);
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ---------- 页面标题 ---------- */
+.lv_header {
+  text-align: center;
+}
+
+.lv_header__tag {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 1px solid var(--lv_color_gold);
+  border-radius: 999px;
+  color: var(--lv_color_red_deep);
+  font-size: 13px;
+  letter-spacing: 2px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.lv_header__title {
+  margin-top: 14px;
+  font-size: clamp(26px, 4.4vw, 40px);
+  letter-spacing: 6px;
+  text-indent: 6px;
+  color: var(--lv_color_red_deep);
+  text-shadow: 0 2px 0 rgba(201, 162, 39, 0.26);
+}
+
+.lv_header__subtitle {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--lv_color_muted);
+  letter-spacing: 1px;
+}
+
+/* ---------- 卡片 ---------- */
+.lv_card {
+  padding: 26px 28px;
+  border: 1px solid rgba(201, 162, 39, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.86);
+  box-shadow: 0 10px 26px rgba(80, 48, 30, 0.08);
+}
+
+/* ---------- 按钮 ---------- */
+.lv_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 22px;
+  border: 1px solid rgba(201, 162, 39, 0.7);
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e7c07a 0%, #c9a227 100%);
+  color: #3a2410;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.lv_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(200, 150, 67, 0.28);
+}
+
+.lv_btn--ghost {
+  background: transparent;
+  color: var(--lv_color_red_deep);
+  border-color: rgba(179, 38, 30, 0.45);
+}
+
+.lv_btn--ghost:hover {
+  background: rgba(179, 38, 30, 0.06);
+  box-shadow: 0 8px 18px rgba(140, 26, 20, 0.14);
+}
+
+.lv_btn--red {
+  background: linear-gradient(135deg, #c23a30 0%, var(--lv_color_red_deep) 100%);
+  border-color: transparent;
+  color: #fdf6e8;
+}
+
+.lv_btn--red:hover {
+  box-shadow: 0 10px 22px rgba(140, 26, 20, 0.32);
+}
+
+.lv_btn--sm {
+  padding: 5px 14px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* ---------- 表单 ---------- */
+.lv_input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid rgba(111, 92, 76, 0.28);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--lv_color_ink);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lv_input:focus {
+  outline: none;
+  border-color: var(--lv_color_gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.14);
+}
+
+.lv_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lv_field__label {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 卡片网格 ---------- */
+.lv_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.lv_card_item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 39, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.92);
+  box-shadow: 0 8px 20px rgba(80, 48, 30, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lv_card_item:hover {
+  transform: translateY(-5px);
+  border-color: rgba(201, 162, 39, 0.55);
+  box-shadow: 0 16px 34px rgba(80, 48, 30, 0.16);
+}
+
+.lv_card_item__cover {
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  background: #1c0f0d;
+}
+
+.lv_card_item__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.lv_card_item:hover .lv_card_item__cover img {
+  transform: scale(1.04);
+}
+
+.lv_card_item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+
+.lv_card_item__title {
+  font-size: 17px;
+  letter-spacing: 1px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_card_item__meta {
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 等级标签 ---------- */
+.lv_tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+
+.lv_tag--national {
+  color: var(--lv_color_red_deep);
+  background: rgba(179, 38, 30, 0.1);
+  border-color: rgba(179, 38, 30, 0.35);
+}
+
+.lv_tag--province {
+  color: #8a6a12;
+  background: rgba(201, 162, 39, 0.12);
+  border-color: rgba(201, 162, 39, 0.4);
+}
+
+.lv_tag--city {
+  color: #5f564d;
+  background: rgba(111, 92, 76, 0.1);
+  border-color: rgba(111, 92, 76, 0.3);
+}
+
+/* ---------- 分页 ---------- */
+.lv_pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.lv_pagination button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 6px;
+  background: rgba(255, 253, 247, 0.9);
+  color: var(--lv_color_muted);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lv_pagination button:hover:not(:disabled) {
+  border-color: var(--lv_color_gold);
+  color: var(--lv_color_red_deep);
+}
+
+.lv_pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lv_pagination button.lv_pagination--current {
+  background: var(--lv_color_red_deep);
+  border-color: var(--lv_color_red_deep);
+  color: #fdf6e8;
+}
+
+/* ---------- 空状态 ---------- */
+.lv_empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 36px 20px;
+  border: 1px dashed rgba(201, 162, 39, 0.5);
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.7);
+  color: var(--lv_color_muted);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ---------- 轻提示 ---------- */
+.lv_toast {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 90;
+  max-width: 80vw;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #fdf6e8;
+  box-shadow: 0 10px 26px rgba(40, 20, 10, 0.22);
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  pointer-events: none;
+}
+
+.lv_toast--show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.lv_toast--success {
+  background: #3f7a4f;
+}
+
+.lv_toast--error {
+  background: #a8322a;
+}
+
+/* ---------- 页脚 ---------- */
+.lv_footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--lv_color_muted);
+  letter-spacing: 1px;
+}
+
+.lv_footer__admin {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #9d8a78;
+}
+
+.lv_footer__admin a {
+  color: var(--lv_color_gold);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lv_footer__admin a:hover {
+  color: var(--lv_color_red_deep);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .lv_page {
+    padding: 30px 16px 28px;
+  }
+
+  .lv_header__title {
+    letter-spacing: 4px;
+    text-indent: 4px;
+  }
+
+  .lv_card {
+    padding: 20px 18px;
+  }
+
+  .lv_grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_btn,
+  .lv_card_item,
+  .lv_card_item__cover img,
+  .lv_input,
+  .lv_pagination button,
+  .lv_toast,
+  .lv_footer__admin a {
+    transition: none;
+  }
+}
