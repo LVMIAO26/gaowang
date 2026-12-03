@@ -1,39 +1,41 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：非遗分类（占位页面，待实现具体内容）
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：非遗百科分类页（十大类别图文卡片，点击进入对应项目库筛选）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>非遗分类 | 传统非遗文化</title>
+  <title>非遗百科 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_list.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
-    <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
-      <h1 class="lv_header__title">非遗分类</h1>
-      <p class="lv_header__subtitle">按民间文学、传统音乐、传统舞蹈等十大类别浏览非遗项目</p>
+  <main class="lv_page">
+    <header class="lv_list__head">
+      <p class="lv_header__tag">非遗百科</p>
+      <h1 class="lv_header__title">十大类别</h1>
+      <p class="lv_header__subtitle">按民间文学、传统音乐、传统技艺等类别，走近非遗的多样面貌</p>
+      <p class="lv_cate__summary" id="lv_cate_summary">正在加载分类…</p>
     </header>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将在此展示十大类别的图文卡片与代表项目</p>
-      </section>
-    </main>
+    <section id="lv_cate_area" aria-live="polite">
+      <div class="lv_cate__grid" id="lv_cate_grid"></div>
+      <div class="lv_empty" id="lv_cate_empty" hidden></div>
+    </section>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_categories.js"></script>
 </body>
 </html>

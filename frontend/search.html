@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：非遗搜索结果页（关键词搜索 + 搜索历史 + 热门推荐 + 分页）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搜索结果 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_topbar.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_list.css" />
+</head>
+<body>
+  <div id="lv_topbar"></div>
+
+  <main class="lv_page">
+    <header class="lv_search__head">
+      <p class="lv_header__tag">全站搜索</p>
+      <h1 class="lv_header__title">搜索非遗</h1>
+      <p class="lv_header__subtitle">按项目名称、简介或地区检索非遗代表性项目</p>
+
+      <form class="lv_search__form" id="lv_search_form" role="search">
+        <input class="lv_input" type="search" id="lv_search_kw" name="kw" autocomplete="off" placeholder="搜索项目名称、简介或地区，如：绣" aria-label="搜索关键词" />
+        <button class="lv_btn" type="submit">搜索</button>
+      </form>
+
+      <div class="lv_search__history" id="lv_search_history_box" hidden>
+        <span class="lv_search__history_label">搜索历史</span>
+        <div class="lv_search__history_list" id="lv_search_history_list"></div>
+        <button class="lv_search__clear" id="lv_search_clear" type="button">清空历史</button>
+      </div>
+    </header>
+
+    <section id="lv_search_result" aria-live="polite">
+      <p class="lv_search__summary" id="lv_search_summary"></p>
+
+      <div class="lv_grid" id="lv_search_grid"></div>
+      <div class="lv_empty" id="lv_search_empty" hidden></div>
+
+      <section class="lv_search__hot" id="lv_search_hot" hidden>
+        <h2 class="lv_search__section_title">热门推荐</h2>
+        <div class="lv_grid" id="lv_search_hot_grid"></div>
+      </section>
+    </section>
+
+    <nav class="lv_pagination" id="lv_search_pager" aria-label="搜索结果分页"></nav>
+
+    <footer class="lv_footer">
+      <p>吕淼 · 24001010930 · 传统非遗文化</p>
+    </footer>
+  </main>
+
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
+  <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_search.js"></script>
+</body>
+</html>

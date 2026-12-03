@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：非遗项目库（占位页面，待实现具体内容）
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：非遗项目库（分类筛选 + 最新/最热排序 + 分页列表）
 -->
 <html lang="zh-CN">
 <head>
@@ -9,31 +9,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>项目库 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_list.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
-    <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
-      <h1 class="lv_header__title">非遗项目库</h1>
-      <p class="lv_header__subtitle">按名称、类别、地区检索非遗代表性项目</p>
+  <main class="lv_page">
+    <header class="lv_list__head">
+      <p class="lv_header__tag">非遗项目库</p>
+      <h1 class="lv_header__title">项目库</h1>
+      <p class="lv_header__subtitle">按分类与热度浏览非遗代表性项目，点击卡片查看详情</p>
+      <p class="lv_list__count" id="lv_list_total">正在加载项目…</p>
     </header>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将在此提供搜索、类别筛选与分页列表，点击进入项目详情</p>
-      </section>
-    </main>
+    <section class="lv_list__toolbar" aria-label="项目筛选">
+      <label class="lv_list__field" for="lv_filter_cate">
+        分类
+        <select class="lv_input lv_list__select" id="lv_filter_cate">
+          <option value="">全部分类</option>
+        </select>
+      </label>
+
+      <div class="lv_list__sorts" role="group" aria-label="排序方式">
+        <button class="lv_list__sort lv_list__sort--active" type="button" data-lv_sort="new">最新</button>
+        <button class="lv_list__sort" type="button" data-lv_sort="hot">最热</button>
+      </div>
+
+      <form class="lv_list__search" id="lv_list_search" role="search">
+        <input class="lv_input" type="search" id="lv_list_kw" name="kw" autocomplete="off" placeholder="输入关键词，回车搜索" aria-label="搜索非遗项目" />
+        <button class="lv_btn lv_btn--sm" type="submit">搜索</button>
+      </form>
+    </section>
+
+    <section id="lv_list_area" aria-live="polite">
+      <div class="lv_grid" id="lv_list_grid"></div>
+      <div class="lv_empty" id="lv_list_empty" hidden></div>
+    </section>
+
+    <nav class="lv_pagination" id="lv_list_pager" aria-label="列表分页"></nav>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_list.js"></script>
 </body>
 </html>

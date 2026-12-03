@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：传统非遗文化项目首页（深墨底 + 鎏金标题 + 快捷入口，仿非遗万象首页布局）
+  页面说明：传统非遗文化项目首页（深墨底 + 鎏金标题 + 快捷入口 + 非遗映像轮播 + 热门非遗 + 分类入口 + 资讯快讯 + 粒子背景）
 -->
 <html lang="zh-CN">
 <head>
@@ -9,6 +9,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>传统非遗文化 | 首页</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_swiper.min.css" />
   <link rel="stylesheet" href="./css/lv_index.css" />
 </head>
 <body>
@@ -48,7 +50,126 @@
       </div>
     </section>
 
-    <footer class="lv_home__footer">
+    <!-- 非遗映像轮播 -->
+    <section class="lv_home__section lv_home__film" aria-labelledby="lv_film_title">
+      <div class="lv_home__section_head">
+        <p class="lv_home__section_kicker">非遗映像</p>
+        <h2 class="lv_home__section_title" id="lv_film_title">光影里的手艺</h2>
+        <p class="lv_home__section_desc">一刀一剪、一窑一火、一针一线，都是时间留下的手艺。</p>
+      </div>
+
+      <div class="swiper lv_home__swiper" id="lv_home_swiper">
+        <div class="swiper-wrapper">
+          <article class="swiper-slide lv_home__slide">
+            <img class="lv_home__slide_img" src="./images/lv_cover_01.svg" alt="蔚县剪纸封面" />
+            <div class="lv_home__slide_mask"></div>
+            <div class="lv_home__slide_text">
+              <span class="lv_home__slide_tag">传统美术</span>
+              <h3 class="lv_home__slide_title">蔚县剪纸</h3>
+              <p class="lv_home__slide_desc">一纸一剪，刻下北方年味与吉祥纹样。</p>
+              <a class="lv_home__slide_link" href="./detail.html?id=1">查看详情 →</a>
+            </div>
+          </article>
+
+          <article class="swiper-slide lv_home__slide">
+            <img class="lv_home__slide_img" src="./images/lv_cover_04.svg" alt="景德镇手工制瓷封面" />
+            <div class="lv_home__slide_mask"></div>
+            <div class="lv_home__slide_text">
+              <span class="lv_home__slide_tag">传统技艺</span>
+              <h3 class="lv_home__slide_title">景德镇手工制瓷</h3>
+              <p class="lv_home__slide_desc">七十二道工序，才得一件温润如玉的瓷器。</p>
+              <a class="lv_home__slide_link" href="./detail.html?id=4">查看详情 →</a>
+            </div>
+          </article>
+
+          <article class="swiper-slide lv_home__slide">
+            <img class="lv_home__slide_img" src="./images/lv_cover_09.svg" alt="苏绣封面" />
+            <div class="lv_home__slide_mask"></div>
+            <div class="lv_home__slide_text">
+              <span class="lv_home__slide_tag">传统美术</span>
+              <h3 class="lv_home__slide_title">苏绣</h3>
+              <p class="lv_home__slide_desc">针脚细密如发，绣出水乡的柔与雅。</p>
+              <a class="lv_home__slide_link" href="./detail.html?id=9">查看详情 →</a>
+            </div>
+          </article>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <!-- 热门非遗 -->
+    <section class="lv_home__section lv_home__hot" aria-labelledby="lv_hot_title">
+      <div class="lv_home__section_head lv_home__section_head--row">
+        <div>
+          <p class="lv_home__section_kicker">热门非遗</p>
+          <h2 class="lv_home__section_title" id="lv_hot_title">此刻最受关注</h2>
+        </div>
+        <a class="lv_home__more" href="./list.html?sort=hot">查看全部 →</a>
+      </div>
+      <div class="lv_home__hot_grid" id="lv_hot_grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 分类入口 -->
+    <section class="lv_home__section lv_home__cates_section" aria-labelledby="lv_cate_title">
+      <div class="lv_home__section_head lv_home__section_head--row">
+        <div>
+          <p class="lv_home__section_kicker">分类入口</p>
+          <h2 class="lv_home__section_title" id="lv_cate_title">按门类寻非遗</h2>
+        </div>
+        <a class="lv_home__more" href="./categories.html">非遗百科 →</a>
+      </div>
+      <div class="lv_home__cates" id="lv_cate_pills" aria-live="polite"></div>
+    </section>
+
+    <!-- 资讯快讯 -->
+    <section class="lv_home__section lv_home__news_section" aria-labelledby="lv_news_title">
+      <div class="lv_home__section_head lv_home__section_head--row">
+        <div>
+          <p class="lv_home__section_kicker">资讯快讯</p>
+          <h2 class="lv_home__section_title" id="lv_news_title">非遗动态</h2>
+        </div>
+        <a class="lv_home__more" href="./news.html">更多资讯 →</a>
+      </div>
+      <ul class="lv_home__news">
+        <li class="lv_home__news_item">
+          <a href="./news.html">
+            <span class="lv_home__news_title">非遗数字化保护成果展在省城开幕，近百项传统技艺集中亮相</span>
+            <time class="lv_home__news_date" datetime="2026-11-28">2026-11-28</time>
+          </a>
+        </li>
+        <li class="lv_home__news_item">
+          <a href="./news.html">
+            <span class="lv_home__news_title">青年传承人培训班开班，剪纸、刺绣、竹编三类课程同步招生</span>
+            <time class="lv_home__news_date" datetime="2026-11-24">2026-11-24</time>
+          </a>
+        </li>
+        <li class="lv_home__news_item">
+          <a href="./news.html">
+            <span class="lv_home__news_title">传统工艺进校园：非遗工坊与十二所中小学结对共建</span>
+            <time class="lv_home__news_date" datetime="2026-11-19">2026-11-19</time>
+          </a>
+        </li>
+        <li class="lv_home__news_item">
+          <a href="./news.html">
+            <span class="lv_home__news_title">古法造纸技艺复原项目通过验收，形成完整工序影像档案</span>
+            <time class="lv_home__news_date" datetime="2026-11-12">2026-11-12</time>
+          </a>
+        </li>
+        <li class="lv_home__news_item">
+          <a href="./news.html">
+            <span class="lv_home__news_title">非遗文创市集周末开市，三十余位手艺人带来新作</span>
+            <time class="lv_home__news_date" datetime="2026-11-06">2026-11-06</time>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 底部金色浮尘粒子 -->
+    <div class="lv_home__particle_wrap">
+      <canvas id="lv_particle" class="lv_home__particle" aria-hidden="true"></canvas>
+    </div>
+
+    <footer class="lv_home__footer lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
       <p class="lv_home__footer_links">
         <a href="./message.html">互动留言</a>
@@ -56,10 +177,22 @@
         <a href="./about.html">关于我们</a>
         <span>/</span>
         <a href="./database.html">数据库连接测试</a>
+        <span>/</span>
+        <a href="./search.html">搜索结果</a>
+        <span>/</span>
+        <a href="./login.html">登录</a>
+        <span>/</span>
+        <a href="./register.html">注册</a>
+        <span>/</span>
+        <a href="./profile.html">个人中心</a>
       </p>
     </footer>
   </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_swiper.min.js"></script>
+  <script src="./js/lv_index.js"></script>
 </body>
 </html>
