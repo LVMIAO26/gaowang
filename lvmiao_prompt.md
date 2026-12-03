@@ -210,6 +210,24 @@ inheritor_detail / map / craft / news / message / about）与占位样式 `css/l
 导航项统一在 `js/lv_topbar.js`）；首页移除原 canvas 墨晕动画与 `js/lv_index.js`；互动留言、关于我们、数据库连接测试改放页脚入口。
 已用浏览器 1440×900 截图核对：金色标题、水印、导航单行、四个入口按钮单行均正常，无控制台报错。
 
+---
+
+## 2026-12-03 09:30
+
+**大模型：DeepSeek-V4.1-Flash**
+
+**提示词全文：**
+
+> /spec `d:\24001010930-吕淼\项目说明.txt``d:\24001010930-吕淼\其他信息.txt``d:\24001010930-吕淼\高级网页设计I 三级项目实验指导书.docx`，完成项目的规划，项目是pc端，项目名称传统非遗文化网页模仿与制作，管理端首页地址
+> 加在我的页面中，
+
+**本次处理结果：**
+- 产出规格文档 `.trae/specs/build-feiyi-mysql-site/`（spec.md / tasks.md / checklist.md），并按 13 个任务实施完成。
+- 数据库：新建 `lv_feiyi`，含 `lv_category`、`lv_heritage`、`lv_master`、`lv_user`、`lv_collect`、`lv_view_log` 六表及 20/20/20/20/30/40 条种子数据；全部 SQL 记录于 `lv_database.md`，并提供 `backend/scripts/lv_init_db.js` 一键重建。
+- 后端：Express 连接池、统一响应 `{code,msg,data}`、token/管理员鉴权、热度算法、AI 解读（硅基流动 deepseek-ai/DeepSeek-V4-Flash），共 24 个业务接口，全部追加至 `backend/lv_interface.md`。
+- 前端：本地化 Swiper / ECharts / animate.css；新增本地 SVG 封面与头像；新增列表、搜索、详情、登录、注册、个人中心及 5 个后台页面；首页新增轮播、热门推荐、分类入口、资讯与 canvas 粒子；全部页面页脚提供「管理端」入口，个人中心展示后台首页地址。
+- 验证：注册登录、收藏、AI 解读、后台登录、仪表盘图表、三类 CRUD 与分页均通过浏览器实测，控制台无报错；`其他信息.txt` 已加入 `.gitignore`。
+
 
 
 

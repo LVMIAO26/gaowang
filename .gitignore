@@ -7,6 +7,12 @@ node_modules/
 .env
 .env.*
 
+# 含明文 API 密钥的临时资料（严禁提交）
+其他信息.txt
+
+# Trae 规格与工具目录
+.trae/
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db
