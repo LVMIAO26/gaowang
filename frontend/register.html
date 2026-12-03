@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：用户注册页（左品牌区 + 右表单卡，MD5 提交，注册成功后自动登录并进入个人中心）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_topbar.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_auth.css" />
+</head>
+<body data-page="register">
+  <div id="lv_topbar"></div>
+
+  <main class="lv_auth">
+    <section class="lv_auth__brand" aria-label="平台介绍">
+      <span class="lv_auth__brand_mark" aria-hidden="true">遗</span>
+      <span class="lv_auth__brand_badge">非物质文化遗产数字平台</span>
+      <h1 class="lv_auth__brand_title">传统非遗文化</h1>
+      <p class="lv_auth__brand_slogan">万象非遗 · 生生不息</p>
+      <ul class="lv_auth__points">
+        <li>建立专属的非遗收藏夹</li>
+        <li>AI 深度解读项目背后的故事</li>
+        <li>随时管理个人资料与收藏</li>
+      </ul>
+    </section>
+
+    <section class="lv_auth__panel">
+      <div class="lv_auth__card">
+        <p class="lv_auth__eyebrow">JOIN US</p>
+        <h2 class="lv_auth__title">注册</h2>
+        <p class="lv_auth__sub">创建账号，开启你的非遗探索之旅</p>
+
+        <form class="lv_auth__form" id="lv_register_form" novalidate>
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_reg_username">用户名</label>
+            <input class="lv_input" id="lv_reg_username" name="username" type="text" autocomplete="username" placeholder="3-20 位中文 / 字母 / 数字 / 下划线" />
+            <p class="lv_auth__error" id="lv_reg_username_err"></p>
+          </div>
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_reg_email">邮箱</label>
+            <input class="lv_input" id="lv_reg_email" name="email" type="email" autocomplete="email" placeholder="请输入邮箱地址" />
+            <p class="lv_auth__error" id="lv_reg_email_err"></p>
+          </div>
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_reg_password">密码</label>
+            <input class="lv_input" id="lv_reg_password" name="password" type="password" autocomplete="new-password" placeholder="请输入密码（6-20 位）" />
+            <p class="lv_auth__error" id="lv_reg_password_err"></p>
+          </div>
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_reg_confirm">确认密码</label>
+            <input class="lv_input" id="lv_reg_confirm" name="confirm" type="password" autocomplete="new-password" placeholder="请再次输入密码" />
+            <p class="lv_auth__error" id="lv_reg_confirm_err"></p>
+          </div>
+          <button class="lv_btn lv_btn--red lv_auth__submit" id="lv_reg_submit" type="submit">注册</button>
+        </form>
+
+        <div class="lv_auth__links">
+          <span>已有账号？<a href="./login.html">去登录</a></span>
+          <a href="./admin-login.html">管理员登录</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lv_footer lv_auth__footer">
+    <p>吕淼 · 24001010930 · 传统非遗文化</p>
+  </footer>
+
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
+  <script src="./js/lv_md5.js"></script>
+  <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_auth.js"></script>
+</body>
+</html>

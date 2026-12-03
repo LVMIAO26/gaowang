@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：个人中心（个人信息、修改邮箱、我的收藏分页、管理端入口、退出登录）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人中心 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_topbar.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_auth.css" />
+</head>
+<body data-page="profile">
+  <div id="lv_topbar"></div>
+
+  <main class="lv_page lv_profile">
+    <section class="lv_profile__hero lv_card" aria-label="个人信息">
+      <div class="lv_profile__avatar" id="lv_profile_avatar">吕</div>
+      <div class="lv_profile__identity">
+        <h1 class="lv_profile__name" id="lv_profile_name">加载中…</h1>
+        <p class="lv_profile__badges">
+          <span class="lv_tag lv_tag--province" id="lv_profile_role">普通用户</span>
+          <span class="lv_profile__since" id="lv_profile_since">注册时间：--</span>
+        </p>
+        <p class="lv_profile__email" id="lv_profile_email">邮箱：--</p>
+      </div>
+      <div class="lv_profile__stat">
+        <strong id="lv_profile_collect_count">0</strong>
+        <span>我的收藏</span>
+      </div>
+    </section>
+
+    <div class="lv_profile__layout">
+      <aside class="lv_profile__side">
+        <section class="lv_card lv_profile__side_card">
+          <h2 class="lv_profile__section_title">修改邮箱</h2>
+          <form class="lv_profile__form" id="lv_email_form" novalidate>
+            <div class="lv_field">
+              <label class="lv_field__label" for="lv_email_input">邮箱地址</label>
+              <input class="lv_input" id="lv_email_input" name="email" type="email" autocomplete="email" placeholder="请输入新的邮箱地址" />
+              <p class="lv_auth__error" id="lv_email_err"></p>
+            </div>
+            <button class="lv_btn lv_btn--red" id="lv_email_submit" type="submit" data-lv_label="保存邮箱">保存邮箱</button>
+          </form>
+
+          <div class="lv_profile__admin">
+            <h3>管理端入口</h3>
+            <p>管理员可维护分类、非遗项目与传承人数据。</p>
+            <div class="lv_profile__admin_links">
+              <a class="lv_btn lv_btn--ghost lv_btn--sm" href="./admin-login.html">后台登录</a>
+              <a class="lv_btn lv_btn--ghost lv_btn--sm" href="./admin-index.html">后台首页</a>
+            </div>
+            <p class="lv_profile__admin_tip">后台首页：admin-index.html（本地服务端口 9930）</p>
+          </div>
+
+          <button class="lv_btn lv_btn--ghost lv_profile__logout" id="lv_logout_btn" type="button">退出登录</button>
+        </section>
+      </aside>
+
+      <section class="lv_card lv_profile__collects" aria-label="我的收藏">
+        <div class="lv_profile__section_head">
+          <h2 class="lv_profile__section_title">我的收藏</h2>
+          <span class="lv_profile__count" id="lv_collect_total">共 0 条</span>
+        </div>
+        <div class="lv_collect_grid" id="lv_collect_list">
+          <p class="lv_profile__count">正在加载收藏…</p>
+        </div>
+        <nav class="lv_pagination" id="lv_collect_pager" aria-label="收藏分页"></nav>
+      </section>
+    </div>
+
+    <footer class="lv_footer">
+      <p>吕淼 · 24001010930 · 传统非遗文化</p>
+    </footer>
+  </main>
+
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
+  <script src="./js/lv_md5.js"></script>
+  <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_profile.js"></script>
+</body>
+</html>

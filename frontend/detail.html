@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：非遗项目详情页（项目信息、制作工艺、传承人、相关推荐、AI 深度解读、收藏）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目详情 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_topbar.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_detail.css" />
+</head>
+<body>
+  <div id="lv_topbar"></div>
+
+  <main class="lv_page lv_detail">
+    <nav class="lv_breadcrumb" aria-label="面包屑导航">
+      <a href="./index.html">首页</a>
+      <span class="lv_breadcrumb__sep">/</span>
+      <a href="./list.html">项目库</a>
+      <span class="lv_breadcrumb__sep">/</span>
+      <span class="lv_breadcrumb__current" id="lv_crumb_title">项目详情</span>
+    </nav>
+
+    <!-- 加载骨架 -->
+    <section class="lv_skeleton" id="lv_detail_skeleton" aria-busy="true" aria-live="polite">
+      <div class="lv_skeleton__hero">
+        <div class="lv_skeleton__block"></div>
+        <div class="lv_skeleton__lines">
+          <span class="lv_skeleton__line lv_skeleton__line--lg"></span>
+          <span class="lv_skeleton__line"></span>
+          <span class="lv_skeleton__line lv_skeleton__line--sm"></span>
+          <span class="lv_skeleton__line"></span>
+          <span class="lv_skeleton__line lv_skeleton__line--sm"></span>
+        </div>
+      </div>
+      <span class="lv_skeleton__line"></span>
+      <span class="lv_skeleton__line"></span>
+      <span class="lv_skeleton__line lv_skeleton__line--sm"></span>
+    </section>
+
+    <!-- 空态 -->
+    <div id="lv_detail_empty" hidden></div>
+
+    <!-- 详情主体 -->
+    <article id="lv_detail_main" hidden>
+      <header class="lv_detail__hero lv_card">
+        <figure class="lv_detail__cover">
+          <img id="lv_cover" src="./images/lv_cover_01.svg" alt="" />
+        </figure>
+        <div class="lv_detail__info">
+          <p class="lv_detail__flagrow">
+            <span class="lv_tag lv_tag--national" id="lv_level">国家级</span>
+            <span class="lv_detail__cate" id="lv_cate">剪纸</span>
+          </p>
+          <h1 class="lv_detail__title" id="lv_title">项目标题</h1>
+          <p class="lv_detail__intro" id="lv_intro"></p>
+          <dl class="lv_detail__meta">
+            <div><dt>流传地区</dt><dd id="lv_area">--</dd></div>
+            <div><dt>浏览量</dt><dd id="lv_views">0</dd></div>
+            <div><dt>收藏数</dt><dd id="lv_collects">0</dd></div>
+            <div><dt>发布时间</dt><dd id="lv_time">--</dd></div>
+          </dl>
+          <div class="lv_detail__actions">
+            <button class="lv_fav" id="lv_fav_btn" type="button" aria-pressed="false">
+              <span class="lv_fav__icon" id="lv_fav_icon">♡</span>
+              <span id="lv_fav_text">收藏</span>
+            </button>
+            <a class="lv_btn lv_btn--ghost" href="./list.html">返回项目库</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="lv_tabs" role="tablist" aria-label="详情内容切换">
+        <button class="lv_tabs__btn lv_tabs__btn--active" type="button" role="tab" aria-selected="true" data-lv_tab="basic">基础介绍</button>
+        <button class="lv_tabs__btn" type="button" role="tab" aria-selected="false" data-lv_tab="ai">AI 深度解读</button>
+      </div>
+
+      <!-- 基础介绍 -->
+      <section class="lv_panel lv_card" data-lv_panel="basic" role="tabpanel">
+        <p class="lv_detail__summary" id="lv_summary"></p>
+
+        <section class="lv_detail__section">
+          <h2 class="lv_detail__section_title">项目介绍</h2>
+          <div class="lv_detail__content" id="lv_content"></div>
+        </section>
+
+        <section class="lv_detail__section">
+          <h2 class="lv_detail__section_title">制作工艺</h2>
+          <div id="lv_craft"></div>
+        </section>
+
+        <section class="lv_detail__section">
+          <h2 class="lv_detail__section_title">代表性传承人</h2>
+          <div class="lv_masters" id="lv_masters"></div>
+        </section>
+
+        <section class="lv_detail__section">
+          <h2 class="lv_detail__section_title">相关推荐</h2>
+          <div class="lv_related" id="lv_related"></div>
+        </section>
+      </section>
+
+      <!-- AI 深度解读 -->
+      <section class="lv_panel lv_card" data-lv_panel="ai" role="tabpanel" hidden>
+        <div class="lv_ai">
+          <div class="lv_ai__dims" role="tablist" aria-label="AI 解读维度">
+            <button class="lv_ai__dim lv_ai__dim--active" type="button" role="tab" aria-selected="true" data-lv_dim="history">历史溯源</button>
+            <button class="lv_ai__dim" type="button" role="tab" aria-selected="false" data-lv_dim="craft">工艺拆解</button>
+            <button class="lv_ai__dim" type="button" role="tab" aria-selected="false" data-lv_dim="value">现代价值</button>
+          </div>
+          <div class="lv_ai__toolbar">
+            <button class="lv_btn lv_btn--red" id="lv_ai_run" type="button">开始 AI 解读</button>
+            <span class="lv_ai__hint">AI 将结合项目资料生成解读内容，仅供参考。</span>
+          </div>
+          <div class="lv_ai__loading" id="lv_ai_loading" hidden>
+            <span class="lv_ai__dot" aria-hidden="true"></span>
+            <span>AI 正在解读…</span>
+          </div>
+          <div class="lv_ai__error" id="lv_ai_error" hidden></div>
+          <div class="lv_ai__result" id="lv_ai_result" hidden>
+            <div class="lv_ai__result_head">
+              <h3 id="lv_ai_title"></h3>
+              <button class="lv_btn lv_btn--ghost lv_btn--sm" id="lv_ai_clear" type="button">清空</button>
+            </div>
+            <div class="lv_ai__content" id="lv_ai_content"></div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <footer class="lv_footer">
+      <p>吕淼 · 24001010930 · 传统非遗文化</p>
+    </footer>
+  </main>
+
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
+  <script src="./js/lv_md5.js"></script>
+  <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：用户登录页（左品牌区 + 右表单卡，MD5 提交，支持 redirect 回跳）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_topbar.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_auth.css" />
+</head>
+<body data-page="login">
+  <div id="lv_topbar"></div>
+
+  <main class="lv_auth">
+    <section class="lv_auth__brand" aria-label="平台介绍">
+      <span class="lv_auth__brand_mark" aria-hidden="true">遗</span>
+      <span class="lv_auth__brand_badge">非物质文化遗产数字平台</span>
+      <h1 class="lv_auth__brand_title">传统非遗文化</h1>
+      <p class="lv_auth__brand_slogan">万象非遗 · 生生不息</p>
+      <ul class="lv_auth__points">
+        <li>收藏心仪的非遗项目</li>
+        <li>沉浸式了解传统制作工艺</li>
+        <li>与传承人故事不期而遇</li>
+      </ul>
+    </section>
+
+    <section class="lv_auth__panel">
+      <div class="lv_auth__card">
+        <p class="lv_auth__eyebrow">WELCOME BACK</p>
+        <h2 class="lv_auth__title">登录</h2>
+        <p class="lv_auth__sub">登录后可收藏项目、管理个人资料</p>
+
+        <form class="lv_auth__form" id="lv_login_form" novalidate>
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_login_username">用户名</label>
+            <input class="lv_input" id="lv_login_username" name="username" type="text" autocomplete="username" placeholder="请输入用户名（3-20 位）" />
+            <p class="lv_auth__error" id="lv_login_username_err"></p>
+          </div>
+          <div class="lv_field">
+            <label class="lv_field__label" for="lv_login_password">密码</label>
+            <input class="lv_input" id="lv_login_password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码（6-20 位）" />
+            <p class="lv_auth__error" id="lv_login_password_err"></p>
+          </div>
+          <button class="lv_btn lv_btn--red lv_auth__submit" id="lv_login_submit" type="submit">登录</button>
+        </form>
+
+        <div class="lv_auth__links">
+          <span>还没有账号？<a href="./register.html">立即注册</a></span>
+          <a href="./admin-login.html">管理员登录</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lv_footer lv_auth__footer">
+    <p>吕淼 · 24001010930 · 传统非遗文化</p>
+  </footer>
+
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
+  <script src="./js/lv_md5.js"></script>
+  <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_auth.js"></script>
+</body>
+</html>
