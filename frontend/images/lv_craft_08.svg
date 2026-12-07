@@ -1,0 +1,93 @@
+<!-- 姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+  <defs>
+    <radialGradient id="lv8_bg" cx="50%" cy="42%" r="76%">
+      <stop offset="0%" stop-color="#22332b"/>
+      <stop offset="58%" stop-color="#131f1a"/>
+      <stop offset="100%" stop-color="#070d0a"/>
+    </radialGradient>
+    <radialGradient id="lv8_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9fe0c2" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#6fb79a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#6fb79a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lv8_jade" cx="38%" cy="32%" r="76%">
+      <stop offset="0%" stop-color="#a3d6ba"/>
+      <stop offset="42%" stop-color="#74b295"/>
+      <stop offset="76%" stop-color="#4c8a73"/>
+      <stop offset="100%" stop-color="#2c5f50"/>
+    </radialGradient>
+    <linearGradient id="lv8_sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12"/>
+    </linearGradient>
+    <mask id="lv8_mask">
+      <circle cx="300" cy="176" r="104" fill="#ffffff"/>
+      <circle cx="300" cy="176" r="34" fill="#000000"/>
+    </mask>
+    <g id="lv8_ruyi" fill="none" stroke="#2f6b58" stroke-width="1.8" stroke-opacity="0.55">
+      <path d="M0 11 C -17 11 -25 1 -25 -7 C -25 -16 -16 -18 -12 -11 C -10 -18 -2 -20 0 -13 C 2 -20 10 -18 12 -11 C 16 -18 25 -16 25 -7 C 25 1 17 11 0 11 Z"/>
+    </g>
+  </defs>
+
+  <rect width="600" height="380" fill="url(#lv8_bg)"/>
+  <ellipse cx="300" cy="180" rx="210" ry="168" fill="url(#lv8_glow)"/>
+
+  <!-- 底座 -->
+  <ellipse cx="300" cy="314" rx="112" ry="14" fill="#000000" fill-opacity="0.45"/>
+  <path d="M258 290 L342 290 L358 312 L242 312 Z" fill="#1b2621" stroke="#3f574b" stroke-width="1.6"/>
+  <ellipse cx="300" cy="290" rx="44" ry="9" fill="#27352e" stroke="#3f574b" stroke-width="1.4"/>
+
+  <!-- 玉璧 -->
+  <g mask="url(#lv8_mask)">
+    <circle cx="300" cy="176" r="104" fill="url(#lv8_jade)"/>
+    <g fill="none">
+      <circle cx="300" cy="176" r="96" stroke="#2f6b58" stroke-width="2" stroke-opacity="0.6"/>
+      <circle cx="300" cy="176" r="60" stroke="#2f6b58" stroke-width="1.6" stroke-opacity="0.5"/>
+      <circle cx="300" cy="176" r="86" stroke="#a7dcc4" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="3 7"/>
+    </g>
+    <use href="#lv8_ruyi" transform="rotate(0 300 176) translate(300 96) scale(0.92)"/>
+    <use href="#lv8_ruyi" transform="rotate(45 300 176) translate(300 96) scale(0.92)"/>
+    <use href="#lv8_ruyi" transform="rotate(90 300 176) translate(300 96) scale(0.92)"/>
+    <use href="#lv8_ruyi" transform="rotate(135 300 176) translate(300 96) scale(0.92)"/>
+    <use href="#lv8_ruyi" transform="rotate(180 300 176) translate(300 96) scale(0.92)"/>
+    <use href="#lv8_ruyi" transform="rotate(225 300 176) translate(300 96) scale(0.92)"/>
+    <use href="#lv8_ruyi" transform="rotate(270 300 176) translate(300 96) scale(0.92)"/>
+    <use href="#lv8_ruyi" transform="rotate(315 300 176) translate(300 96) scale(0.92)"/>
+    <circle cx="300" cy="176" r="44" fill="none" stroke="#2f6b58" stroke-width="1.4" stroke-opacity="0.45"/>
+    <circle cx="300" cy="176" r="104" fill="url(#lv8_sheen)"/>
+    <ellipse cx="256" cy="130" rx="42" ry="24" fill="#f2fff8" fill-opacity="0.3" transform="rotate(-26 256 130)"/>
+    <ellipse cx="356" cy="228" rx="26" ry="12" fill="#f2fff8" fill-opacity="0.14" transform="rotate(-26 356 228)"/>
+  </g>
+  <circle cx="300" cy="176" r="104" fill="none" stroke="#d9b46a" stroke-width="1.4" stroke-opacity="0.45"/>
+  <circle cx="300" cy="176" r="34" fill="none" stroke="#d9b46a" stroke-width="1.2" stroke-opacity="0.35"/>
+
+  <!-- 金镶点 -->
+  <g fill="#f0d79a" fill-opacity="0.8">
+    <circle cx="300" cy="76" r="2.2"/>
+    <circle cx="374" cy="108" r="2.2"/>
+    <circle cx="404" cy="176" r="2.2"/>
+    <circle cx="374" cy="244" r="2.2"/>
+    <circle cx="300" cy="276" r="2.2"/>
+    <circle cx="226" cy="244" r="2.2"/>
+    <circle cx="196" cy="176" r="2.2"/>
+    <circle cx="226" cy="108" r="2.2"/>
+  </g>
+
+  <!-- 光泽微粒 -->
+  <g fill="#d8fff0" fill-opacity="0.45">
+    <circle cx="176" cy="96" r="1.8"/>
+    <circle cx="438" cy="112" r="1.6"/>
+    <circle cx="438" cy="262" r="1.8"/>
+    <circle cx="168" cy="256" r="1.6"/>
+  </g>
+
+  <!-- 边框与印章 -->
+  <rect x="14" y="14" width="572" height="352" fill="none" stroke="#d9a94a" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="22" y="22" width="556" height="336" fill="none" stroke="#d9a94a" stroke-opacity="0.2"/>
+  <rect x="552" y="330" width="20" height="20" rx="2" fill="#c0392b"/>
+  <rect x="556" y="334" width="12" height="12" fill="none" stroke="#f2d6a2" stroke-width="1.2"/>
+  <line x1="562" y1="334" x2="562" y2="346" stroke="#f2d6a2" stroke-width="1"/>
+</svg>

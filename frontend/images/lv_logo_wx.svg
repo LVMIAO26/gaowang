@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="64" viewBox="0 0 296 64" role="img" aria-label="传统非遗文化">
+  <defs>
+    <linearGradient id="lv_logo_ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2e8d6"/>
+    </linearGradient>
+    <filter id="lv_logo_soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="lv_blur"/>
+      <feOffset dx="0" dy="1" result="lv_offset"/>
+      <feMerge>
+        <feMergeNode in="lv_offset"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 书法感标题「传统非遗文化」 -->
+  <text x="2" y="47" font-family="KaiTi, STKaiti, 'Songti SC', 'STSong', SimSun, serif"
+        font-size="40" font-weight="700" letter-spacing="1" fill="url(#lv_logo_ink)"
+        filter="url(#lv_logo_soft)">传统非遗文化</text>
+
+  <!-- 红色小印章（内「遗」） -->
+  <g transform="translate(258 10) rotate(-7)">
+    <rect width="30" height="30" rx="3" fill="#B3261E"/>
+    <rect x="2.5" y="2.5" width="25" height="25" rx="2" fill="none" stroke="#FBF7F0" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="15" y="22" text-anchor="middle" font-family="KaiTi, STKaiti, SimSun, serif"
+          font-size="18" font-weight="700" fill="#FBF7F0">遗</text>
+  </g>
+</svg>

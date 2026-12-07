@@ -1,0 +1,92 @@
+<!-- 姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+  <defs>
+    <radialGradient id="lv4_bg" cx="50%" cy="42%" r="78%">
+      <stop offset="0%" stop-color="#9b2320"/>
+      <stop offset="60%" stop-color="#701418"/>
+      <stop offset="100%" stop-color="#3f0b10"/>
+    </radialGradient>
+    <linearGradient id="lv4_box" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#c8302a"/>
+      <stop offset="55%" stop-color="#a8211c"/>
+      <stop offset="100%" stop-color="#7e1414"/>
+    </linearGradient>
+    <linearGradient id="lv4_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e6b8"/>
+      <stop offset="45%" stop-color="#dfb761"/>
+      <stop offset="100%" stop-color="#a87a26"/>
+    </linearGradient>
+    <pattern id="lv4_dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.5" fill="#e7c07a" fill-opacity="0.22"/>
+    </pattern>
+    <g id="lv4_koi">
+      <path d="M0 0 C 20 -10 38 -6 46 4 C 38 14 20 18 0 10 Z" fill="#e9b25c" stroke="#f8e6b8" stroke-width="1.4"/>
+      <path d="M0 0 L -14 -10 L -12 12 Z" fill="#d98b3f" stroke="#f8e6b8" stroke-width="1.2"/>
+      <circle cx="36" cy="2" r="2.2" fill="#5e1010"/>
+      <path d="M14 -4 q8 -6 16 -4" fill="none" stroke="#b06a22" stroke-width="1.2" stroke-opacity="0.7"/>
+    </g>
+    <g id="lv4_lotus">
+      <g fill="#e7c07a" fill-opacity="0.92" stroke="#a87a26" stroke-width="1">
+        <path d="M0 0 C -9 -14 -6 -30 0 -38 C 6 -30 9 -14 0 0 Z"/>
+        <path d="M0 0 C -9 -14 -6 -30 0 -38 C 6 -30 9 -14 0 0 Z" transform="rotate(40)"/>
+        <path d="M0 0 C -9 -14 -6 -30 0 -38 C 6 -30 9 -14 0 0 Z" transform="rotate(-40)"/>
+        <path d="M0 0 C -9 -14 -6 -30 0 -38 C 6 -30 9 -14 0 0 Z" transform="rotate(80)"/>
+        <path d="M0 0 C -9 -14 -6 -30 0 -38 C 6 -30 9 -14 0 0 Z" transform="rotate(-80)"/>
+      </g>
+      <circle r="6" fill="#f8e6b8"/>
+    </g>
+  </defs>
+
+  <rect width="600" height="380" fill="url(#lv4_bg)"/>
+  <rect width="600" height="380" fill="url(#lv4_dots)"/>
+  <rect x="14" y="14" width="572" height="352" fill="none" stroke="#e7c07a" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="24" y="24" width="552" height="332" fill="none" stroke="#e7c07a" stroke-opacity="0.32" stroke-width="3"/>
+  <rect x="32" y="32" width="536" height="316" fill="none" stroke="#e7c07a" stroke-opacity="0.18"/>
+
+  <!-- 四角纹样 -->
+  <g fill="none" stroke="#e7c07a" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round">
+    <path d="M48 72 q0 -24 24 -24 q-6 12 0 18 q-12 -6 -18 6"/>
+    <path d="M552 72 q0 -24 -24 -24 q6 12 0 18 q12 -6 18 6"/>
+    <path d="M48 308 q0 24 24 24 q-6 -12 0 -18 q-12 6 -18 -6"/>
+    <path d="M552 308 q0 24 -24 24 q6 -12 0 -18 q12 6 18 -6"/>
+  </g>
+
+  <!-- 礼盒 -->
+  <rect x="170" y="120" width="260" height="184" rx="10" fill="#3c0a0e" fill-opacity="0.55"/>
+  <rect x="166" y="116" width="260" height="184" rx="10" fill="url(#lv4_box)" stroke="#e7c07a" stroke-width="3"/>
+  <rect x="176" y="126" width="240" height="164" rx="6" fill="none" stroke="#e7c07a" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="166" y="116" width="260" height="14" rx="6" fill="#d9b268" fill-opacity="0.3"/>
+
+  <!-- 金绸带 -->
+  <rect x="286" y="116" width="22" height="184" fill="url(#lv4_gold)"/>
+  <rect x="166" y="196" width="260" height="18" fill="url(#lv4_gold)"/>
+  <rect x="286" y="116" width="22" height="184" fill="none" stroke="#8a611c" stroke-opacity="0.5"/>
+  <rect x="166" y="196" width="260" height="18" fill="none" stroke="#8a611c" stroke-opacity="0.5"/>
+
+  <!-- 盒盖蝴蝶结 -->
+  <path d="M297 116 C 272 96 246 96 246 108 C 246 120 272 122 297 116 Z" fill="url(#lv4_gold)" stroke="#8a611c" stroke-width="1"/>
+  <path d="M297 116 C 322 96 348 96 348 108 C 348 120 322 122 297 116 Z" fill="url(#lv4_gold)" stroke="#8a611c" stroke-width="1"/>
+  <circle cx="297" cy="116" r="7" fill="#f8e6b8" stroke="#8a611c" stroke-width="1.2"/>
+
+  <!-- 莲花徽记 -->
+  <use href="#lv4_lotus" transform="translate(297 258) scale(0.82)"/>
+
+  <!-- 锦鲤 -->
+  <use href="#lv4_koi" transform="translate(196 176) scale(0.92)"/>
+  <use href="#lv4_koi" transform="translate(396 176) scale(-0.92 0.92)"/>
+
+  <!-- 边饰点纹 -->
+  <g fill="#e7c07a" fill-opacity="0.75">
+    <circle cx="196" cy="236" r="2.4"/>
+    <circle cx="216" cy="236" r="2.4"/>
+    <circle cx="236" cy="236" r="2.4"/>
+    <circle cx="356" cy="236" r="2.4"/>
+    <circle cx="376" cy="236" r="2.4"/>
+    <circle cx="396" cy="236" r="2.4"/>
+  </g>
+
+  <!-- 印章 -->
+  <rect x="552" y="330" width="20" height="20" rx="2" fill="#c0392b"/>
+  <rect x="556" y="334" width="12" height="12" fill="none" stroke="#f2d6a2" stroke-width="1.2"/>
+  <line x1="562" y1="334" x2="562" y2="346" stroke="#f2d6a2" stroke-width="1"/>
+</svg>

@@ -1,0 +1,73 @@
+<!-- 姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+  <defs>
+    <linearGradient id="lv5_bg" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#1a232c"/>
+      <stop offset="60%" stop-color="#101820"/>
+      <stop offset="100%" stop-color="#080d12"/>
+    </linearGradient>
+    <radialGradient id="lv5_glow" cx="50%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#f6dfae" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f6dfae" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lv5_red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4442f"/>
+      <stop offset="100%" stop-color="#9c221c"/>
+    </linearGradient>
+    <linearGradient id="lv5_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e6b8"/>
+      <stop offset="55%" stop-color="#e0b963"/>
+      <stop offset="100%" stop-color="#ac7f2c"/>
+    </linearGradient>
+    <g id="lv5_cloud" fill="none" stroke="#e7c07a" stroke-width="2" stroke-opacity="0.42" stroke-linecap="round">
+      <path d="M0 8 c 0 -10 10 -16 19 -10 c 3 -11 20 -12 24 -1 c 10 -3 17 5 12 13 c 7 4 4 13 -3 12"/>
+      <path d="M5 8 c 4 -5 10 -5 13 0"/>
+    </g>
+  </defs>
+
+  <rect width="600" height="380" fill="url(#lv5_bg)"/>
+  <ellipse cx="300" cy="150" rx="280" ry="210" fill="url(#lv5_glow)"/>
+
+  <!-- 云纹 -->
+  <use href="#lv5_cloud" transform="translate(62 78) scale(0.9)"/>
+  <use href="#lv5_cloud" transform="translate(526 78) scale(-0.9 0.9)"/>
+  <use href="#lv5_cloud" transform="translate(70 300) scale(0.78)"/>
+  <use href="#lv5_cloud" transform="translate(528 300) scale(-0.78 0.78)"/>
+  <g fill="#e7c07a" fill-opacity="0.4">
+    <circle cx="96" cy="128" r="2"/>
+    <circle cx="510" cy="132" r="2"/>
+    <circle cx="86" cy="264" r="1.6"/>
+    <circle cx="518" cy="258" r="1.6"/>
+  </g>
+
+  <!-- 风筝面 -->
+  <path d="M300 64 L208 158 L300 158 Z" fill="url(#lv5_gold)"/>
+  <path d="M300 64 L392 158 L300 158 Z" fill="url(#lv5_red)"/>
+  <path d="M208 158 L300 252 L300 158 Z" fill="url(#lv5_red)"/>
+  <path d="M392 158 L300 252 L300 158 Z" fill="url(#lv5_gold)"/>
+  <path d="M300 64 L392 158 L300 252 L208 158 Z" fill="none" stroke="#f0cd86" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M300 96 L356 158 L300 220 L244 158 Z" fill="none" stroke="#f0cd86" stroke-opacity="0.55" stroke-width="1.6"/>
+  <g stroke="#f0cd86" stroke-opacity="0.75" stroke-width="2">
+    <line x1="300" y1="64" x2="300" y2="252"/>
+    <line x1="208" y1="158" x2="392" y2="158"/>
+  </g>
+  <circle cx="300" cy="158" r="7" fill="#f8e6b8" stroke="#a87a26" stroke-width="1.4"/>
+  <circle cx="300" cy="158" r="2.6" fill="#a8211c"/>
+
+  <!-- 尾飘带 -->
+  <path d="M300 252 C 318 290 354 294 368 320 C 378 340 372 354 360 364" fill="none" stroke="#e7c07a" stroke-opacity="0.8" stroke-width="2.4" stroke-linecap="round"/>
+  <g fill="url(#lv5_red)" stroke="#f0cd86" stroke-width="1.2">
+    <path d="M0 -9 L8 0 L0 9 L-8 0 Z" transform="translate(318 276)"/>
+    <path d="M0 -9 L8 0 L0 9 L-8 0 Z" transform="translate(345 294)"/>
+    <path d="M0 -9 L8 0 L0 9 L-8 0 Z" transform="translate(365 316)"/>
+    <path d="M0 -9 L8 0 L0 9 L-8 0 Z" transform="translate(369 342)"/>
+    <path d="M0 -8 L7 0 L0 8 L-7 0 Z" transform="translate(360 362)"/>
+  </g>
+
+  <!-- 边框与印章 -->
+  <rect x="14" y="14" width="572" height="352" fill="none" stroke="#d9a94a" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="22" y="22" width="556" height="336" fill="none" stroke="#d9a94a" stroke-opacity="0.2"/>
+  <rect x="552" y="330" width="20" height="20" rx="2" fill="#c0392b"/>
+  <rect x="556" y="334" width="12" height="12" fill="none" stroke="#f2d6a2" stroke-width="1.2"/>
+  <line x1="562" y1="334" x2="562" y2="346" stroke="#f2d6a2" stroke-width="1"/>
+</svg>

@@ -1,211 +1,551 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：传统非遗文化项目首页（深墨底 + 鎏金标题 + 快捷入口 + 非遗映像轮播 + 热门非遗 + 分类入口 + 资讯快讯 + 粒子背景）
+  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：传统非遗文化首页（参考站版式重做：固定导航、Hero、数据统计、品牌定位、非遗分类、
+            非遗百科库、非遗传承人、等级体系、地图探索、资讯中心、非遗文创集、页脚）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>传统非遗文化 | 首页</title>
-  <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_page.css" />
-  <link rel="stylesheet" href="./css/lv_swiper.min.css" />
+  <title>传统非遗文化 · 非物质文化遗产数字平台</title>
+  <meta name="description" content="传统非遗文化——面向非物质文化遗产项目的数字平台，收录非遗分类、项目、传承人档案、地理分布与资讯文创。" />
   <link rel="stylesheet" href="./css/lv_index.css" />
 </head>
 <body>
-  <!-- 顶部导航栏（导航项统一在 js/lv_topbar.js 中维护） -->
-  <div id="lv_topbar"></div>
+  <!-- ===================== 固定导航 ===================== -->
+  <header class="lv_navbar" id="lv_navbar">
+    <div class="lv_navbar_inner">
+      <a class="lv_navbar_logo" href="./index.html" aria-label="传统非遗文化首页">
+        <img src="./images/lv_logo_wx.svg" alt="传统非遗文化" />
+      </a>
 
-  <main class="lv_home">
-    <!-- 背景大字水印 -->
-    <span class="lv_home__watermark" aria-hidden="true">遗</span>
+      <nav class="lv_navbar_links" aria-label="主导航">
+        <a class="is_active" href="./index.html">首页</a>
+        <a href="./categories.html">非遗百科</a>
+        <a href="./inheritor.html">传人档案</a>
+        <a href="#lv_cert">等级体系</a>
+        <a href="./map.html">地图探索</a>
+        <a href="./news.html">资讯中心</a>
+        <a href="./craft.html">非遗文创</a>
+      </nav>
 
-    <section class="lv_home__hero">
-      <p class="lv_home__badge">
-        <span class="lv_home__dot"></span>非物质文化遗产数字平台 · V1.0 · 2026
-      </p>
+      <div class="lv_navbar_actions">
+        <a class="lv_navbar_ai" href="./ai.html">AI 助手</a>
 
-      <h1 class="lv_home__title">传统非遗文化</h1>
-
-      <p class="lv_home__subtitle">非物质文化遗产数字平台</p>
-
-      <p class="lv_home__tagline">万象非遗 · 生生不息</p>
-
-      <p class="lv_home__meta">吕淼 · 24001010930 · 项目类别：自选</p>
-
-      <div class="lv_home__entries">
-        <a class="lv_home__entry" href="./categories.html">
-          <span class="lv_home__entry_icon lv_home__entry_icon--green">百</span>非遗百科
-        </a>
-        <a class="lv_home__entry" href="./list.html">
-          <span class="lv_home__entry_icon lv_home__entry_icon--blue">项</span>项目库
-        </a>
-        <a class="lv_home__entry" href="./inheritor.html">
-          <span class="lv_home__entry_icon lv_home__entry_icon--purple">档</span>传承档案
-        </a>
-        <a class="lv_home__entry" href="./map.html">
-          <span class="lv_home__entry_icon lv_home__entry_icon--amber">图</span>地图探索
-        </a>
-        <a class="lv_home__entry" href="./ai.html">
-          <span class="lv_home__entry_icon lv_home__entry_icon--gold">AI</span>AI 助手
-        </a>
-      </div>
-    </section>
-
-    <!-- 非遗映像轮播 -->
-    <section class="lv_home__section lv_home__film" aria-labelledby="lv_film_title">
-      <div class="lv_home__section_head">
-        <p class="lv_home__section_kicker">非遗映像</p>
-        <h2 class="lv_home__section_title" id="lv_film_title">光影里的手艺</h2>
-        <p class="lv_home__section_desc">一刀一剪、一窑一火、一针一线，都是时间留下的手艺。</p>
-      </div>
-
-      <div class="swiper lv_home__swiper" id="lv_home_swiper">
-        <div class="swiper-wrapper">
-          <article class="swiper-slide lv_home__slide">
-            <img class="lv_home__slide_img" src="./images/lv_cover_01.svg" alt="蔚县剪纸封面" />
-            <div class="lv_home__slide_mask"></div>
-            <div class="lv_home__slide_text">
-              <span class="lv_home__slide_tag">传统美术</span>
-              <h3 class="lv_home__slide_title">蔚县剪纸</h3>
-              <p class="lv_home__slide_desc">一纸一剪，刻下北方年味与吉祥纹样。</p>
-              <a class="lv_home__slide_link" href="./detail.html?id=1">查看详情 →</a>
-            </div>
-          </article>
-
-          <article class="swiper-slide lv_home__slide">
-            <img class="lv_home__slide_img" src="./images/lv_cover_04.svg" alt="景德镇手工制瓷封面" />
-            <div class="lv_home__slide_mask"></div>
-            <div class="lv_home__slide_text">
-              <span class="lv_home__slide_tag">传统技艺</span>
-              <h3 class="lv_home__slide_title">景德镇手工制瓷</h3>
-              <p class="lv_home__slide_desc">七十二道工序，才得一件温润如玉的瓷器。</p>
-              <a class="lv_home__slide_link" href="./detail.html?id=4">查看详情 →</a>
-            </div>
-          </article>
-
-          <article class="swiper-slide lv_home__slide">
-            <img class="lv_home__slide_img" src="./images/lv_cover_09.svg" alt="苏绣封面" />
-            <div class="lv_home__slide_mask"></div>
-            <div class="lv_home__slide_text">
-              <span class="lv_home__slide_tag">传统美术</span>
-              <h3 class="lv_home__slide_title">苏绣</h3>
-              <p class="lv_home__slide_desc">针脚细密如发，绣出水乡的柔与雅。</p>
-              <a class="lv_home__slide_link" href="./detail.html?id=9">查看详情 →</a>
-            </div>
-          </article>
+        <div class="lv_navbar_guest" id="lv_navbar_guest">
+          <a class="lv_nav_btn lv_nav_btn--ghost" href="./login.html">登 录</a>
+          <a class="lv_nav_btn lv_nav_btn--gold" href="./register.html">注 册</a>
         </div>
-        <div class="swiper-pagination"></div>
-      </div>
-    </section>
 
-    <!-- 热门非遗 -->
-    <section class="lv_home__section lv_home__hot" aria-labelledby="lv_hot_title">
-      <div class="lv_home__section_head lv_home__section_head--row">
-        <div>
-          <p class="lv_home__section_kicker">热门非遗</p>
-          <h2 class="lv_home__section_title" id="lv_hot_title">此刻最受关注</h2>
+        <div class="lv_navbar_user" id="lv_navbar_user">
+          <button class="lv_nav_user_btn" id="lv_nav_user_btn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="lv_nav_user_avatar" id="lv_nav_user_avatar">非</span>
+            <span id="lv_nav_user_name">用户</span>
+            <span class="lv_nav_user_caret">▼</span>
+          </button>
+          <div class="lv_nav_dropdown" id="lv_nav_dropdown" role="menu">
+            <a href="./profile.html" role="menuitem">个人中心</a>
+            <a href="./profile.html" role="menuitem">我的收藏</a>
+            <a href="./admin-login.html" role="menuitem">管理端</a>
+            <div class="lv_nav_dropdown_divider"></div>
+            <button class="lv_nav_logout" id="lv_nav_logout" type="button" role="menuitem">退出登录</button>
+          </div>
         </div>
-        <a class="lv_home__more" href="./list.html?sort=hot">查看全部 →</a>
-      </div>
-      <div class="lv_home__hot_grid" id="lv_hot_grid" aria-live="polite"></div>
-    </section>
 
-    <!-- 分类入口 -->
-    <section class="lv_home__section lv_home__cates_section" aria-labelledby="lv_cate_title">
-      <div class="lv_home__section_head lv_home__section_head--row">
-        <div>
-          <p class="lv_home__section_kicker">分类入口</p>
-          <h2 class="lv_home__section_title" id="lv_cate_title">按门类寻非遗</h2>
-        </div>
-        <a class="lv_home__more" href="./categories.html">非遗百科 →</a>
+        <button class="lv_navbar_menu_btn" id="lv_navbar_menu_btn" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
       </div>
-      <div class="lv_home__cates" id="lv_cate_pills" aria-live="polite"></div>
-    </section>
-
-    <!-- 资讯快讯 -->
-    <section class="lv_home__section lv_home__news_section" aria-labelledby="lv_news_title">
-      <div class="lv_home__section_head lv_home__section_head--row">
-        <div>
-          <p class="lv_home__section_kicker">资讯快讯</p>
-          <h2 class="lv_home__section_title" id="lv_news_title">非遗动态</h2>
-        </div>
-        <a class="lv_home__more" href="./news.html">更多资讯 →</a>
-      </div>
-      <ul class="lv_home__news">
-        <li class="lv_home__news_item">
-          <a href="./news.html#lv_news_1">
-            <span class="lv_home__news_title">中餐列入人类非物质文化遗产代表作名录，中国总数达 46 项</span>
-            <time class="lv_home__news_date" datetime="2026-12-01">2026-12-01</time>
-          </a>
-        </li>
-        <li class="lv_home__news_item">
-          <a href="./news.html#lv_news_2">
-            <span class="lv_home__news_title">联合国教科文组织第 21 届非遗大会在厦门开幕</span>
-            <time class="lv_home__news_date" datetime="2026-11-30">2026-11-30</time>
-          </a>
-        </li>
-        <li class="lv_home__news_item">
-          <a href="./news.html#lv_news_5">
-            <span class="lv_home__news_title">第四届中国非物质文化遗产保护年会在辽宁朝阳开幕</span>
-            <time class="lv_home__news_date" datetime="2026-10-16">2026-10-16</time>
-          </a>
-        </li>
-        <li class="lv_home__news_item">
-          <a href="./news.html#lv_news_7">
-            <span class="lv_home__news_title">2026 年“文化和自然遗产日”各地活动丰富多彩</span>
-            <time class="lv_home__news_date" datetime="2026-06-13">2026-06-13</time>
-          </a>
-        </li>
-        <li class="lv_home__news_item">
-          <a href="./news.html#lv_news_9">
-            <span class="lv_home__news_title">首个“非遗版”春节年味更浓</span>
-            <time class="lv_home__news_date" datetime="2025-02-11">2025-02-11</time>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 底部金色浮尘粒子 -->
-    <div class="lv_home__particle_wrap">
-      <canvas id="lv_particle" class="lv_home__particle" aria-hidden="true"></canvas>
     </div>
 
-    <footer class="lv_home__footer lv_footer">
-      <p>吕淼 · 24001010930 · 传统非遗文化</p>
-      <p class="lv_home__footer_links">
-        <a href="./inheritor.html">传承档案</a>
-        <span>/</span>
-        <a href="./map.html">地图探索</a>
-        <span>/</span>
-        <a href="./craft.html">非遗文创</a>
-        <span>/</span>
-        <a href="./news.html">资讯中心</a>
-        <span>/</span>
-        <a href="./message.html">互动留言</a>
-        <span>/</span>
-        <a href="./about.html">关于我们</a>
-        <span>/</span>
-        <a href="./database.html">数据库连接测试</a>
-        <span>/</span>
-        <a href="./search.html">搜索结果</a>
-        <span>/</span>
-        <a href="./login.html">登录</a>
-        <span>/</span>
-        <a href="./register.html">注册</a>
-        <span>/</span>
-        <a href="./profile.html">个人中心</a>
-        <span>/</span>
-        <a href="./ai.html">AI 助手</a>
-      </p>
-    </footer>
+    <div class="lv_navbar_mobile" id="lv_navbar_mobile">
+      <ul>
+        <li><a class="is_active" href="./index.html">首页</a></li>
+        <li><a href="./categories.html">非遗百科</a></li>
+        <li><a href="./inheritor.html">传人档案</a></li>
+        <li><a href="#lv_cert">等级体系</a></li>
+        <li><a href="./map.html">地图探索</a></li>
+        <li><a href="./news.html">资讯中心</a></li>
+        <li><a href="./craft.html">非遗文创</a></li>
+        <li><a href="./ai.html">AI 助手</a></li>
+      </ul>
+      <div class="lv_navbar_mobile_auth" id="lv_navbar_mobile_auth"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== Hero ===================== -->
+    <section class="lv_hero">
+      <span class="lv_hero_watermark" aria-hidden="true">遗</span>
+      <div class="lv_hero_inner">
+        <p class="lv_hero_badge">🏮 传统非遗文化数字平台 · v2.0 · 2026</p>
+        <h1 class="lv_hero_title">传统非遗文化</h1>
+        <p class="lv_hero_subtitle">非物质文化遗产数字平台</p>
+        <p class="lv_hero_slogan">传承非遗 · 生生不息</p>
+        <div class="lv_hero_tags">
+          <a class="lv_hero_tag" href="./categories.html">📚 非遗百科</a>
+          <a class="lv_hero_tag" href="./inheritor.html">👤 传人档案</a>
+          <a class="lv_hero_tag" href="./ai.html">🤖 AI 助手</a>
+          <a class="lv_hero_tag" href="./map.html">🗺️ 地图探索</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 数据统计 ===================== -->
+    <section class="lv_stats" aria-label="数据统计">
+      <div class="lv_container">
+        <div class="lv_stats_card lv_scroll_reveal">
+          <div class="lv_stat_item">
+            <div class="lv_stat_num">20</div>
+            <div class="lv_stat_label">非遗项目</div>
+          </div>
+          <div class="lv_stat_item">
+            <div class="lv_stat_num">20</div>
+            <div class="lv_stat_label">传承人档案</div>
+          </div>
+          <div class="lv_stat_item">
+            <div class="lv_stat_num">20</div>
+            <div class="lv_stat_label">非遗分类</div>
+          </div>
+          <div class="lv_stat_item">
+            <div class="lv_stat_num">10</div>
+            <div class="lv_stat_label">覆盖省份</div>
+          </div>
+          <div class="lv_stat_item">
+            <div class="lv_stat_num">3</div>
+            <div class="lv_stat_label">非遗等级</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 01 品牌定位 ===================== -->
+    <section class="lv_section" aria-labelledby="lv_brand_title">
+      <div class="lv_container">
+        <div class="lv_section_head lv_scroll_reveal">
+          <p class="lv_section_label">01 · 品牌定位</p>
+          <h2 class="lv_section_title" id="lv_brand_title">品牌定位</h2>
+        </div>
+        <div class="lv_brand_panel lv_scroll_reveal">
+          <p class="lv_brand_kicker">核心口号</p>
+          <p class="lv_brand_slogan">传承非遗，生生不息</p>
+          <div class="lv_brand_grid">
+            <div class="lv_brand_item">
+              <div class="lv_brand_item_title">守正创新</div>
+              <div class="lv_brand_item_desc">在保护中传承，在创新中发展</div>
+            </div>
+            <div class="lv_brand_item">
+              <div class="lv_brand_item_title">匠心传承</div>
+              <div class="lv_brand_item_desc">记录每一位守艺人的故事</div>
+            </div>
+            <div class="lv_brand_item">
+              <div class="lv_brand_item_title">数字赋能</div>
+              <div class="lv_brand_item_desc">用数字技术连接古今</div>
+            </div>
+            <div class="lv_brand_item">
+              <div class="lv_brand_item_title">美美与共</div>
+              <div class="lv_brand_item_desc">让非遗走进现代生活</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 非遗分类 ===================== -->
+    <section class="lv_section" aria-labelledby="lv_cate_title">
+      <div class="lv_container">
+        <div class="lv_section_head lv_scroll_reveal">
+          <p class="lv_section_label">02 · 非遗分类</p>
+          <h2 class="lv_section_title" id="lv_cate_title">非遗分类</h2>
+          <p class="lv_section_sub">从技艺到民俗，感受非遗的多样面貌</p>
+        </div>
+        <div class="lv_cate_grid lv_scroll_reveal">
+          <a class="lv_cate_card" href="./list.html?cate_id=1">
+            <div class="lv_cate_icon">✂️</div>
+            <div class="lv_cate_name">剪纸</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=2">
+            <div class="lv_cate_icon">🧵</div>
+            <div class="lv_cate_name">刺绣</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=3">
+            <div class="lv_cate_icon">🎭</div>
+            <div class="lv_cate_name">皮影</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=4">
+            <div class="lv_cate_icon">🏺</div>
+            <div class="lv_cate_name">陶瓷</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=5">
+            <div class="lv_cate_icon">🖼️</div>
+            <div class="lv_cate_name">木版年画</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=6">
+            <div class="lv_cate_icon">🗿</div>
+            <div class="lv_cate_name">泥塑</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=7">
+            <div class="lv_cate_icon">🎨</div>
+            <div class="lv_cate_name">漆器</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=8">
+            <div class="lv_cate_icon">🧺</div>
+            <div class="lv_cate_name">竹编</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=9">
+            <div class="lv_cate_icon">🪡</div>
+            <div class="lv_cate_name">织锦</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=10">
+            <div class="lv_cate_icon">🌀</div>
+            <div class="lv_cate_name">扎染</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=11">
+            <div class="lv_cate_icon">🪁</div>
+            <div class="lv_cate_name">风筝</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=12">
+            <div class="lv_cate_icon">🏮</div>
+            <div class="lv_cate_name">灯彩</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=13">
+            <div class="lv_cate_icon">🪨</div>
+            <div class="lv_cate_name">玉雕</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=14">
+            <div class="lv_cate_icon">🪵</div>
+            <div class="lv_cate_name">木雕</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=15">
+            <div class="lv_cate_icon">🧱</div>
+            <div class="lv_cate_name">砖雕</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=16">
+            <div class="lv_cate_icon">🍡</div>
+            <div class="lv_cate_name">面塑</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=17">
+            <div class="lv_cate_icon">🍬</div>
+            <div class="lv_cate_name">糖画</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=18">
+            <div class="lv_cate_icon">🎼</div>
+            <div class="lv_cate_name">古琴</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=19">
+            <div class="lv_cate_icon">🎶</div>
+            <div class="lv_cate_name">戏曲</div>
+          </a>
+          <a class="lv_cate_card" href="./list.html?cate_id=20">
+            <div class="lv_cate_icon">🌿</div>
+            <div class="lv_cate_name">传统医药</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 非遗百科库 ===================== -->
+    <section class="lv_section" id="lv_baike" aria-labelledby="lv_baike_title">
+      <div class="lv_container">
+        <div class="lv_section_head lv_scroll_reveal">
+          <p class="lv_section_label">03 · 非遗百科</p>
+          <h2 class="lv_section_title" id="lv_baike_title">非遗百科库</h2>
+          <p class="lv_section_sub">探索非物质文化遗产的丰富宝藏</p>
+        </div>
+
+        <div class="lv_search">
+          <span class="lv_search_icon" aria-hidden="true">🔍</span>
+          <input id="lv_baike_search" type="search" autocomplete="off" placeholder="搜索非遗项目…" aria-label="搜索非遗项目" />
+        </div>
+
+        <div class="lv_pills" id="lv_baike_pills">
+          <button class="lv_pill is_active" type="button" data_lv_cat="全部">全部</button>
+          <button class="lv_pill" type="button" data_lv_cat="剪纸">✂️ 剪纸</button>
+          <button class="lv_pill" type="button" data_lv_cat="刺绣">🧵 刺绣</button>
+          <button class="lv_pill" type="button" data_lv_cat="皮影">🎭 皮影</button>
+          <button class="lv_pill" type="button" data_lv_cat="陶瓷">🏺 陶瓷</button>
+          <button class="lv_pill" type="button" data_lv_cat="木版年画">🖼️ 木版年画</button>
+          <button class="lv_pill" type="button" data_lv_cat="泥塑">🗿 泥塑</button>
+          <button class="lv_pill" type="button" data_lv_cat="漆器">🎨 漆器</button>
+          <button class="lv_pill" type="button" data_lv_cat="竹编">🧺 竹编</button>
+          <button class="lv_pill" type="button" data_lv_cat="织锦">🪡 织锦</button>
+          <button class="lv_pill" type="button" data_lv_cat="扎染">🌀 扎染</button>
+          <button class="lv_pill" type="button" data_lv_cat="风筝">🪁 风筝</button>
+          <button class="lv_pill" type="button" data_lv_cat="灯彩">🏮 灯彩</button>
+          <button class="lv_pill" type="button" data_lv_cat="玉雕">🪨 玉雕</button>
+          <button class="lv_pill" type="button" data_lv_cat="木雕">🪵 木雕</button>
+          <button class="lv_pill" type="button" data_lv_cat="砖雕">🧱 砖雕</button>
+          <button class="lv_pill" type="button" data_lv_cat="面塑">🍡 面塑</button>
+          <button class="lv_pill" type="button" data_lv_cat="糖画">🍬 糖画</button>
+          <button class="lv_pill" type="button" data_lv_cat="古琴">🎼 古琴</button>
+          <button class="lv_pill" type="button" data_lv_cat="戏曲">🎶 戏曲</button>
+          <button class="lv_pill" type="button" data_lv_cat="传统医药">🌿 传统医药</button>
+        </div>
+
+        <p class="lv_count">共收录 <span id="lv_baike_count">20</span> 个非遗项目</p>
+
+        <div class="lv_baike_grid" id="lv_baike_grid" aria-live="polite"></div>
+        <div class="lv_empty" id="lv_baike_empty" hidden>
+          <div class="lv_empty_icon">🔍</div>
+          <p>暂未找到符合条件的非遗项目</p>
+        </div>
+
+        <div class="lv_section_cta">
+          <a class="lv_btn_outline" href="./list.html">进入完整百科 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 非遗传承人 ===================== -->
+    <section class="lv_section lv_section--paper_dark" aria-labelledby="lv_master_title">
+      <div class="lv_container">
+        <div class="lv_section_head lv_scroll_reveal">
+          <p class="lv_section_label">04 · 传人档案</p>
+          <h2 class="lv_section_title" id="lv_master_title">非遗传承人</h2>
+          <p class="lv_section_sub">记录每一位守艺人的故事</p>
+        </div>
+
+        <div class="lv_search">
+          <span class="lv_search_icon" aria-hidden="true">🔍</span>
+          <input id="lv_master_search" type="search" autocomplete="off" placeholder="搜索传承人…" aria-label="搜索传承人" />
+        </div>
+
+        <div class="lv_pills" id="lv_master_pills">
+          <button class="lv_pill is_active" type="button" data_lv_level="全部">全部</button>
+          <button class="lv_pill" type="button" data_lv_level="国家级">🥇 国家级</button>
+          <button class="lv_pill" type="button" data_lv_level="省级">🎖️ 省级</button>
+          <button class="lv_pill" type="button" data_lv_level="市级">📜 市级</button>
+        </div>
+
+        <p class="lv_count">共收录 <span id="lv_master_count">20</span> 位非遗传承人</p>
+
+        <div class="lv_master_grid" id="lv_master_grid" aria-live="polite"></div>
+        <div class="lv_empty" id="lv_master_empty" hidden>
+          <div class="lv_empty_icon">👤</div>
+          <p>暂未收录该等级的传承人</p>
+        </div>
+
+        <div class="lv_section_cta">
+          <a class="lv_btn_outline" href="./inheritor.html">进入完整档案 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 等级体系 ===================== -->
+    <section class="lv_section" id="lv_cert" aria-labelledby="lv_cert_title">
+      <div class="lv_container">
+        <div class="lv_section_head lv_scroll_reveal">
+          <p class="lv_section_label">05 · 等级体系</p>
+          <h2 class="lv_section_title" id="lv_cert_title">非遗等级体系</h2>
+          <p class="lv_section_sub">国家级、省级、市级与县区级的保护体系</p>
+        </div>
+
+        <div class="lv_cert_grid lv_scroll_reveal">
+          <div class="lv_cert_card lv_cert_card--national">
+            <div class="lv_cert_icon">🏅</div>
+            <div class="lv_cert_name">国家级</div>
+            <div class="lv_cert_unit">文化和旅游部认定 · 已收录国家级项目与传承人</div>
+          </div>
+          <div class="lv_cert_card lv_cert_card--province">
+            <div class="lv_cert_icon">🎖️</div>
+            <div class="lv_cert_name">省级</div>
+            <div class="lv_cert_unit">省文化和旅游厅认定 · 已收录省级项目与传承人</div>
+          </div>
+          <div class="lv_cert_card lv_cert_card--city">
+            <div class="lv_cert_icon">📜</div>
+            <div class="lv_cert_name">市级</div>
+            <div class="lv_cert_unit">市文化和旅游局认定 · 已收录市级项目与传承人</div>
+          </div>
+          <div class="lv_cert_card lv_cert_card--county">
+            <div class="lv_cert_icon">🏷️</div>
+            <div class="lv_cert_name">县区级</div>
+            <div class="lv_cert_unit">县区文旅主管部门认定 · 持续收录中</div>
+          </div>
+        </div>
+
+        <div class="lv_cert_info lv_scroll_reveal">
+          <div class="lv_cert_steps">
+            <div class="lv_cert_step">
+              <div class="lv_cert_step_num">1</div>
+              <div class="lv_cert_step_title">提交资料</div>
+              <div class="lv_cert_step_desc">填写技艺与传承经历</div>
+            </div>
+            <div class="lv_cert_step">
+              <div class="lv_cert_step_num">2</div>
+              <div class="lv_cert_step_title">审核认定</div>
+              <div class="lv_cert_step_desc">专家评审与资料核验</div>
+            </div>
+            <div class="lv_cert_step">
+              <div class="lv_cert_step_num">3</div>
+              <div class="lv_cert_step_title">公示展示</div>
+              <div class="lv_cert_step_desc">通过后公开个人档案</div>
+            </div>
+          </div>
+          <p class="lv_cert_note">提交后将由管理员审核后公开，请保持联系方式畅通</p>
+          <a class="lv_btn_outline" href="./inheritor.html">查看传承人档案 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 地图探索 ===================== -->
+    <section class="lv_section lv_section--paper_dark" id="lv_map" aria-labelledby="lv_map_title">
+      <div class="lv_container">
+        <div class="lv_section_head lv_scroll_reveal">
+          <p class="lv_section_label">06 · 地图探索</p>
+          <h2 class="lv_section_title" id="lv_map_title">非遗地理分布</h2>
+          <p class="lv_section_sub">发现身边的非遗之美</p>
+        </div>
+
+        <div class="lv_pills" id="lv_map_pills">
+          <button class="lv_pill is_active" type="button" data_lv_map="全部">🏠 全部地区</button>
+          <button class="lv_pill" type="button" data_lv_map="传统技艺">⚗️ 传统技艺</button>
+          <button class="lv_pill" type="button" data_lv_map="传统美术">🖌️ 传统美术</button>
+          <button class="lv_pill" type="button" data_lv_map="戏剧曲艺">🎭 戏剧曲艺</button>
+          <button class="lv_pill" type="button" data_lv_map="民俗">🏮 民俗</button>
+        </div>
+
+        <p class="lv_count">共收录 <span id="lv_map_count">8</span> 个非遗重镇</p>
+
+        <div class="lv_map_box lv_scroll_reveal">
+          <div class="lv_map_chart" id="lv_map_chart"></div>
+          <div class="lv_map_fallback" id="lv_map_fallback" hidden>
+            <div class="lv_map_fallback_icon">🗺️</div>
+            <p id="lv_map_fallback_text">地图组件加载中…</p>
+          </div>
+        </div>
+
+        <div class="lv_region_grid" id="lv_region_grid"></div>
+
+        <div class="lv_section_cta">
+          <a class="lv_btn_outline" href="./map.html">进入完整地图 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 07 资讯中心 ===================== -->
+    <section class="lv_section" id="lv_news" aria-labelledby="lv_news_title">
+      <div class="lv_container">
+        <div class="lv_section_head lv_scroll_reveal">
+          <p class="lv_section_label">07 · 资讯中心</p>
+          <h2 class="lv_section_title" id="lv_news_title">最新资讯</h2>
+          <p class="lv_section_sub">非遗动态、政策与传承人故事</p>
+        </div>
+
+        <div class="lv_pills" id="lv_news_pills">
+          <button class="lv_pill is_active" type="button" data_lv_news="全部">📰 全部</button>
+          <button class="lv_pill" type="button" data_lv_news="政策要闻">📋 政策要闻</button>
+          <button class="lv_pill" type="button" data_lv_news="传承动态">🔥 传承动态</button>
+          <button class="lv_pill" type="button" data_lv_news="人物故事">👤 人物故事</button>
+          <button class="lv_pill" type="button" data_lv_news="深度报道">📖 深度报道</button>
+        </div>
+
+        <p class="lv_count">共 <span id="lv_news_count">6</span> 条资讯</p>
+
+        <div class="lv_news_grid" id="lv_news_grid" aria-live="polite"></div>
+        <div class="lv_empty" id="lv_news_empty" hidden>
+          <div class="lv_empty_icon">📰</div>
+          <p>暂无该类型的资讯</p>
+        </div>
+
+        <div class="lv_section_cta">
+          <a class="lv_btn_outline" href="./news.html">进入完整资讯中心 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 08 非遗文创集 ===================== -->
+    <section class="lv_section lv_section--paper_dark" id="lv_craft" aria-labelledby="lv_craft_title">
+      <div class="lv_container">
+        <div class="lv_section_head lv_scroll_reveal">
+          <p class="lv_section_label">08 · 非遗文创</p>
+          <h2 class="lv_section_title" id="lv_craft_title">非遗文创集</h2>
+          <p class="lv_section_sub">匠心之作 · 传承之美 · 展示交流</p>
+        </div>
+
+        <div class="lv_craft_panel lv_scroll_reveal">
+          <div class="lv_craft_row">
+            <span class="lv_craft_row_label">尺寸</span>
+            <div class="lv_pills lv_craft_pills" id="lv_craft_size">
+              <button class="lv_pill is_active" type="button" data_lv_size="全部">全部</button>
+              <button class="lv_pill" type="button" data_lv_size="1-100">1~100 cm</button>
+              <button class="lv_pill" type="button" data_lv_size="100-200">100~200 cm</button>
+              <button class="lv_pill" type="button" data_lv_size="200-300">200~300 cm</button>
+              <button class="lv_pill" type="button" data_lv_size="300-">300 cm 以上</button>
+            </div>
+          </div>
+          <div class="lv_craft_row">
+            <span class="lv_craft_row_label">风格</span>
+            <div class="lv_pills lv_craft_pills" id="lv_craft_style">
+              <button class="lv_pill is_active" type="button" data_lv_style="全部">全部</button>
+              <button class="lv_pill" type="button" data_lv_style="剪纸">✂️ 剪纸</button>
+              <button class="lv_pill" type="button" data_lv_style="刺绣">🧵 刺绣</button>
+              <button class="lv_pill" type="button" data_lv_style="陶瓷">🏺 陶瓷</button>
+              <button class="lv_pill" type="button" data_lv_style="年画">🖼️ 年画</button>
+              <button class="lv_pill" type="button" data_lv_style="风筝">🪁 风筝</button>
+              <button class="lv_pill" type="button" data_lv_style="织锦">🪡 织锦</button>
+              <button class="lv_pill" type="button" data_lv_style="灯彩">🏮 灯彩</button>
+              <button class="lv_pill" type="button" data_lv_style="玉雕">🪨 玉雕</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lv_craft_grid" id="lv_craft_grid"></div>
+        <div class="lv_empty" id="lv_craft_empty" hidden>
+          <div class="lv_empty_icon">🔍</div>
+          <p>暂无符合条件的文创</p>
+        </div>
+
+        <div class="lv_section_cta">
+          <a class="lv_btn_outline" href="./craft.html">进入完整文创 →</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer class="lv_footer">
+    <div class="lv_footer_title">传统非遗文化</div>
+    <div class="lv_footer_slogan">传承非遗，生生不息</div>
+
+    <div class="lv_footer_links">
+      <a href="./index.html">传统非遗文化</a>
+      <span>·</span>
+      <a href="./categories.html">非遗百科</a>
+      <span>·</span>
+      <a href="./inheritor.html">传人档案</a>
+      <span>·</span>
+      <a href="./map.html">地图探索</a>
+      <span>·</span>
+      <a href="./news.html">资讯中心</a>
+    </div>
+
+    <div class="lv_footer_icons" aria-hidden="true">🏮📚🗺️🤖</div>
+
+    <div class="lv_footer_copy">© 2026 传统非遗文化 · 课程项目 · 版权所有</div>
+
+    <div class="lv_footer_contact">
+      <div class="lv_footer_mail">
+        <span class="lv_footer_mail_icon" aria-hidden="true"></span>
+        <span>项目仓库：</span>
+        <a href="https://github.com/LVMIAO26/gaowang" target="_blank" rel="noopener">github.com/LVMIAO26/gaowang</a>
+      </div>
+      <div class="lv_footer_qr">
+        <div class="lv_footer_qr_box" aria-hidden="true">
+          <div class="lv_footer_qr_face"><span>遗</span></div>
+        </div>
+        <div class="lv_footer_qr_label">扫码查看项目</div>
+      </div>
+    </div>
+
+    <div class="lv_footer_bottom">
+      <div>课程项目：传统非遗文化网页</div>
+      <div>作者：吕淼 · 24001010930</div>
+      <div>管理端：后台登录 <a href="./admin-login.html">admin-login.html</a> · 后台首页 <a href="./admin-index.html">admin-index.html</a></div>
+    </div>
+  </footer>
 
   <script src="./js/lv_api.js"></script>
   <script src="./js/lv_util.js"></script>
-  <script src="./js/lv_topbar.js"></script>
-  <script src="./js/lv_swiper.min.js"></script>
+  <script src="./js/lv_echarts.min.js"></script>
   <script src="./js/lv_index.js"></script>
 </body>
 </html>

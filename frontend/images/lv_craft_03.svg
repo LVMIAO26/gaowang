@@ -1,0 +1,89 @@
+<!-- 姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+  <defs>
+    <linearGradient id="lv3_bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#152535"/>
+      <stop offset="60%" stop-color="#0c1620"/>
+      <stop offset="100%" stop-color="#070c11"/>
+    </linearGradient>
+    <radialGradient id="lv3_spot" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3a6d92" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3a6d92" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lv3_porc" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="55%" stop-color="#e6eef5"/>
+      <stop offset="100%" stop-color="#c6d5e2"/>
+    </linearGradient>
+    <pattern id="lv3_vine" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 28 q10 -16 20 0 t20 0" fill="none" stroke="#2f5fa5" stroke-width="2"/>
+      <path d="M20 8 q8 6 0 12 q-8 -6 0 -12" fill="none" stroke="#2f5fa5" stroke-width="1.6"/>
+      <circle cx="10" cy="8" r="2.4" fill="#2f5fa5"/>
+      <circle cx="34" cy="34" r="1.8" fill="#4a7fbe"/>
+    </pattern>
+    <pattern id="lv3_dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1.2" fill="#d9a94a" fill-opacity="0.18"/>
+    </pattern>
+    <clipPath id="lv3_body"><ellipse cx="238" cy="214" rx="85" ry="61"/></clipPath>
+    <clipPath id="lv3_cup"><path d="M408 236 L460 236 L452 276 Q434 284 416 276 Z"/></clipPath>
+  </defs>
+
+  <rect width="600" height="380" fill="url(#lv3_bg)"/>
+  <rect width="600" height="380" fill="url(#lv3_dots)"/>
+  <ellipse cx="300" cy="196" rx="250" ry="176" fill="url(#lv3_spot)"/>
+
+  <!-- 案台 -->
+  <ellipse cx="300" cy="304" rx="212" ry="20" fill="#000000" fill-opacity="0.38"/>
+  <line x1="70" y1="304" x2="530" y2="304" stroke="#d9a94a" stroke-opacity="0.25" stroke-width="1"/>
+
+  <!-- 壶把 -->
+  <path d="M158 190 C 114 174 108 244 154 248" fill="none" stroke="#dbe6ee" stroke-width="13" stroke-linecap="round"/>
+  <path d="M158 190 C 114 174 108 244 154 248" fill="none" stroke="#2f5fa5" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 壶身 -->
+  <ellipse cx="238" cy="214" rx="85" ry="61" fill="url(#lv3_porc)"/>
+  <g clip-path="url(#lv3_body)">
+    <rect x="140" y="140" width="210" height="160" fill="url(#lv3_vine)" opacity="0.9"/>
+    <ellipse cx="238" cy="214" rx="85" ry="61" fill="none" stroke="#e9f1f7" stroke-opacity="0.35" stroke-width="10"/>
+  </g>
+  <ellipse cx="238" cy="214" rx="85" ry="61" fill="none" stroke="#2f5fa5" stroke-width="2.4"/>
+  <ellipse cx="238" cy="214" rx="62" ry="42" fill="none" stroke="#4a7fbe" stroke-width="1" stroke-opacity="0.6"/>
+
+  <!-- 壶嘴 -->
+  <path d="M312 196 C 340 188 350 168 344 142 L 360 138 C 366 168 358 200 326 214 Z" fill="url(#lv3_porc)" stroke="#2f5fa5" stroke-width="2"/>
+  <path d="M346 148 C 350 158 351 168 349 176" fill="none" stroke="#4a7fbe" stroke-width="2.4"/>
+  <ellipse cx="352" cy="140" rx="9" ry="4" fill="#2f5fa5" fill-opacity="0.85" transform="rotate(20 352 140)"/>
+
+  <!-- 壶盖与壶钮 -->
+  <ellipse cx="238" cy="155" rx="35" ry="10" fill="#eaf1f7" stroke="#2f5fa5" stroke-width="2"/>
+  <path d="M214 152 Q 238 142 262 152" fill="none" stroke="#4a7fbe" stroke-width="2"/>
+  <ellipse cx="238" cy="139" rx="9" ry="7" fill="#f2f7fb" stroke="#2f5fa5" stroke-width="2"/>
+  <circle cx="238" cy="138" r="2.6" fill="#2f5fa5"/>
+
+  <!-- 壶足 -->
+  <ellipse cx="238" cy="275" rx="32" ry="7" fill="#c6d5e2" stroke="#2f5fa5" stroke-width="1.6"/>
+
+  <!-- 品杯 -->
+  <ellipse cx="434" cy="286" rx="37" ry="9" fill="#c6d5e2" stroke="#2f5fa5" stroke-width="1.4"/>
+  <path d="M408 236 L460 236 L452 276 Q434 284 416 276 Z" fill="url(#lv3_porc)"/>
+  <g clip-path="url(#lv3_cup)">
+    <rect x="400" y="228" width="70" height="60" fill="url(#lv3_vine)" opacity="0.9"/>
+  </g>
+  <path d="M408 236 L460 236 L452 276 Q434 284 416 276 Z" fill="none" stroke="#2f5fa5" stroke-width="2"/>
+  <ellipse cx="434" cy="236" rx="26" ry="7" fill="#e2ebf3" stroke="#2f5fa5" stroke-width="1.8"/>
+  <path d="M424 262 q10 -8 20 0" fill="none" stroke="#2f5fa5" stroke-width="1.6" stroke-opacity="0.8"/>
+
+  <!-- 茶烟 -->
+  <g fill="none" stroke="#e8eef4" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round">
+    <path d="M426 220 C 420 208 428 200 424 188"/>
+    <path d="M442 218 C 448 206 440 198 446 186"/>
+  </g>
+
+  <!-- 高光与边框、印章 -->
+  <ellipse cx="206" cy="176" rx="24" ry="12" fill="#ffffff" fill-opacity="0.28" transform="rotate(-24 206 176)"/>
+  <rect x="14" y="14" width="572" height="352" fill="none" stroke="#d9a94a" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="22" y="22" width="556" height="336" fill="none" stroke="#d9a94a" stroke-opacity="0.2"/>
+  <rect x="552" y="330" width="20" height="20" rx="2" fill="#c0392b"/>
+  <rect x="556" y="334" width="12" height="12" fill="none" stroke="#f2d6a2" stroke-width="1.2"/>
+  <line x1="562" y1="334" x2="562" y2="346" stroke="#f2d6a2" stroke-width="1"/>
+</svg>

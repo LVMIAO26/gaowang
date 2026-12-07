@@ -1,0 +1,85 @@
+<!-- 姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+  <defs>
+    <radialGradient id="lv6_bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#5d1417"/>
+      <stop offset="62%" stop-color="#3c0b0f"/>
+      <stop offset="100%" stop-color="#220508"/>
+    </radialGradient>
+    <linearGradient id="lv6_silk" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#c9362c"/>
+      <stop offset="50%" stop-color="#a62420"/>
+      <stop offset="100%" stop-color="#7c1413"/>
+    </linearGradient>
+    <linearGradient id="lv6_sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#ffe9c0" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="lv6_weave" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 30 q11 -18 22 0 t22 0" fill="none" stroke="#e7c07a" stroke-width="2" stroke-opacity="0.85"/>
+      <path d="M0 10 q11 12 22 0 t22 0" fill="none" stroke="#f6dfae" stroke-width="1" stroke-opacity="0.5"/>
+      <circle cx="22" cy="6" r="2.4" fill="#f6dfae" fill-opacity="0.7"/>
+      <path d="M11 22 l4 4 l-4 4 l-4 -4 Z" fill="#e7c07a" fill-opacity="0.55"/>
+    </pattern>
+    <clipPath id="lv6_clip"><rect x="152" y="80" width="296" height="220" rx="14"/></clipPath>
+  </defs>
+
+  <rect width="600" height="380" fill="url(#lv6_bg)"/>
+
+  <g transform="rotate(-7 300 190)">
+    <rect x="160" y="90" width="296" height="220" rx="14" fill="#000000" fill-opacity="0.35"/>
+    <rect x="152" y="80" width="296" height="220" rx="14" fill="url(#lv6_silk)"/>
+    <g clip-path="url(#lv6_clip)">
+      <rect x="152" y="80" width="296" height="220" fill="url(#lv6_weave)"/>
+      <rect x="152" y="80" width="296" height="220" fill="url(#lv6_sheen)"/>
+      <rect x="164" y="92" width="272" height="196" rx="8" fill="none" stroke="#e7c07a" stroke-width="4" stroke-opacity="0.95"/>
+      <rect x="176" y="104" width="248" height="172" rx="5" fill="none" stroke="#f6dfae" stroke-width="1.2" stroke-opacity="0.6"/>
+      <g fill="none" stroke="#f8e6b8" stroke-width="1.6" stroke-opacity="0.75" stroke-linecap="round">
+        <path d="M192 128 q0 -22 22 -22 q-6 11 0 16 q-11 -5 -16 6"/>
+        <path d="M408 128 q0 -22 -22 -22 q6 11 0 16 q11 -5 16 6"/>
+        <path d="M192 252 q0 22 22 22 q-6 -11 0 -16 q-11 5 -16 -6"/>
+        <path d="M408 252 q0 22 -22 22 q6 -11 0 -16 q11 5 16 -6"/>
+      </g>
+      <path d="M200 190 q25 -22 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#f6dfae" stroke-width="1.4" stroke-opacity="0.35"/>
+    </g>
+    <rect x="152" y="80" width="296" height="220" rx="14" fill="none" stroke="#e7c07a" stroke-width="2"/>
+    <!-- 流苏 -->
+    <g stroke="#e7c07a" stroke-width="1.6" stroke-opacity="0.8">
+      <line x1="166" y1="300" x2="164" y2="318"/>
+      <line x1="180" y1="300" x2="178" y2="318"/>
+      <line x1="194" y1="300" x2="192" y2="318"/>
+      <line x1="208" y1="300" x2="206" y2="318"/>
+      <line x1="222" y1="300" x2="220" y2="318"/>
+      <line x1="236" y1="300" x2="234" y2="318"/>
+      <line x1="250" y1="300" x2="248" y2="318"/>
+      <line x1="264" y1="300" x2="262" y2="318"/>
+      <line x1="278" y1="300" x2="276" y2="318"/>
+      <line x1="292" y1="300" x2="290" y2="318"/>
+      <line x1="306" y1="300" x2="304" y2="318"/>
+      <line x1="320" y1="300" x2="318" y2="318"/>
+      <line x1="334" y1="300" x2="332" y2="318"/>
+      <line x1="348" y1="300" x2="346" y2="318"/>
+      <line x1="362" y1="300" x2="360" y2="318"/>
+      <line x1="376" y1="300" x2="374" y2="318"/>
+      <line x1="390" y1="300" x2="388" y2="318"/>
+      <line x1="404" y1="300" x2="402" y2="318"/>
+      <line x1="418" y1="300" x2="416" y2="318"/>
+      <line x1="432" y1="300" x2="430" y2="318"/>
+    </g>
+  </g>
+
+  <!-- 背景云纹 -->
+  <g fill="none" stroke="#e7c07a" stroke-opacity="0.2" stroke-width="1.6" stroke-linecap="round">
+    <path d="M64 96 c 0 -10 10 -16 19 -10 c 3 -11 20 -12 24 -1 c 10 -3 17 5 12 13"/>
+    <path d="M504 300 c 0 -10 10 -16 19 -10 c 3 -11 20 -12 24 -1 c 10 -3 17 5 12 13"/>
+  </g>
+
+  <!-- 边框与印章 -->
+  <rect x="14" y="14" width="572" height="352" fill="none" stroke="#d9a94a" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="22" y="22" width="556" height="336" fill="none" stroke="#d9a94a" stroke-opacity="0.2"/>
+  <rect x="552" y="330" width="20" height="20" rx="2" fill="#c0392b"/>
+  <rect x="556" y="334" width="12" height="12" fill="none" stroke="#f2d6a2" stroke-width="1.2"/>
+  <line x1="562" y1="334" x2="562" y2="346" stroke="#f2d6a2" stroke-width="1"/>
+</svg>

@@ -1,0 +1,103 @@
+<!-- 姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+  <defs>
+    <radialGradient id="lv7_bg" cx="50%" cy="45%" r="74%">
+      <stop offset="0%" stop-color="#33130d"/>
+      <stop offset="58%" stop-color="#1d0a08"/>
+      <stop offset="100%" stop-color="#0c0404"/>
+    </radialGradient>
+    <radialGradient id="lv7_halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd489" stop-opacity="0.5"/>
+      <stop offset="45%" stop-color="#f09a3c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f09a3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lv7_body" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#e8603c"/>
+      <stop offset="45%" stop-color="#c22b22"/>
+      <stop offset="100%" stop-color="#8a1513"/>
+    </linearGradient>
+    <linearGradient id="lv7_gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8e6b8"/>
+      <stop offset="50%" stop-color="#e0b963"/>
+      <stop offset="100%" stop-color="#a87a26"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="380" fill="url(#lv7_bg)"/>
+  <ellipse cx="300" cy="196" rx="186" ry="158" fill="url(#lv7_halo)"/>
+
+  <!-- 吊索与挂钩 -->
+  <line x1="300" y1="0" x2="300" y2="54" stroke="#d9a94a" stroke-width="2"/>
+  <circle cx="300" cy="58" r="7" fill="none" stroke="#e7c07a" stroke-width="2.4"/>
+  <rect x="292" y="63" width="16" height="14" rx="2" fill="url(#lv7_gold)"/>
+
+  <!-- 灯顶盖 -->
+  <path d="M256 102 L344 102 L334 78 L266 78 Z" fill="#a81f18" stroke="#e7c07a" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- 灯身 -->
+  <path d="M248 106 Q 206 190 248 278 L352 278 Q 394 190 352 106 Z" fill="url(#lv7_body)" stroke="#e7c07a" stroke-width="3"/>
+  <path d="M262 118 Q 230 190 262 266 L338 266 Q 370 190 338 118 Z" fill="#ffd98a" fill-opacity="0.22"/>
+
+  <!-- 灯骨与横梁 -->
+  <g fill="none" stroke="#e7c07a" stroke-width="1.6" stroke-opacity="0.65">
+    <path d="M274 110 Q 264 190 274 274"/>
+    <path d="M326 110 Q 336 190 326 274"/>
+    <line x1="300" y1="106" x2="300" y2="278"/>
+  </g>
+  <g fill="none" stroke="#e7c07a" stroke-width="1.2" stroke-opacity="0.45">
+    <path d="M252 150 Q 300 160 348 150"/>
+    <path d="M246 190 Q 300 200 354 190"/>
+    <path d="M252 230 Q 300 240 348 230"/>
+  </g>
+
+  <!-- 灯面云纹 -->
+  <g fill="none" stroke="#f8e6b8" stroke-width="1.4" stroke-opacity="0.55" stroke-linecap="round">
+    <path d="M264 182 c 0 -8 8 -12 15 -8 c 2 -9 16 -10 19 -1 c 8 -2 13 4 9 10"/>
+    <path d="M312 218 c 0 -8 8 -12 15 -8 c 2 -9 16 -10 19 -1 c 8 -2 13 4 9 10"/>
+  </g>
+  <g fill="#f8e6b8" fill-opacity="0.7">
+    <circle cx="285" cy="152" r="2"/>
+    <circle cx="315" cy="252" r="2"/>
+  </g>
+
+  <!-- 灯底盖 -->
+  <path d="M248 278 L352 278 L341 300 L259 300 Z" fill="#a81f18" stroke="#e7c07a" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- 灯穗 -->
+  <g stroke="#e7c07a" stroke-width="1.6" stroke-linecap="round">
+    <line x1="262" y1="300" x2="260" y2="320"/>
+    <line x1="281" y1="300" x2="280" y2="320"/>
+    <line x1="300" y1="300" x2="300" y2="320"/>
+    <line x1="319" y1="300" x2="320" y2="320"/>
+    <line x1="338" y1="300" x2="340" y2="320"/>
+  </g>
+  <g fill="url(#lv7_gold)">
+    <circle cx="260" cy="324" r="5"/>
+    <circle cx="280" cy="324" r="5"/>
+    <circle cx="300" cy="324" r="5"/>
+    <circle cx="320" cy="324" r="5"/>
+    <circle cx="340" cy="324" r="5"/>
+  </g>
+  <g stroke="#d4442f" stroke-width="2.2" stroke-linecap="round">
+    <line x1="260" y1="329" x2="258" y2="352"/>
+    <line x1="280" y1="329" x2="279" y2="352"/>
+    <line x1="300" y1="329" x2="300" y2="354"/>
+    <line x1="320" y1="329" x2="321" y2="352"/>
+    <line x1="340" y1="329" x2="342" y2="352"/>
+  </g>
+
+  <!-- 光点 -->
+  <g fill="#ffd98a" fill-opacity="0.5">
+    <circle cx="150" cy="120" r="2"/>
+    <circle cx="452" cy="140" r="1.8"/>
+    <circle cx="462" cy="268" r="2.2"/>
+    <circle cx="140" cy="272" r="1.8"/>
+  </g>
+
+  <!-- 边框与印章 -->
+  <rect x="14" y="14" width="572" height="352" fill="none" stroke="#d9a94a" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="22" y="22" width="556" height="336" fill="none" stroke="#d9a94a" stroke-opacity="0.2"/>
+  <rect x="552" y="330" width="20" height="20" rx="2" fill="#c0392b"/>
+  <rect x="556" y="334" width="12" height="12" fill="none" stroke="#f2d6a2" stroke-width="1.2"/>
+  <line x1="562" y1="334" x2="562" y2="346" stroke="#f2d6a2" stroke-width="1"/>
+</svg>
