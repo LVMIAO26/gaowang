@@ -61,12 +61,13 @@ AI 深度解读与个人中心；后台提供分类、项目、传承人管理�
 | `detail.html` | 项目详情 | `?id=` 取数、工艺步骤、传承人、收藏、AI 解读、相关推荐 |
 | `login.html` / `register.html` | 登录 / 注册 | 表单校验、MD5 密码、token 写入 localStorage |
 | `profile.html` | 个人中心 | 资料与邮箱修改、我的收藏、管理端入口 |
-| `inheritor.html` | 传承档案 | 保留页面 |
-| `map.html` | 地图探索 | 保留页面 |
-| `craft.html` | 非遗文创 | 保留页面 |
-| `news.html` | 资讯中心 | 保留页面 |
-| `message.html` | 互动留言 | 保留页面 |
-| `about.html` | 关于我们 | 保留页面 |
+| `inheritor.html` | 传承档案 | 传承人列表、搜索、分页 |
+| `inheritor_detail.html` | 传承人详情 | `?id=` 取数、代表项目、同分类传承人 |
+| `map.html` | 地图探索 | ECharts 中国地图、省份项目分布与筛选 |
+| `craft.html` | 非遗文创 | 8 个非遗文创方向与参与方式 |
+| `news.html` | 资讯中心 | 10 条真实非遗资讯、分类筛选、来源链接 |
+| `message.html` | 互动留言 | 登录后发布留言、留言列表与分页 |
+| `about.html` | 关于我们 | 项目简介、数据来源、技术栈与作者信息 |
 | `database.html` | 数据库连接测试 | 调用 `/api/lv_db_test` |
 
 ### 后台
@@ -114,6 +115,8 @@ AI 深度解读与个人中心；后台提供分类、项目、传承人管理�
 - 列表：`GET /api/lv_heritage/list?page=&size=&cate_id=&sort=hot|new`
 - 详情：`GET /api/lv_heritage/detail?id=`（浏览量 +1，含传承人与相关推荐）
 - 搜索：`GET /api/lv_heritage/search?kw=&page=&size=`
+- 传承人：`GET /api/lv_master/list`、`GET /api/lv_master/detail?id=`
+- 留言：`GET /api/lv_message/list`、`POST /api/lv_message/add`（需登录）
 - 注册 / 登录：`POST /api/lv_user/register`、`POST /api/lv_user/login`
 - 个人资料：`GET/PUT /api/lv_user/profile`
 - 收藏：`POST /api/lv_collect/toggle`、`GET /api/lv_collect/list`
