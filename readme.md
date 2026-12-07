@@ -59,6 +59,7 @@ AI 深度解读与个人中心；后台提供分类、项目、传承人管理�
 | `list.html` | 项目库 | 分类筛选、最新/最热排序、分页 |
 | `search.html` | 搜索结果 | 关键词搜索、搜索历史、分页 |
 | `detail.html` | 项目详情 | `?id=` 取数、工艺步骤、传承人、收藏、AI 解读、相关推荐 |
+| `ai.html` | AI 非遗助手 | 对话式问答、项目聚焦、快捷提问、会话记录 |
 | `login.html` / `register.html` | 登录 / 注册 | 表单校验、MD5 密码、token 写入 localStorage |
 | `profile.html` | 个人中心 | 资料与邮箱修改、我的收藏、管理端入口 |
 | `inheritor.html` | 传承档案 | 传承人列表、搜索、分页 |
@@ -121,6 +122,7 @@ AI 深度解读与个人中心；后台提供分类、项目、传承人管理�
 - 个人资料：`GET/PUT /api/lv_user/profile`
 - 收藏：`POST /api/lv_collect/toggle`、`GET /api/lv_collect/list`
 - AI 解读：`POST /api/lv_ai/explain`（硅基流动 deepseek-ai/DeepSeek-V4-Flash）
+- AI 助手：`POST /api/lv_ai/chat`（多轮对话，可传 `heritage_id` 聚焦项目）
 - 后台增删改查：`/api/lv_admin/category`、`/api/lv_admin/heritage`、`/api/lv_admin/master`
 - 后台统计：`GET /api/lv_admin/stat`
 
