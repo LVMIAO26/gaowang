@@ -100,6 +100,33 @@
   width: 22px;
 }
 
+/* AI 助手入口：金色描边胶囊强调，不影响其余导航 */
+.lv_topbar__link--ai {
+  margin-left: 6px;
+  padding: 6px 13px;
+  border: 1px solid rgba(226, 180, 101, 0.45);
+  border-radius: 999px;
+  background: rgba(226, 180, 101, 0.08);
+  color: #e7c07a;
+}
+
+.lv_topbar__link--ai::after {
+  display: none;
+}
+
+.lv_topbar__link--ai:hover,
+.lv_topbar__link--ai:focus-visible {
+  border-color: rgba(231, 192, 122, 0.85);
+  background: rgba(226, 180, 101, 0.18);
+  color: #f3d79b;
+}
+
+.lv_topbar__link--ai.lv_topbar__link--active {
+  border-color: transparent;
+  background: linear-gradient(135deg, #e7c07a 0%, #c89643 100%);
+  color: #33200f;
+}
+
 /* ---------- 中部搜索 ---------- */
 .lv_topbar__search {
   display: flex;
@@ -215,6 +242,10 @@
     font-size: 14px;
   }
 
+  .lv_topbar__link--ai {
+    padding: 5px 10px;
+  }
+
   .lv_topbar__search {
     width: 170px;
   }
@@ -240,6 +271,11 @@
   .lv_topbar__search {
     width: 220px;
   }
+}
+
+/* 首页快捷入口：AI 助手金色图标底色 */
+.lv_home__entry_icon--gold {
+  background: #b5892f;
 }
 
 /* ---------- 页脚管理端入口 ---------- */

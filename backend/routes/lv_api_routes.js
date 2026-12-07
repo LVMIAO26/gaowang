@@ -45,6 +45,7 @@ lv_router.get("/lv_collect/list", lv_require_user, lv_collect_controller.lv_coll
 
 /* ---------- 前台：AI 解读 ---------- */
 lv_router.post("/lv_ai/explain", lv_ai_controller.lv_ai_explain);
+lv_router.post("/lv_ai/chat", lv_ai_controller.lv_ai_chat);
 
 /* ---------- 后台：分类管理 ---------- */
 lv_router.get("/lv_admin/category", lv_require_admin, lv_admin_controller.lv_admin_category_list);

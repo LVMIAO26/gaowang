@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：AI 非遗助手（对话设置、多轮对话、快捷提问、会话恢复）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 非遗助手 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_topbar.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_ai.css" />
+</head>
+<body>
+  <div id="lv_topbar"></div>
+
+  <main class="lv_page lv_ai_page">
+    <header class="lv_header">
+      <p class="lv_header__tag">AI 非遗助手</p>
+      <h1 class="lv_header__title">和 AI 聊聊非遗</h1>
+      <p class="lv_header__subtitle">回答基于本站 20 个非遗项目资料生成，仅供参考，请以官方信息为准</p>
+    </header>
+
+    <div class="lv_ai_layout">
+      <!-- 左侧：对话设置 -->
+      <aside class="lv_card lv_ai_side" aria-label="对话设置">
+        <h2 class="lv_ai_side__title">对话设置</h2>
+
+        <label class="lv_field lv_ai_side__field">
+          <span class="lv_field__label">聚焦项目</span>
+          <select class="lv_input lv_ai_side__select" id="lv_ai_heritage">
+            <option value="">全部非遗项目</option>
+          </select>
+        </label>
+
+        <p class="lv_ai_side__note">选择具体项目后，AI 的回答会更聚焦该项目的资料，适合深入了解某一门技艺。</p>
+
+        <div class="lv_ai_side__group">
+          <p class="lv_ai_side__label">快捷提问</p>
+          <div class="lv_ai_quick" id="lv_ai_quick"></div>
+        </div>
+
+        <button class="lv_btn lv_btn--ghost lv_ai_side__clear" id="lv_ai_clear" type="button">清空对话</button>
+      </aside>
+
+      <!-- 右侧：聊天 -->
+      <section class="lv_card lv_ai_chat" aria-label="AI 对话">
+        <div class="lv_ai_chat__head">
+          <span class="lv_ai_avatar lv_ai_avatar--bot" aria-hidden="true">AI</span>
+          <div>
+            <h2 class="lv_ai_chat__title">非遗小助手</h2>
+            <p class="lv_ai_chat__desc">已收录 20 个非遗项目资料，随时为你解答</p>
+          </div>
+        </div>
+
+        <div class="lv_ai_messages" id="lv_ai_messages" aria-live="polite"></div>
+
+        <div class="lv_ai_composer">
+          <textarea
+            class="lv_input lv_ai_composer__input"
+            id="lv_ai_input"
+            rows="3"
+            maxlength="500"
+            placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"
+            aria-label="输入问题"
+          ></textarea>
+          <div class="lv_ai_composer__bar">
+            <span class="lv_ai_composer__count" id="lv_ai_count">0 / 500</span>
+            <button class="lv_btn lv_ai_send" id="lv_ai_send" type="button">发送</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="lv_footer">
+      <p>吕淼 · 24001010930 · 传统非遗文化</p>
+    </footer>
+  </main>
+
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
+  <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_ai.js"></script>
+</body>
+</html>

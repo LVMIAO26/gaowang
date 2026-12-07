@@ -20,7 +20,8 @@
     { name: "传承档案", href: "inheritor.html", icon: "", match: ["inheritor.html", "inheritor_detail.html"] },
     { name: "地图探索", href: "map.html", icon: "", match: ["map.html"] },
     { name: "资讯中心", href: "news.html", icon: "", match: ["news.html"] },
-    { name: "非遗文创", href: "craft.html", icon: "", match: ["craft.html"] }
+    { name: "非遗文创", href: "craft.html", icon: "", match: ["craft.html"] },
+    { name: "AI 助手", href: "ai.html", icon: "", match: ["ai.html"] }
   ];
 
   const lv_holder = document.getElementById("lv_topbar");
@@ -58,7 +59,11 @@
 
   const lv_links = lv_nav_items
     .map(function (lv_item) {
-      const lv_class = "lv_topbar__link" + (lv_is_active(lv_item) ? " lv_topbar__link--active" : "");
+      const lv_is_ai = lv_item.href === "ai.html";
+      const lv_class =
+        "lv_topbar__link" +
+        (lv_is_ai ? " lv_topbar__link--ai" : "") +
+        (lv_is_active(lv_item) ? " lv_topbar__link--active" : "");
       return (
         '<li><a class="' + lv_class + '" href="./' + lv_item.href + '">' +
         lv_icon_html(lv_item) +

@@ -1232,3 +1232,63 @@
 - `code=500`：服务器内部错误
 
 说明：`nickname` 取当前登录用户名，`user_id` 取当前登录用户 id；返回值为新插入的留言对象。
+
+---
+
+## 接口 30：AI 非遗助手对话
+
+- 接口路径：`/api/lv_ai/chat`
+- HTTP 方法：`POST`
+- 修改时间：2026-12-07
+
+请求参数（JSON Body）：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| heritage_id | number | 否 | 当前浏览的非遗项目 id，传后会在系统提示中附上该项目完整资料 |
+| messages | array | 是 | 对话数组，元素为 `{ role, content }`；`role` 仅接受 `user` / `assistant`，服务端最多保留最后 8 条，且最后一条必须为 `user` |
+| messages[].content | string | 是 | 去首尾空格后 1-1000 字 |
+
+请求示例：
+
+```json
+{
+  "heritage_id": 4,
+  "messages": [
+    { "role": "user", "content": "蔚县剪纸有什么特点？" },
+    { "role": "assistant", "content": "……" },
+    { "role": "user", "content": "它常用的颜色有哪些？" }
+  ]
+}
+```
+
+成功响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "AI 回复成功",
+  "data": {
+    "reply": "蔚县剪纸以阴刻为主、阳刻为辅，刻后点染，色彩浓艳；常用品色点染，红、黄、绿等对比鲜明。"
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{
+  "code": 1,
+  "msg": "AI 服务暂时不可用，请稍后尝试",
+  "data": null
+}
+```
+
+失败码：
+
+- `code=2`：`messages` 缺失/为空、角色或内容长度不合法、最后一条不是 `user`、`heritage_id` 非法，`msg="参数不合法"`
+- `code=1`：`heritage_id` 对应项目不存在，`msg="非遗项目不存在"`
+- `code=1`：缺密钥、网络失败、额度不足或超时，`msg="AI 服务暂时不可用，请稍后尝试"`
+- `code=500`：服务器内部错误
+
+说明：无需登录。服务端会把本站 20 个非遗项目的目录（标题｜地区｜等级｜简介）作为 grounding 拼入 system prompt；传入 `heritage_id` 时再附加该项目详细介绍与制作步骤。调用硅基流动 `https://api.siliconflow.cn/v1/chat/completions`，超时 40 秒，`max_tokens=900`，密钥仅存放于 `backend/.env`。
