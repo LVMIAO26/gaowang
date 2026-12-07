@@ -15,7 +15,7 @@ require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 const lv_root_dir = path.join(__dirname, "..", "..");
 const lv_sql_md_path = path.join(lv_root_dir, "lv_database.md");
 const lv_db_name = process.env.DB_NAME || "lv_feiyi";
-const lv_table_list = ["lv_category", "lv_heritage", "lv_master", "lv_user", "lv_collect", "lv_view_log"];
+const lv_table_list = ["lv_category", "lv_heritage", "lv_master", "lv_user", "lv_collect", "lv_view_log", "lv_message"];
 
 /**
  * 从 Markdown 文本中按出现顺序提取所有 ```sql 代码块

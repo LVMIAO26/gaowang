@@ -1,6 +1,6 @@
 /*
   姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  文件说明：业务接口汇总路由（分类 / 项目 / 用户 / 收藏 / AI / 后台）
+  文件说明：业务接口汇总路由（分类 / 项目 / 传承人 / 留言 / 用户 / 收藏 / AI / 后台）
 */
 
 const express = require("express");
@@ -8,6 +8,8 @@ const { lv_require_user, lv_require_admin } = require("../middleware/lv_auth");
 
 const lv_category_controller = require("../controllers/lv_category_controller");
 const lv_heritage_controller = require("../controllers/lv_heritage_controller");
+const lv_master_controller = require("../controllers/lv_master_controller");
+const lv_message_controller = require("../controllers/lv_message_controller");
 const lv_user_controller = require("../controllers/lv_user_controller");
 const lv_collect_controller = require("../controllers/lv_collect_controller");
 const lv_ai_controller = require("../controllers/lv_ai_controller");
@@ -22,6 +24,14 @@ lv_router.get("/lv_category/list", lv_category_controller.lv_category_list);
 lv_router.get("/lv_heritage/list", lv_heritage_controller.lv_heritage_list);
 lv_router.get("/lv_heritage/detail", lv_heritage_controller.lv_heritage_detail);
 lv_router.get("/lv_heritage/search", lv_heritage_controller.lv_heritage_search);
+
+/* ---------- 前台：传承人 ---------- */
+lv_router.get("/lv_master/list", lv_master_controller.lv_master_list);
+lv_router.get("/lv_master/detail", lv_master_controller.lv_master_detail);
+
+/* ---------- 前台：互动留言 ---------- */
+lv_router.get("/lv_message/list", lv_message_controller.lv_message_list);
+lv_router.post("/lv_message/add", lv_require_user, lv_message_controller.lv_message_add);
 
 /* ---------- 前台：用户 ---------- */
 lv_router.post("/lv_user/register", lv_user_controller.lv_user_register);
