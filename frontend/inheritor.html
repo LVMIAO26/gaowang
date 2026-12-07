@@ -1,39 +1,52 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：传承人列表（占位页面，待实现具体内容）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：传承档案（传承人检索、卡片网格、分页与空态）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>传承人 | 传统非遗文化</title>
+  <title>非遗传承人 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_inheritor.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
-    <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
-      <h1 class="lv_header__title">传承人</h1>
-      <p class="lv_header__subtitle">国家级、省级非遗代表性传承人档案</p>
+  <main class="lv_page">
+    <header class="lv_inh__head">
+      <p class="lv_header__tag">传承档案</p>
+      <h1 class="lv_header__title">非遗传承人</h1>
+      <p class="lv_header__subtitle">国家级、省级、市级代表性传承人档案，记录技艺脉络与守艺人生</p>
+      <p class="lv_inh__count" id="lv_inh_total">正在加载传承人档案…</p>
     </header>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将在此展示传承人头像卡片、所属项目与代表作</p>
-      </section>
-    </main>
+    <section class="lv_inh__toolbar" aria-label="传承人检索">
+      <form class="lv_inh__search" id="lv_inh_search" role="search">
+        <input class="lv_input" type="search" id="lv_inh_kw" name="kw" autocomplete="off" placeholder="按姓名或非遗项目检索，回车搜索" aria-label="搜索传承人" />
+        <button class="lv_btn lv_btn--sm" type="submit">搜索</button>
+      </form>
+      <p class="lv_inh__hint">可按传承人姓名、所属非遗项目检索档案</p>
+    </section>
+
+    <section id="lv_inh_area" aria-live="polite">
+      <div class="lv_inh__grid" id="lv_inh_grid"></div>
+      <div class="lv_empty" id="lv_inh_empty" hidden></div>
+    </section>
+
+    <nav class="lv_pagination" id="lv_inh_pager" aria-label="传承人分页"></nav>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_inheritor.js"></script>
 </body>
 </html>

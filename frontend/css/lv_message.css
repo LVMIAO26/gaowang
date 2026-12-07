@@ -1,0 +1,203 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：互动留言页面样式（留言表单、登录提示、留言列表、分页与空态）
+*/
+
+/* ---------- 布局 ---------- */
+.lv_message__layout {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.lv_message__section_title {
+  margin-bottom: 14px;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--lv_color_red_deep);
+}
+
+/* ---------- 表单 ---------- */
+.lv_message__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lv_message__textarea {
+  min-height: 132px;
+  padding: 12px 14px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.lv_message__textarea:disabled {
+  background: rgba(239, 228, 208, 0.55);
+  color: var(--lv_color_muted);
+  cursor: not-allowed;
+}
+
+.lv_message__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+.lv_message__counter--error {
+  color: var(--lv_color_red);
+}
+
+.lv_message__submit {
+  width: 100%;
+}
+
+.lv_message__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.lv_message__login {
+  padding: 10px 14px;
+  border: 1px dashed rgba(179, 38, 30, 0.4);
+  border-radius: 8px;
+  background: rgba(179, 38, 30, 0.05);
+  color: var(--lv_color_muted);
+  font-size: 13.5px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.lv_message__login[hidden] {
+  display: none;
+}
+
+.lv_message__login a {
+  color: var(--lv_color_red_deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 列表 ---------- */
+.lv_message__list_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.35);
+}
+
+.lv_message__total {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+.lv_message__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lv_message__item {
+  padding: 16px 2px;
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.25);
+}
+
+.lv_message__item:last-child {
+  border-bottom: 0;
+}
+
+.lv_message__item_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lv_message__nick {
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_message__time {
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+.lv_message__content {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.85;
+  letter-spacing: 0.3px;
+  color: var(--lv_color_ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lv_message__loading {
+  padding: 30px 0;
+  text-align: center;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+.lv_message__pager {
+  margin-top: 18px;
+}
+
+/* ---------- 空态 ---------- */
+.lv_empty[hidden] {
+  display: none;
+}
+
+.lv_message__empty_mark {
+  font-size: 26px;
+  letter-spacing: 8px;
+  color: rgba(201, 162, 39, 0.65);
+}
+
+.lv_message__empty_title {
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_message__empty_tip {
+  font-size: 13px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .lv_message__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .lv_message__section_title {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_message__submit {
+    transition: none;
+  }
+}

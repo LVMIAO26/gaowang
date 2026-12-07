@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：关于我们（占位页面，待实现具体内容）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：关于我们（项目简介、资料来源、功能结构、技术栈与作者信息）
 -->
 <html lang="zh-CN">
 <head>
@@ -9,31 +10,136 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>关于我们 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_about.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
+  <main class="lv_page lv_about">
     <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
+      <p class="lv_header__tag">关于我们</p>
       <h1 class="lv_header__title">关于我们</h1>
-      <p class="lv_header__subtitle">项目介绍、技术选型与作者信息</p>
+      <p class="lv_header__subtitle">传统非遗文化网页 · 项目介绍、内容来源与技术构成</p>
     </header>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将在此介绍项目背景、页面结构与作者（吕淼 · 24001010930）</p>
-      </section>
-    </main>
+    <section class="lv_card" aria-labelledby="lv_about_intro_title">
+      <h2 class="lv_about__section_title" id="lv_about_intro_title">项目简介</h2>
+      <div class="lv_about__lead">
+        <p>传统非遗文化网页是一个面向 PC 端的课程项目，围绕中国非物质文化遗产展开，系统展示非遗的分类、代表性项目、传承人与传统技艺，帮助学习者在图文浏览与互动探索中理解非遗的文化价值。</p>
+        <p>站点提供项目检索、分类浏览、收藏与 AI 解读等功能，并以非遗地图按省份呈现项目分布；配套后台管理可维护分类、项目与传承人数据，形成从内容浏览到数据管理的完整闭环。</p>
+        <p>本站内容仅用于课程学习与展示，资料均整理自公开渠道；如涉版权问题，请联系删除。</p>
+      </div>
+    </section>
+
+    <section class="lv_card" aria-labelledby="lv_about_source_title">
+      <h2 class="lv_about__section_title" id="lv_about_source_title">数据与内容来源</h2>
+      <div class="lv_about__sources">
+        <a class="lv_about__source" href="https://www.ihchina.cn" target="_blank" rel="noopener">
+          <span class="lv_about__source_name">中国非物质文化遗产网</span>
+          <span class="lv_about__source_url">https://www.ihchina.cn</span>
+          <span class="lv_about__source_desc">查询国家级非遗代表性项目、代表性传承人与相关政策资讯。</span>
+        </a>
+        <a class="lv_about__source" href="https://ich.unesco.org" target="_blank" rel="noopener">
+          <span class="lv_about__source_name">联合国教科文组织非遗名录</span>
+          <span class="lv_about__source_url">https://ich.unesco.org</span>
+          <span class="lv_about__source_desc">了解人类非物质文化遗产代表作名录与国际保护实践。</span>
+        </a>
+        <a class="lv_about__source" href="https://www.news.cn" target="_blank" rel="noopener">
+          <span class="lv_about__source_name">新华网</span>
+          <span class="lv_about__source_url">https://www.news.cn</span>
+          <span class="lv_about__source_desc">获取非遗保护、节庆展演与传承活动的权威新闻报道。</span>
+        </a>
+        <a class="lv_about__source" href="https://feiyi.gmw.cn" target="_blank" rel="noopener">
+          <span class="lv_about__source_name">光明网非遗频道</span>
+          <span class="lv_about__source_url">https://feiyi.gmw.cn</span>
+          <span class="lv_about__source_desc">阅读非遗人物、传统技艺与当代传承故事的深度报道。</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="lv_card" aria-labelledby="lv_about_func_title">
+      <h2 class="lv_about__section_title" id="lv_about_func_title">功能结构</h2>
+      <div class="lv_about__modules">
+        <article class="lv_about__module">
+          <span class="lv_about__module_num">01</span>
+          <h3 class="lv_about__module_name">首页</h3>
+          <p class="lv_about__module_desc">轮播推荐、精选项目与分类入口，快速进入各内容板块。</p>
+        </article>
+        <article class="lv_about__module">
+          <span class="lv_about__module_num">02</span>
+          <h3 class="lv_about__module_name">非遗百科</h3>
+          <p class="lv_about__module_desc">民间文学、传统音乐、传统美术等十大类别总览。</p>
+        </article>
+        <article class="lv_about__module">
+          <span class="lv_about__module_num">03</span>
+          <h3 class="lv_about__module_name">项目库</h3>
+          <p class="lv_about__module_desc">分类筛选、最新 / 最热排序与分页浏览非遗项目。</p>
+        </article>
+        <article class="lv_about__module">
+          <span class="lv_about__module_num">04</span>
+          <h3 class="lv_about__module_name">传承档案</h3>
+          <p class="lv_about__module_desc">国家级、省级、市级代表性传承人档案与检索。</p>
+        </article>
+        <article class="lv_about__module">
+          <span class="lv_about__module_num">05</span>
+          <h3 class="lv_about__module_name">地图探索</h3>
+          <p class="lv_about__module_desc">以中国地图按省份查看非遗项目分布与明细。</p>
+        </article>
+        <article class="lv_about__module">
+          <span class="lv_about__module_num">06</span>
+          <h3 class="lv_about__module_name">资讯中心</h3>
+          <p class="lv_about__module_desc">汇集非遗保护、展演活动与传承实践的动态资讯。</p>
+        </article>
+        <article class="lv_about__module">
+          <span class="lv_about__module_num">07</span>
+          <h3 class="lv_about__module_name">非遗文创</h3>
+          <p class="lv_about__module_desc">展示传统纹样、技艺元素与文创设计灵感。</p>
+        </article>
+        <article class="lv_about__module">
+          <span class="lv_about__module_num">08</span>
+          <h3 class="lv_about__module_name">互动留言</h3>
+          <p class="lv_about__module_desc">交流参观体验、学习心得与技艺相关问题。</p>
+        </article>
+      </div>
+      <div class="lv_about__extra">
+        <span class="lv_about__extra_label">配套能力：</span>
+        <span class="lv_about__tag">登录注册</span>
+        <span class="lv_about__tag">个人中心</span>
+        <span class="lv_about__tag">收藏管理</span>
+        <span class="lv_about__tag">AI 深度解读</span>
+        <span class="lv_about__tag">后台管理（仪表盘 · 分类 / 项目 / 传承人 CRUD）</span>
+      </div>
+    </section>
+
+    <section class="lv_card" aria-labelledby="lv_about_tech_title">
+      <h2 class="lv_about__section_title" id="lv_about_tech_title">技术栈</h2>
+      <div class="lv_about__tags">
+        <span class="lv_about__tag">原生 HTML / CSS / JavaScript</span>
+        <span class="lv_about__tag">Node.js + Express（RESTful + MVC）</span>
+        <span class="lv_about__tag">MySQL 8（7 张业务表）</span>
+        <span class="lv_about__tag">ECharts（本地化引入）</span>
+        <span class="lv_about__tag">Swiper（本地化引入）</span>
+        <span class="lv_about__tag">硅基流动大模型（AI 解读）</span>
+      </div>
+    </section>
+
+    <section class="lv_card lv_about__author" aria-labelledby="lv_about_author_title">
+      <div class="lv_about__avatar" aria-hidden="true">吕</div>
+      <div class="lv_about__author_info">
+        <h2 class="lv_about__author_name" id="lv_about_author_title">吕淼 · 24001010930</h2>
+        <p class="lv_about__author_line">课程项目 · 传统非遗文化网页 · 前端 / 后端 / 数据库 / 内容整理</p>
+        <p class="lv_about__copyright">本站内容仅用于课程学习与展示，如涉版权请联系删除。</p>
+      </div>
+    </section>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
 </body>
 </html>

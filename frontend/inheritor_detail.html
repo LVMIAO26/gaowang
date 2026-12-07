@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：传承人详情（占位页面，待实现具体内容；文件名含 detail，不放入主导航）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：传承人详情（人物档案、代表项目与同分类传承人；文件名含 detail，不放入主导航）
 -->
 <html lang="zh-CN">
 <head>
@@ -9,31 +10,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>传承人详情 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_inheritor.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
-    <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
-      <h1 class="lv_header__title">传承人详情</h1>
-      <p class="lv_header__subtitle">展示传承人生平、代表作品与传承谱系</p>
-    </header>
+  <main class="lv_page lv_idetail">
+    <nav class="lv_idetail__breadcrumb" aria-label="面包屑导航">
+      <a href="./index.html">首页</a>
+      <span class="lv_idetail__sep">/</span>
+      <a href="./inheritor.html">传承档案</a>
+      <span class="lv_idetail__sep">/</span>
+      <span class="lv_idetail__current" id="lv_idetail_crumb">传承人档案</span>
+    </nav>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将根据地址栏参数读取传承人编号，展示详细档案</p>
+    <div id="lv_idetail_empty" hidden></div>
+
+    <article id="lv_idetail_main" hidden>
+      <section class="lv_card lv_idetail__hero">
+        <img class="lv_idetail__avatar" id="lv_idetail_avatar" src="./images/lv_avatar_01.svg" alt="传承人头像" />
+        <div class="lv_idetail__info">
+          <p class="lv_idetail__flagrow">
+            <span class="lv_tag lv_tag--national" id="lv_idetail_level">国家级</span>
+            <span class="lv_idetail__project_name" id="lv_idetail_project">所属项目</span>
+          </p>
+          <h1 class="lv_idetail__name" id="lv_idetail_name">传承人</h1>
+          <p class="lv_idetail__area" id="lv_idetail_area"></p>
+          <p class="lv_idetail__honor" id="lv_idetail_honor"></p>
+          <p class="lv_idetail__intro" id="lv_idetail_intro"></p>
+          <p class="lv_idetail__time" id="lv_idetail_time"></p>
+        </div>
       </section>
-    </main>
+
+      <section class="lv_card lv_idetail__block" id="lv_idetail_project_block">
+        <h2 class="lv_idetail__section_title">代表项目</h2>
+        <div class="lv_idetail__project">
+          <a class="lv_idetail__cover" id="lv_idetail_cover_link" href="./detail.html?id=1">
+            <img id="lv_idetail_cover" src="./images/lv_cover_01.svg" alt="非遗项目封面" />
+          </a>
+          <div class="lv_idetail__pinfo">
+            <p class="lv_idetail__prow">
+              <span class="lv_tag lv_tag--national" id="lv_idetail_plevel">国家级</span>
+              <span id="lv_idetail_parea"></span>
+            </p>
+            <h3 class="lv_idetail__ptitle" id="lv_idetail_ptitle">非遗项目</h3>
+            <p class="lv_idetail__pintro" id="lv_idetail_pintro"></p>
+            <p class="lv_idetail__views" id="lv_idetail_pviews"></p>
+            <a class="lv_btn lv_btn--sm" id="lv_idetail_pbtn" href="./detail.html?id=1">查看非遗项目</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lv_card lv_idetail__block">
+        <h2 class="lv_idetail__section_title">同分类传承人</h2>
+        <div class="lv_idetail__others" id="lv_idetail_others"></div>
+      </section>
+    </article>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_inheritor_detail.js"></script>
 </body>
 </html>

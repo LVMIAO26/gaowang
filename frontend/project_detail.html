@@ -1,39 +1,42 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：非遗项目详情（占位页面，待实现具体内容；文件名含 detail，不放入主导航）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：旧版项目详情入口，读取 id 后自动跳转到 detail.html（无 id 时返回 list.html）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>项目详情 | 传统非遗文化</title>
-  <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <title>项目详情跳转 | 传统非遗文化</title>
+  <link rel="stylesheet" href="./css/lv_page.css" />
 </head>
 <body>
-  <div id="lv_topbar"></div>
+  <main class="lv_page">
+    <section class="lv_empty">
+      <p>正在跳转到非遗项目详情…</p>
+      <p>若页面未自动跳转，请点击下方按钮继续访问。</p>
+      <p><a class="lv_btn" id="lv_pd_link" href="./list.html">返回项目库</a></p>
+    </section>
+    <noscript>
+      <p>当前浏览器禁用了 JavaScript，无法自动跳转，请<a href="./list.html">返回项目库</a>后重新选择项目。</p>
+    </noscript>
+  </main>
 
-  <div class="lv_page">
-    <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
-      <h1 class="lv_header__title">项目详情</h1>
-      <p class="lv_header__subtitle">查看单个非遗项目的历史渊源、技艺特色与传承人</p>
-    </header>
-
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将根据地址栏参数读取项目编号，展示项目图文、视频与相关传承人</p>
-      </section>
-    </main>
-
-    <footer class="lv_footer">
-      <p>吕淼 · 24001010930 · 传统非遗文化</p>
-    </footer>
-  </div>
-
-  <script src="./js/lv_topbar.js"></script>
+  <script>
+    (function (lv_window, lv_document) {
+      "use strict";
+      const lv_params = new lv_window.URLSearchParams(lv_window.location.search);
+      const lv_id = lv_params.get("id");
+      const lv_target = lv_id ? "./detail.html?id=" + encodeURIComponent(lv_id) : "./list.html";
+      const lv_link = lv_document.getElementById("lv_pd_link");
+      if (lv_link) {
+        lv_link.href = lv_target;
+        lv_link.textContent = lv_id ? "打开项目详情" : "返回项目库";
+      }
+      console.log("[lv_project_detail] 旧入口跳转：", lv_target);
+      lv_window.location.replace(lv_target);
+    })(window, document);
+  </script>
 </body>
 </html>

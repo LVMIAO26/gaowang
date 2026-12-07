@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：非遗地图（占位页面，待实现具体内容）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：非遗地图（ECharts 中国地图按省份着色、点击筛选省份项目，失败时降级为分组卡片）
 -->
 <html lang="zh-CN">
 <head>
@@ -9,31 +10,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>非遗地图 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_map.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
-    <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
+  <main class="lv_page">
+    <header class="lv_map__head">
+      <p class="lv_header__tag">地域探索</p>
       <h1 class="lv_header__title">非遗地图</h1>
-      <p class="lv_header__subtitle">按地域查看各地非遗项目分布</p>
+      <p class="lv_header__subtitle">按省份查看非遗项目分布，点击地图省份即可筛选下方项目</p>
     </header>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将在此展示可点击的省份地图与各地代表项目</p>
-      </section>
-    </main>
+    <section class="lv_map__stats" aria-label="非遗地图统计">
+      <div class="lv_map__stat">
+        <span class="lv_map__stat_num" id="lv_map_province_total">--</span>
+        <span class="lv_map__stat_label">覆盖省份</span>
+      </div>
+      <div class="lv_map__stat">
+        <span class="lv_map__stat_num" id="lv_map_item_total">--</span>
+        <span class="lv_map__stat_label">非遗项目</span>
+      </div>
+    </section>
+
+    <section class="lv_map__layout" aria-label="非遗地图与省份项目">
+      <div class="lv_card lv_map__chartcard">
+        <div class="lv_map__chart" id="lv_map_chart" role="img" aria-label="中国非遗项目分布地图"></div>
+        <div class="lv_map__fallback" id="lv_map_fallback" hidden></div>
+      </div>
+
+      <aside class="lv_card lv_map__panel" aria-label="省份非遗项目">
+        <div class="lv_map__panel_head">
+          <h2 class="lv_map__panel_title" id="lv_map_panel_title">省份项目</h2>
+          <button class="lv_map__reset" id="lv_map_reset" type="button" hidden>查看全部</button>
+        </div>
+        <div class="lv_map__list" id="lv_map_list"></div>
+      </aside>
+    </section>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_echarts.min.js"></script>
+  <script src="./js/lv_map.js"></script>
 </body>
 </html>

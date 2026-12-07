@@ -1,0 +1,228 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：资讯中心页面样式（分类筛选、焦点卡、资讯列表、锚点高亮）
+*/
+
+/* ---------- 分类筛选 ---------- */
+.lv_news__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lv_news__filter {
+  padding: 7px 22px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.85);
+  color: var(--lv_color_muted);
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lv_news__filter:hover {
+  border-color: var(--lv_color_gold);
+  color: var(--lv_color_red_deep);
+}
+
+.lv_news__filter--active {
+  background: linear-gradient(135deg, #e7c07a 0%, #c9a227 100%);
+  border-color: transparent;
+  color: #3a2410;
+  box-shadow: 0 6px 14px rgba(200, 150, 67, 0.3);
+}
+
+.lv_news__count {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 元信息 ---------- */
+.lv_news__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+.lv_news__date {
+  letter-spacing: 1px;
+}
+
+/* ---------- 焦点卡 ---------- */
+.lv_news__focus_wrap[hidden] {
+  display: none;
+}
+
+.lv_news__focus {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 32px;
+  border-color: rgba(179, 38, 30, 0.24);
+  background: linear-gradient(150deg, rgba(255, 250, 240, 0.97) 0%, rgba(246, 239, 225, 0.92) 100%);
+  scroll-margin-top: 90px;
+}
+
+.lv_news__focus::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.18) 0%, rgba(201, 162, 39, 0) 70%);
+  pointer-events: none;
+}
+
+.lv_news__focus_label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--lv_color_red_deep);
+  color: #fdf6e8;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.lv_news__focus_title {
+  margin: 10px 0 8px;
+  font-size: 23px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  color: var(--lv_color_red_deep);
+}
+
+/* ---------- 资讯列表 ---------- */
+.lv_news__list {
+  display: grid;
+  gap: 18px;
+}
+
+.lv_news__item {
+  scroll-margin-top: 90px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lv_news__item[hidden] {
+  display: none;
+}
+
+.lv_news__title {
+  margin: 8px 0 6px;
+  font-size: 18px;
+  line-height: 1.65;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_news__summary {
+  font-size: 14px;
+  line-height: 1.85;
+  letter-spacing: 0.3px;
+  color: var(--lv_color_muted);
+}
+
+.lv_news__source {
+  display: inline-block;
+  margin-top: 10px;
+  padding-bottom: 1px;
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.6);
+  color: #8a6a12;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.lv_news__source:hover,
+.lv_news__source:focus-visible {
+  color: var(--lv_color_red_deep);
+  border-color: rgba(179, 38, 30, 0.6);
+  outline: none;
+}
+
+/* 锚点跳转后的高亮 */
+.lv_news__item--highlight {
+  animation: lv_news_flash 2.2s ease;
+}
+
+@keyframes lv_news_flash {
+  0% {
+    border-color: rgba(179, 38, 30, 0.6);
+    box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.32);
+  }
+  45% {
+    box-shadow: 0 0 0 6px rgba(179, 38, 30, 0.06);
+  }
+  100% {
+    border-color: rgba(201, 162, 39, 0.22);
+    box-shadow: 0 10px 26px rgba(80, 48, 30, 0.08);
+  }
+}
+
+/* ---------- 空态 ---------- */
+.lv_empty[hidden] {
+  display: none;
+}
+
+.lv_news__empty_mark {
+  font-size: 26px;
+  letter-spacing: 8px;
+  color: rgba(201, 162, 39, 0.65);
+}
+
+.lv_news__empty_title {
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_news__empty_tip {
+  font-size: 13px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .lv_news__focus {
+    padding: 22px 20px;
+  }
+
+  .lv_news__focus_title {
+    font-size: 19px;
+  }
+
+  .lv_news__title {
+    font-size: 16.5px;
+  }
+
+  .lv_news__filter {
+    padding: 6px 16px;
+    font-size: 13.5px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_news__filter,
+  .lv_news__item,
+  .lv_news__source {
+    transition: none;
+  }
+
+  .lv_news__item--highlight {
+    animation: none;
+  }
+}

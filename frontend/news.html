@@ -1,39 +1,57 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：非遗资讯（占位页面，待实现具体内容）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：资讯中心（真实资讯列表、焦点卡、分类筛选、锚点定位）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>非遗资讯 | 传统非遗文化</title>
+  <title>资讯中心 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_news.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
+  <main class="lv_page">
     <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
-      <h1 class="lv_header__title">非遗资讯</h1>
-      <p class="lv_header__subtitle">政策、展览、活动与节庆动态</p>
+      <p class="lv_header__tag">资讯中心</p>
+      <h1 class="lv_header__title">非遗动态</h1>
+      <p class="lv_header__subtitle">汇集非遗领域的政策发布、国际交流、展览活动与传承实践</p>
     </header>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将在此展示资讯列表、发布时间与详情入口</p>
-      </section>
-    </main>
+    <section class="lv_news__filters" id="lv_news_filters" role="group" aria-label="资讯分类筛选">
+      <button class="lv_news__filter lv_news__filter--active" type="button" data-lv_cate="all">全部</button>
+      <button class="lv_news__filter" type="button" data-lv_cate="policy">政策</button>
+      <button class="lv_news__filter" type="button" data-lv_cate="intl">国际</button>
+      <button class="lv_news__filter" type="button" data-lv_cate="activity">活动</button>
+      <button class="lv_news__filter" type="button" data-lv_cate="exhibition">展览</button>
+      <button class="lv_news__filter" type="button" data-lv_cate="inheritance">传承</button>
+    </section>
+
+    <p class="lv_news__count" id="lv_news_count">正在加载资讯…</p>
+
+    <section class="lv_news__focus_wrap" id="lv_news_focus_wrap" aria-live="polite"></section>
+
+    <section class="lv_news__list" id="lv_news_list" aria-label="非遗资讯列表"></section>
+
+    <div class="lv_empty" id="lv_news_empty" hidden>
+      <p class="lv_news__empty_mark">✦ ✦ ✦</p>
+      <p class="lv_news__empty_title">该分类下暂无资讯</p>
+      <p class="lv_news__empty_tip">试试切换其他分类查看</p>
+    </div>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_news.js"></script>
 </body>
 </html>

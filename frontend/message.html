@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：互动留言（占位页面，待实现具体内容）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：互动留言（登录校验、留言表单、字数统计、留言列表与分页）
 -->
 <html lang="zh-CN">
 <head>
@@ -9,31 +10,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>互动留言 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_message.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
+  <main class="lv_page">
     <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
-      <h1 class="lv_header__title">互动留言</h1>
-      <p class="lv_header__subtitle">观众交流区，记录你与非遗的故事</p>
+      <p class="lv_header__tag">互动留言</p>
+      <h1 class="lv_header__title">留下你与非遗的故事</h1>
+      <p class="lv_header__subtitle">记录一次参观、一件器物或一段与手艺相遇的经历</p>
     </header>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将在此提供留言表单、留言列表与时间显示</p>
+    <div class="lv_message__layout">
+      <section class="lv_card lv_message__form_card" aria-labelledby="lv_message_form_title">
+        <h2 class="lv_message__section_title" id="lv_message_form_title">写下留言</h2>
+        <form class="lv_message__form" id="lv_message_form" novalidate>
+          <label class="lv_field__label" for="lv_message_content">留言内容</label>
+          <textarea class="lv_input lv_message__textarea" id="lv_message_content" name="content" rows="5" maxlength="200" placeholder="5~200 字，说说你与非遗的故事…"></textarea>
+          <div class="lv_message__meta">
+            <span class="lv_message__hint" id="lv_message_hint">5~200 字</span>
+            <span class="lv_message__counter" id="lv_message_counter">0 / 200</span>
+          </div>
+          <button class="lv_btn lv_btn--red lv_message__submit" id="lv_message_submit" type="submit">提交留言</button>
+          <p class="lv_message__login" id="lv_message_login" hidden>
+            请先登录后留言，<a href="./login.html?redirect=message.html">前往登录</a>
+          </p>
+        </form>
       </section>
-    </main>
+
+      <section class="lv_card lv_message__list_card" aria-labelledby="lv_message_list_title">
+        <div class="lv_message__list_head">
+          <h2 class="lv_message__section_title" id="lv_message_list_title">大家的留言</h2>
+          <span class="lv_message__total" id="lv_message_total">共 0 条</span>
+        </div>
+        <ul class="lv_message__list" id="lv_message_list"></ul>
+        <div class="lv_empty" id="lv_message_empty" hidden></div>
+        <nav class="lv_pagination lv_message__pager" id="lv_message_pager" aria-label="留言分页"></nav>
+      </section>
+    </div>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
+  <script src="./js/lv_message.js"></script>
 </body>
 </html>

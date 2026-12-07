@@ -1,39 +1,204 @@
 <!DOCTYPE html>
 <!--
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-  页面说明：技艺流程（占位页面，待实现具体内容）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  页面说明：非遗文创（简介、8 个文创方向、参与方式）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>技艺流程 | 传统非遗文化</title>
+  <title>非遗文创 | 传统非遗文化</title>
   <link rel="stylesheet" href="./css/lv_topbar.css" />
-  <link rel="stylesheet" href="./css/lv_stub.css" />
+  <link rel="stylesheet" href="./css/lv_page.css" />
+  <link rel="stylesheet" href="./css/lv_craft.css" />
 </head>
 <body>
   <div id="lv_topbar"></div>
 
-  <div class="lv_page">
+  <main class="lv_page">
     <header class="lv_header">
-      <p class="lv_header__tag">页面开发中</p>
-      <h1 class="lv_header__title">技艺流程</h1>
-      <p class="lv_header__subtitle">以图文拆解传统技艺的制作工序</p>
+      <p class="lv_header__tag">非遗文创</p>
+      <h1 class="lv_header__title">让传统技艺走进日常</h1>
+      <p class="lv_header__subtitle">把传统技艺的纹样、造型与工序，转化为现代生活里的器物与体验</p>
     </header>
 
-    <main class="lv_main">
-      <section class="lv_stub">
-        <p class="lv_stub__mark">✦ ✦ ✦</p>
-        <p class="lv_stub__text">该页面内容正在制作中</p>
-        <p class="lv_stub__tip">后续将在此按步骤展示选料、加工、成型、烧制等工艺环节</p>
-      </section>
-    </main>
+    <section class="lv_card lv_craft__intro" aria-labelledby="lv_craft_intro_title">
+      <h2 class="lv_craft__card_title" id="lv_craft_intro_title">关于非遗文创</h2>
+      <p>
+        非遗文创以<strong>传统技艺为内核</strong>，以<strong>现代生活为载体</strong>，把纹样、色彩、造型与手工工序，
+        转化为日常可用的器物、服饰与节庆用品，让手艺在使用中被看见、被理解。
+      </p>
+      <p>
+        各地通过非遗工坊、博物馆文创、节庆市集等方式推动传承：手艺人获得持续实践的舞台，
+        公众也能在购买与体验中走近非遗，形成保护与传播的良性循环。
+      </p>
+    </section>
+
+    <section aria-label="非遗文创方向">
+      <div class="lv_grid lv_craft__grid">
+        <article class="lv_card_item lv_craft__card">
+          <div class="lv_card_item__cover">
+            <img src="./images/lv_cover_01.svg" alt="蔚县剪纸封面" loading="lazy" />
+          </div>
+          <div class="lv_card_item__body">
+            <h3 class="lv_card_item__title">蔚县剪纸</h3>
+            <p class="lv_craft__meta">河北蔚县 <span class="lv_tag lv_tag--national">国家级</span></p>
+            <p class="lv_craft__desc">
+              以阴刻为主、阳刻为辅，点染设色浓烈明快，刀口细密。窗花、灯饰、红包与包装设计中的镂空语言，让剪纸的刀味与年味走进现代生活。
+            </p>
+            <ul class="lv_craft__pills">
+              <li class="lv_craft__pill">窗花灯饰</li>
+              <li class="lv_craft__pill">红包包装</li>
+              <li class="lv_craft__pill">纹样设计</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lv_card_item lv_craft__card">
+          <div class="lv_card_item__cover">
+            <img src="./images/lv_cover_02.svg" alt="苏绣封面" loading="lazy" />
+          </div>
+          <div class="lv_card_item__body">
+            <h3 class="lv_card_item__title">苏绣</h3>
+            <p class="lv_craft__meta">江苏苏州 <span class="lv_tag lv_tag--national">国家级</span></p>
+            <p class="lv_craft__desc">
+              以针代笔、以线晕色，针脚细密如发，双面绣尤为精妙。团扇、丝巾、胸针与服饰刺绣，是苏绣常见的文创转化方向。
+            </p>
+            <ul class="lv_craft__pills">
+              <li class="lv_craft__pill">团扇</li>
+              <li class="lv_craft__pill">丝巾</li>
+              <li class="lv_craft__pill">服饰刺绣</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lv_card_item lv_craft__card">
+          <div class="lv_card_item__cover">
+            <img src="./images/lv_cover_04.svg" alt="景德镇手工制瓷技艺封面" loading="lazy" />
+          </div>
+          <div class="lv_card_item__body">
+            <h3 class="lv_card_item__title">景德镇手工制瓷技艺</h3>
+            <p class="lv_craft__meta">江西景德镇 <span class="lv_tag lv_tag--national">国家级</span></p>
+            <p class="lv_craft__desc">
+              拉坯、利坯、施釉、烧成等工序环环相扣，青花、粉彩、颜色釉各具面貌。茶器、香器、餐具与家居陈设，让瓷艺重新回到日常。
+            </p>
+            <ul class="lv_craft__pills">
+              <li class="lv_craft__pill">茶器</li>
+              <li class="lv_craft__pill">香器</li>
+              <li class="lv_craft__pill">家居陈设</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lv_card_item lv_craft__card">
+          <div class="lv_card_item__cover">
+            <img src="./images/lv_cover_05.svg" alt="杨柳青木版年画封面" loading="lazy" />
+          </div>
+          <div class="lv_card_item__body">
+            <h3 class="lv_card_item__title">杨柳青木版年画</h3>
+            <p class="lv_craft__meta">天津 <span class="lv_tag lv_tag--national">国家级</span></p>
+            <p class="lv_craft__desc">
+              半印半画，先以木版印出轮廓，再手工开脸、敷色，娃娃与仕女形象生动传神。年礼、装饰画、红包与节庆视觉是其常见的文创方向。
+            </p>
+            <ul class="lv_craft__pills">
+              <li class="lv_craft__pill">年礼</li>
+              <li class="lv_craft__pill">装饰画</li>
+              <li class="lv_craft__pill">节庆视觉</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lv_card_item lv_craft__card">
+          <div class="lv_card_item__cover">
+            <img src="./images/lv_cover_11.svg" alt="潍坊风筝制作技艺封面" loading="lazy" />
+          </div>
+          <div class="lv_card_item__body">
+            <h3 class="lv_card_item__title">潍坊风筝制作技艺</h3>
+            <p class="lv_craft__meta">山东潍坊 <span class="lv_tag lv_tag--national">国家级</span></p>
+            <p class="lv_craft__desc">
+              扎、糊、绘、放四艺兼备，龙头蜈蚣等传统题材造型夸张、色彩明快。亲子手作、城市 IP 与户外活动，为风筝技艺打开新的使用场景。
+            </p>
+            <ul class="lv_craft__pills">
+              <li class="lv_craft__pill">亲子手作</li>
+              <li class="lv_craft__pill">城市 IP</li>
+              <li class="lv_craft__pill">户外活动</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lv_card_item lv_craft__card">
+          <div class="lv_card_item__cover">
+            <img src="./images/lv_cover_09.svg" alt="南京云锦织造技艺封面" loading="lazy" />
+          </div>
+          <div class="lv_card_item__body">
+            <h3 class="lv_card_item__title">南京云锦织造技艺</h3>
+            <p class="lv_craft__meta">江苏南京 <span class="lv_tag lv_tag--national">国家级</span></p>
+            <p class="lv_craft__desc">
+              大花楼木织机由上下两人配合，一天仅能织出数厘米，素有“寸锦寸金”之说。丝巾、领带、礼服面料与纹样授权，是云锦走近生活的方式。
+            </p>
+            <ul class="lv_craft__pills">
+              <li class="lv_craft__pill">丝巾</li>
+              <li class="lv_craft__pill">礼服面料</li>
+              <li class="lv_craft__pill">纹样授权</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lv_card_item lv_craft__card">
+          <div class="lv_card_item__cover">
+            <img src="./images/lv_cover_12.svg" alt="自贡灯会封面" loading="lazy" />
+          </div>
+          <div class="lv_card_item__body">
+            <h3 class="lv_card_item__title">自贡灯会</h3>
+            <p class="lv_craft__meta">四川自贡 <span class="lv_tag lv_tag--national">国家级</span></p>
+            <p class="lv_craft__desc">
+              以竹篾、钢丝扎骨，裱糊绸布，再施彩绘与内透光，题材从传统故事到现代主题。夜游灯组、城市光影与节庆装置是其主要的文创场景。
+            </p>
+            <ul class="lv_craft__pills">
+              <li class="lv_craft__pill">夜游灯组</li>
+              <li class="lv_craft__pill">城市光影</li>
+              <li class="lv_craft__pill">节庆装置</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lv_card_item lv_craft__card">
+          <div class="lv_card_item__cover">
+            <img src="./images/lv_cover_13.svg" alt="苏州玉雕封面" loading="lazy" />
+          </div>
+          <div class="lv_card_item__body">
+            <h3 class="lv_card_item__title">苏州玉雕</h3>
+            <p class="lv_craft__meta">江苏苏州 <span class="lv_tag lv_tag--national">国家级</span></p>
+            <p class="lv_craft__desc">
+              讲究因材施艺、俏色巧雕，在方寸之间经营山水人物与花鸟。文房小件、首饰与收藏摆件，延续着玉雕温润文雅的气质。
+            </p>
+            <ul class="lv_craft__pills">
+              <li class="lv_craft__pill">文房小件</li>
+              <li class="lv_craft__pill">首饰</li>
+              <li class="lv_craft__pill">收藏摆件</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lv_card lv_craft__join" aria-labelledby="lv_craft_join_title">
+      <h2 class="lv_craft__card_title" id="lv_craft_join_title">参与方式</h2>
+      <ul class="lv_craft__join_list">
+        <li>关注各地非遗馆、非遗工坊发布的体验活动，亲手尝试剪纸、制瓷、刺绣等工序。</li>
+        <li>选择正规渠道购买非遗文创产品，了解作品背后的技艺与传承人。</li>
+        <li>尊重传承人与传统纹样，不随意篡改、恶搞或用于不当商业用途。</li>
+      </ul>
+    </section>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>
     </footer>
-  </div>
+  </main>
 
+  <script src="./js/lv_api.js"></script>
+  <script src="./js/lv_util.js"></script>
   <script src="./js/lv_topbar.js"></script>
 </body>
 </html>

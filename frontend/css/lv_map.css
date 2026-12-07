@@ -1,0 +1,316 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：非遗地图页样式（统计条、ECharts 地图容器、省份项目面板、降级分组卡片）
+*/
+
+[hidden] {
+  display: none !important;
+}
+
+.lv_map__head {
+  text-align: center;
+}
+
+/* ---------- 顶部统计 ---------- */
+.lv_map__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.lv_map__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 160px;
+  padding: 14px 28px;
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.86);
+  box-shadow: 0 10px 24px rgba(80, 48, 30, 0.07);
+}
+
+.lv_map__stat_num {
+  font-size: 32px;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_map__stat_label {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-indent: 3px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 主体布局 ---------- */
+.lv_map__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.lv_map__chartcard {
+  width: 100%;
+  padding: 16px 18px 10px;
+}
+
+.lv_map__chart {
+  width: 100%;
+  height: 520px;
+}
+
+/* ---------- 降级分组卡片 ---------- */
+.lv_map__fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 520px;
+  padding: 6px 4px;
+  overflow-y: auto;
+}
+
+.lv_map__note {
+  padding: 8px 12px;
+  border-left: 3px solid var(--lv_color_gold);
+  border-radius: 0 8px 8px 0;
+  background: rgba(201, 162, 39, 0.1);
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: #7a5a1a;
+}
+
+.lv_map__fallback_group {
+  padding: 14px 16px;
+  border: 1px solid rgba(201, 162, 39, 0.24);
+  border-radius: 10px;
+  background: rgba(255, 253, 247, 0.9);
+}
+
+.lv_map__fallback_title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_map__fallback_count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--lv_color_muted);
+}
+
+.lv_map__fallback_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
+}
+
+.lv_map__fallback_link {
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.6);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.lv_map__fallback_link:hover {
+  border-color: var(--lv_color_red);
+  color: var(--lv_color_red_deep);
+}
+
+/* ---------- 省份项目面板 ---------- */
+.lv_map__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.lv_map__panel_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(201, 162, 39, 0.4);
+}
+
+.lv_map__panel_title {
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_map__reset {
+  padding: 4px 14px;
+  border: 1px solid rgba(179, 38, 30, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lv_color_red_deep);
+  font-family: inherit;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lv_map__reset:hover {
+  border-color: transparent;
+  background: var(--lv_color_red_deep);
+  color: #fdf6e8;
+}
+
+.lv_map__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 520px;
+  padding-right: 4px;
+  overflow-y: auto;
+}
+
+.lv_map__card {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.24);
+  border-radius: 10px;
+  background: rgba(255, 253, 247, 0.92);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lv_map__card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 162, 39, 0.55);
+  box-shadow: 0 12px 24px rgba(80, 48, 30, 0.14);
+}
+
+.lv_map__cover {
+  flex-shrink: 0;
+  width: 104px;
+  height: 68px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1c0f0d;
+}
+
+.lv_map__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.lv_map__card:hover .lv_map__cover img {
+  transform: scale(1.05);
+}
+
+.lv_map__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lv_map__title {
+  overflow: hidden;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--lv_color_red_deep);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv_map__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: var(--lv_color_muted);
+}
+
+.lv_map__views {
+  font-size: 12px;
+  color: #9d8a78;
+}
+
+.lv_map__empty {
+  min-height: 200px;
+  font-size: 13.5px;
+}
+
+.lv_map__empty_actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 980px) {
+  .lv_map__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lv_map__list {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .lv_map__stat {
+    min-width: 132px;
+    padding: 12px 18px;
+  }
+
+  .lv_map__stat_num {
+    font-size: 26px;
+  }
+
+  .lv_map__chart {
+    height: 380px;
+  }
+
+  .lv_map__chartcard {
+    padding: 10px 8px 4px;
+  }
+
+  .lv_map__fallback {
+    max-height: none;
+  }
+
+  .lv_map__panel {
+    padding: 16px 14px;
+  }
+
+  .lv_map__cover {
+    width: 84px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_map__card,
+  .lv_map__cover img,
+  .lv_map__reset,
+  .lv_map__fallback_link {
+    transition: none;
+  }
+}

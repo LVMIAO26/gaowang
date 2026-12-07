@@ -1,0 +1,577 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：传承档案列表与传承人详情页样式（宣纸浅色风格，朱红与鎏金点缀）
+*/
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 列表页头 ---------- */
+.lv_inh__head {
+  text-align: center;
+}
+
+.lv_inh__count {
+  margin-top: 10px;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+.lv_inh__count strong {
+  color: var(--lv_color_red_deep);
+  font-weight: 700;
+}
+
+/* ---------- 检索工具条 ---------- */
+.lv_inh__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid rgba(201, 162, 39, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.86);
+  box-shadow: 0 8px 20px rgba(80, 48, 30, 0.06);
+}
+
+.lv_inh__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 240px;
+  max-width: 560px;
+}
+
+.lv_inh__search .lv_input {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+}
+
+.lv_inh__search .lv_btn {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 26px;
+  border-radius: 999px;
+}
+
+.lv_inh__hint {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 传承人卡片 ---------- */
+.lv_inh__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.lv_inh__card {
+  gap: 12px;
+  padding: 20px 20px 18px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.lv_inh__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lv_inh__avatar {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border: 2px solid rgba(201, 162, 39, 0.6);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--lv_color_paper_deep);
+  box-shadow: 0 8px 18px rgba(80, 48, 30, 0.16);
+  transition: transform 0.25s ease;
+}
+
+.lv_inh__card:hover .lv_inh__avatar {
+  transform: scale(1.05);
+}
+
+.lv_inh__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lv_inh__name {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_inh__project {
+  overflow: hidden;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv_inh__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+.lv_inh__honor {
+  overflow: hidden;
+  padding: 7px 12px;
+  border-left: 3px solid var(--lv_color_gold);
+  border-radius: 0 8px 8px 0;
+  background: rgba(201, 162, 39, 0.1);
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+  color: #7a5a1a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv_inh__intro {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 42px;
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: 0.3px;
+  color: var(--lv_color_muted);
+}
+
+.lv_inh__more {
+  align-self: flex-end;
+  margin-top: auto;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--lv_color_gold);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.lv_inh__card:hover .lv_inh__more {
+  color: var(--lv_color_red_deep);
+  transform: translateX(3px);
+}
+
+/* ---------- 加载骨架 / 空态 / 错误 ---------- */
+.lv_inh__skeleton {
+  min-height: 238px;
+  border: 1px solid rgba(201, 162, 39, 0.18);
+  border-radius: 12px;
+  background: linear-gradient(100deg, rgba(239, 228, 208, 0.45) 20%, rgba(255, 253, 247, 0.9) 40%, rgba(239, 228, 208, 0.45) 60%);
+  background-size: 220% 100%;
+  animation: lv_inh_shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes lv_inh_shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.lv_inh__mark {
+  font-size: 26px;
+  letter-spacing: 8px;
+  color: rgba(201, 162, 39, 0.65);
+}
+
+.lv_inh__empty_title {
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_inh__empty_tip {
+  font-size: 13px;
+  color: var(--lv_color_muted);
+}
+
+.lv_inh__empty_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* ---------- 详情页 ---------- */
+.lv_idetail {
+  gap: 20px;
+}
+
+.lv_idetail__breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+.lv_idetail__breadcrumb a {
+  color: var(--lv_color_muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lv_idetail__breadcrumb a:hover {
+  color: var(--lv_color_red_deep);
+}
+
+.lv_idetail__sep {
+  color: rgba(111, 92, 76, 0.45);
+}
+
+.lv_idetail__current {
+  color: var(--lv_color_red_deep);
+}
+
+.lv_idetail__hero {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 30px;
+}
+
+.lv_idetail__avatar {
+  width: 180px;
+  height: 180px;
+  border: 3px solid rgba(201, 162, 39, 0.6);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--lv_color_paper_deep);
+  box-shadow: 0 16px 32px rgba(80, 48, 30, 0.2);
+}
+
+.lv_idetail__info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lv_idetail__flagrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lv_idetail__project_name {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+.lv_idetail__name {
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: 6px;
+  text-indent: 6px;
+  color: var(--lv_color_red_deep);
+  text-shadow: 0 2px 0 rgba(201, 162, 39, 0.22);
+}
+
+.lv_idetail__area {
+  font-size: 13.5px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+.lv_idetail__honor {
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.14);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: #7a5a1a;
+}
+
+.lv_idetail__intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #4f3a28;
+}
+
+.lv_idetail__time {
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: #9d8a78;
+}
+
+.lv_idetail__block {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lv_idetail__section_title {
+  position: relative;
+  padding-left: 16px;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_idetail__section_title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--lv_color_gold) 0%, var(--lv_color_red) 100%);
+  transform: translateY(-50%);
+}
+
+/* ---------- 代表项目 ---------- */
+.lv_idetail__project {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+.lv_idetail__cover {
+  display: block;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1c0f0d;
+  box-shadow: 0 12px 26px rgba(60, 30, 18, 0.18);
+}
+
+.lv_idetail__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.lv_idetail__cover:hover img {
+  transform: scale(1.05);
+}
+
+.lv_idetail__pinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lv_idetail__prow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+.lv_idetail__ptitle {
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_idetail__pintro {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--lv_color_muted);
+}
+
+.lv_idetail__views {
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: #9d8a78;
+}
+
+/* ---------- 同分类传承人 ---------- */
+.lv_idetail__others {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lv_idetail__other {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(201, 162, 39, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.92);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lv_idetail__other:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 162, 39, 0.55);
+  box-shadow: 0 14px 26px rgba(80, 48, 30, 0.14);
+}
+
+.lv_idetail__other_avatar {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(201, 162, 39, 0.55);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--lv_color_paper_deep);
+}
+
+.lv_idetail__other_body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lv_idetail__other_name {
+  overflow: hidden;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--lv_color_red_deep);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv_idetail__other_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--lv_color_muted);
+}
+
+.lv_idetail__muted {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+.lv_idetail__empty_actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+  .lv_idetail__hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  .lv_idetail__info {
+    align-items: center;
+  }
+
+  .lv_idetail__honor {
+    align-self: center;
+  }
+
+  .lv_idetail__project {
+    grid-template-columns: 1fr;
+  }
+
+  .lv_idetail__other {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .lv_idetail__other_body {
+    align-items: center;
+  }
+
+  .lv_idetail__others {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lv_inh__toolbar {
+    padding: 12px 14px;
+  }
+
+  .lv_inh__search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .lv_inh__search .lv_input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lv_inh__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lv_idetail__hero {
+    padding: 22px 18px;
+  }
+
+  .lv_idetail__avatar {
+    width: 132px;
+    height: 132px;
+  }
+
+  .lv_idetail__name {
+    letter-spacing: 3px;
+    text-indent: 3px;
+  }
+
+  .lv_idetail__others {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_inh__avatar,
+  .lv_inh__more,
+  .lv_idetail__cover img,
+  .lv_idetail__other,
+  .lv_idetail__breadcrumb a {
+    transition: none;
+  }
+
+  .lv_inh__skeleton {
+    animation: none;
+  }
+}

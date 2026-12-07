@@ -1,0 +1,264 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：关于我们页样式（项目简介、资料来源卡片、功能网格、技术栈标签、作者卡）
+*/
+
+.lv_about {
+  gap: 24px;
+}
+
+.lv_about__section_title {
+  position: relative;
+  margin-bottom: 18px;
+  padding-left: 16px;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_about__section_title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--lv_color_gold) 0%, var(--lv_color_red) 100%);
+  transform: translateY(-50%);
+}
+
+/* ---------- 项目简介 ---------- */
+.lv_about__lead p {
+  margin-bottom: 12px;
+  font-size: 15.5px;
+  line-height: 2;
+  color: var(--lv_color_ink);
+  text-indent: 2em;
+}
+
+.lv_about__lead p:last-child {
+  margin-bottom: 0;
+  font-size: 13.5px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 资料来源 ---------- */
+.lv_about__sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.lv_about__source {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 39, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.92);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lv_about__source::after {
+  content: "";
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.16) 0%, rgba(201, 162, 39, 0) 70%);
+}
+
+.lv_about__source:hover,
+.lv_about__source:focus-visible {
+  transform: translateY(-5px);
+  border-color: rgba(201, 162, 39, 0.6);
+  box-shadow: 0 18px 34px rgba(80, 48, 30, 0.15);
+  outline: none;
+}
+
+.lv_about__source_name {
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_about__source_url {
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: var(--lv_color_gold);
+  word-break: break-all;
+}
+
+.lv_about__source_desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 功能结构 ---------- */
+.lv_about__modules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lv_about__module {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid rgba(201, 162, 39, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lv_about__module:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 162, 39, 0.55);
+  box-shadow: 0 14px 28px rgba(80, 48, 30, 0.13);
+}
+
+.lv_about__module_num {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(201, 162, 39, 0.85);
+}
+
+.lv_about__module_name {
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_about__module_desc {
+  font-size: 12.5px;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+  color: var(--lv_color_muted);
+}
+
+.lv_about__extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(201, 162, 39, 0.4);
+}
+
+.lv_about__extra_label {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 技术栈 ---------- */
+.lv_about__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lv_about__tag {
+  padding: 6px 18px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.85);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #7a5a1a;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.lv_about__tag:hover {
+  border-color: var(--lv_color_red);
+  background: rgba(179, 38, 30, 0.06);
+  color: var(--lv_color_red_deep);
+}
+
+/* ---------- 作者卡 ---------- */
+.lv_about__author {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 28px;
+}
+
+.lv_about__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border: 2px solid rgba(201, 162, 39, 0.6);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8c1a14 0%, #5c1310 100%);
+  color: #f3e6cc;
+  font-size: 34px;
+  letter-spacing: 2px;
+  box-shadow: 0 12px 26px rgba(90, 30, 20, 0.24);
+}
+
+.lv_about__author_info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lv_about__author_name {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_about__author_line {
+  font-size: 13.5px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+.lv_about__copyright {
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+  color: #9d8a78;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+  .lv_about__modules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lv_about__modules {
+    grid-template-columns: 1fr;
+  }
+
+  .lv_about__author {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv_about__source,
+  .lv_about__module,
+  .lv_about__tag {
+    transition: none;
+  }
+}

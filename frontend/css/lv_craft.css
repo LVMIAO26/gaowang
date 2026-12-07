@@ -1,0 +1,104 @@
+/*
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：非遗文创页面样式（简介卡、文创方向卡片、参与方式）
+*/
+
+/* ---------- 简介卡 ---------- */
+.lv_craft__card_title {
+  margin-bottom: 12px;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--lv_color_red_deep);
+}
+
+.lv_craft__intro p {
+  font-size: 14.5px;
+  line-height: 1.9;
+  letter-spacing: 0.4px;
+  color: var(--lv_color_muted);
+}
+
+.lv_craft__intro p + p {
+  margin-top: 10px;
+}
+
+.lv_craft__intro strong {
+  color: var(--lv_color_red_deep);
+  font-weight: 700;
+}
+
+/* ---------- 文创方向卡片 ---------- */
+.lv_craft__grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.lv_craft__card .lv_card_item__body {
+  flex: 1;
+  gap: 9px;
+}
+
+.lv_craft__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+.lv_craft__desc {
+  flex: 1;
+  font-size: 13.5px;
+  line-height: 1.75;
+  letter-spacing: 0.3px;
+  color: var(--lv_color_muted);
+}
+
+.lv_craft__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lv_craft__pill {
+  padding: 2px 10px;
+  border: 1px dashed rgba(201, 162, 39, 0.55);
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.08);
+  color: #8a6a12;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  line-height: 1.7;
+}
+
+/* ---------- 参与方式 ---------- */
+.lv_craft__join_list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.lv_craft__join_list li {
+  font-size: 14px;
+  line-height: 1.85;
+  letter-spacing: 0.4px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .lv_craft__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lv_craft__card_title {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+}
