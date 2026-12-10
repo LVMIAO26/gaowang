@@ -559,9 +559,9 @@
             map: "lv_china_home",
             roam: false,
             selectedMode: false,
-            zoom: 1.5,
-            layoutCenter: ["50%", "52%"],
-            layoutSize: "96%",
+            zoom: 1,
+            layoutCenter: ["50%", "50%"],
+            layoutSize: "90%",
             label: { show: false },
             itemStyle: {
               areaColor: "#efe4d0",
