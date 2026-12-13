@@ -25,10 +25,24 @@
           <span class="lv_profile__since" id="lv_profile_since">注册时间：--</span>
         </p>
         <p class="lv_profile__email" id="lv_profile_email">邮箱：--</p>
+        <div class="lv_profile__meter" aria-label="资料完善度">
+          <div class="lv_profile__meter_bar"><span id="lv_profile_meter_fill"></span></div>
+          <p class="lv_profile__meter_text" id="lv_profile_meter_text">资料完善度 0%</p>
+        </div>
       </div>
-      <div class="lv_profile__stat">
-        <strong id="lv_profile_collect_count">0</strong>
-        <span>我的收藏</span>
+      <div class="lv_profile__stats">
+        <div class="lv_profile__stat">
+          <strong id="lv_profile_collect_count">0</strong>
+          <span>收藏项目</span>
+        </div>
+        <div class="lv_profile__stat">
+          <strong id="lv_profile_days">0</strong>
+          <span>加入天数</span>
+        </div>
+        <div class="lv_profile__stat">
+          <strong id="lv_profile_history_count">0</strong>
+          <span>最近浏览</span>
+        </div>
       </div>
     </section>
 
@@ -57,6 +71,18 @@
 
           <button class="lv_btn lv_btn--ghost lv_profile__logout" id="lv_logout_btn" type="button">退出登录</button>
         </section>
+
+        <section class="lv_card lv_profile__side_card" aria-label="快捷入口">
+          <h2 class="lv_profile__section_title">快捷入口</h2>
+          <nav class="lv_profile__quick" aria-label="常用页面">
+            <a href="./list.html">非遗项目库</a>
+            <a href="./inheritor.html">传承人档案</a>
+            <a href="./map.html">地图探索</a>
+            <a href="./news.html">资讯中心</a>
+            <a href="./craft.html">非遗文创</a>
+            <a href="./levels.html">等级体系</a>
+          </nav>
+        </section>
       </aside>
 
       <section class="lv_card lv_profile__collects" aria-label="我的收藏">
@@ -70,6 +96,16 @@
         <nav class="lv_pagination" id="lv_collect_pager" aria-label="收藏分页"></nav>
       </section>
     </div>
+
+    <section class="lv_card lv_profile__history" aria-label="最近浏览">
+      <div class="lv_profile__section_head">
+        <h2 class="lv_profile__section_title">最近浏览</h2>
+        <button class="lv_btn lv_btn--ghost lv_btn--sm" id="lv_history_clear" type="button">清空记录</button>
+      </div>
+      <div class="lv_history_grid" id="lv_history_list">
+        <p class="lv_profile__count">正在读取浏览记录…</p>
+      </div>
+    </section>
 
     <footer class="lv_footer">
       <p>吕淼 · 24001010930 · 传统非遗文化</p>

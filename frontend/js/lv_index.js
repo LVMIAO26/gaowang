@@ -1,4 +1,4 @@
-/*
+﻿/*
   姓名：【吕淼】 | 学号：【24001010930】 |
   时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
   脚本说明：传统非遗文化首页脚本（导航登录态、非遗百科、传承人、地图探索、资讯中心、
@@ -29,26 +29,26 @@
 
   /* 分类 → 类别 / 图标 / 列入年份 */
   const lv_cate_meta = {
-    "剪纸": { cat: "传统美术", icon: "✂️", year: 2006 },
-    "刺绣": { cat: "传统美术", icon: "🧵", year: 2006 },
-    "皮影": { cat: "传统戏剧", icon: "🎭", year: 2006 },
-    "陶瓷": { cat: "传统技艺", icon: "🏺", year: 2006 },
-    "木版年画": { cat: "传统美术", icon: "🖼️", year: 2006 },
-    "泥塑": { cat: "传统美术", icon: "🗿", year: 2006 },
-    "漆器": { cat: "传统技艺", icon: "🎨", year: 2006 },
-    "竹编": { cat: "传统技艺", icon: "🧺", year: 2006 },
-    "织锦": { cat: "传统技艺", icon: "🪡", year: 2006 },
-    "扎染": { cat: "传统技艺", icon: "🌀", year: 2006 },
-    "风筝": { cat: "传统技艺", icon: "🪁", year: 2006 },
-    "灯彩": { cat: "民俗", icon: "🏮", year: 2006 },
-    "玉雕": { cat: "传统美术", icon: "🪨", year: 2006 },
-    "木雕": { cat: "传统美术", icon: "🪵", year: 2006 },
-    "砖雕": { cat: "传统美术", icon: "🧱", year: 2014 },
-    "面塑": { cat: "传统美术", icon: "🍡", year: 2008 },
-    "糖画": { cat: "传统美术", icon: "🍬", year: 2008 },
-    "古琴": { cat: "传统音乐", icon: "🎼", year: 2006 },
-    "戏曲": { cat: "传统戏剧", icon: "🎶", year: 2006 },
-    "传统医药": { cat: "传统医药", icon: "🌿", year: 2006 }
+    "剪纸": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-chufangyongpin-jiandao"></use></svg>', year: 2006 },
+    "刺绣": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-huiyuanzhongxin-cixiu"></use></svg>', year: 2006 },
+    "皮影": { cat: "传统戏剧", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-piying"></use></svg>', year: 2006 },
+    "陶瓷": { cat: "传统技艺", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-taoci1"></use></svg>', year: 2006 },
+    "木版年画": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-hualang"></use></svg>', year: 2006 },
+    "泥塑": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-icon-test"></use></svg>', year: 2006 },
+    "漆器": { cat: "传统技艺", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-icon-designer"></use></svg>', year: 2006 },
+    "竹编": { cat: "传统技艺", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-gouwulan"></use></svg>', year: 2006 },
+    "织锦": { cat: "传统技艺", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-zhenzhi"></use></svg>', year: 2006 },
+    "扎染": { cat: "传统技艺", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-zaranjuhua"></use></svg>', year: 2006 },
+    "风筝": { cat: "传统技艺", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-fengzheng"></use></svg>', year: 2006 },
+    "灯彩": { cat: "民俗", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-icon-test1"></use></svg>', year: 2006 },
+    "玉雕": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-yuqi"></use></svg>', year: 2006 },
+    "木雕": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-pine"></use></svg>', year: 2006 },
+    "砖雕": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-huxinggaizao-"></use></svg>', year: 2014 },
+    "面塑": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-a-huaban1"></use></svg>', year: 2008 },
+    "糖画": { cat: "传统美术", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-dianxingyingxiang"></use></svg>', year: 2008 },
+    "古琴": { cat: "传统音乐", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-guqin"></use></svg>', year: 2006 },
+    "戏曲": { cat: "传统戏剧", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-xiqu"></use></svg>', year: 2006 },
+    "传统医药": { cat: "传统医药", icon: '<svg class="lv_icon_svg" aria-hidden="true" focusable="false"><use href="./images/lv_icons.svg#icon-faxian-jiudatizhi-cha01"></use></svg>', year: 2006 }
   };
 
   const lv_level_class = {
@@ -749,14 +749,14 @@
      08 非遗文创集
      ===================================================== */
   const lv_craft_list = [
-    { name: "蔚县剪纸灯饰", style: "剪纸", cat: "传统美术", size: "60×60cm", w: 60, h: 60, level: "国家级", artist: "周淑英", emoji: "✂️", img: "./images/lv_craft_01.svg" },
-    { name: "苏绣团扇", style: "刺绣", cat: "传统美术", size: "32×48cm", w: 32, h: 48, level: "国家级", artist: "姚建萍", emoji: "🪭", img: "./images/lv_craft_02.svg" },
-    { name: "景德镇手工茶器", style: "陶瓷", cat: "传统技艺", size: "25×15cm", w: 25, h: 15, level: "国家级", artist: "王锡良", emoji: "🏺", img: "./images/lv_craft_03.svg" },
-    { name: "杨柳青木版年画礼盒", style: "年画", cat: "传统美术", size: "45×30cm", w: 45, h: 30, level: "国家级", artist: "霍庆有", emoji: "🖼️", img: "./images/lv_craft_04.svg" },
-    { name: "潍坊风筝", style: "风筝", cat: "传统技艺", size: "110×80cm", w: 110, h: 80, level: "市级", artist: "王永训", emoji: "🪁", img: "./images/lv_craft_05.svg" },
-    { name: "南京云锦丝巾", style: "织锦", cat: "传统技艺", size: "90×90cm", w: 90, h: 90, level: "国家级", artist: "周双喜", emoji: "🪡", img: "./images/lv_craft_06.svg" },
-    { name: "自贡灯会灯组", style: "灯彩", cat: "民俗", size: "220×150cm", w: 220, h: 150, level: "国家级", artist: "胡德芳", emoji: "🏮", img: "./images/lv_craft_07.svg" },
-    { name: "苏州玉雕摆件", style: "玉雕", cat: "传统美术", size: "18×12cm", w: 18, h: 12, level: "国家级", artist: "蒋喜", emoji: "🪨", img: "./images/lv_craft_08.svg" }
+    { name: "蔚县剪纸灯饰", style: "剪纸", cat: "传统美术", size: "60×60cm", w: 60, h: 60, level: "国家级", artist: "周淑英", img: "./images/lv_craft_01.jpg" },
+    { name: "苏绣团扇", style: "刺绣", cat: "传统美术", size: "32×48cm", w: 32, h: 48, level: "国家级", artist: "姚建萍", img: "./images/lv_craft_02.jpg" },
+    { name: "景德镇手工茶器", style: "陶瓷", cat: "传统技艺", size: "25×15cm", w: 25, h: 15, level: "国家级", artist: "王锡良", img: "./images/lv_craft_03.jpg" },
+    { name: "杨柳青木版年画礼盒", style: "年画", cat: "传统美术", size: "45×30cm", w: 45, h: 30, level: "国家级", artist: "霍庆有", img: "./images/lv_craft_04.jpg" },
+    { name: "潍坊风筝", style: "风筝", cat: "传统技艺", size: "110×80cm", w: 110, h: 80, level: "市级", artist: "王永训", img: "./images/lv_craft_05.jpg" },
+    { name: "南京云锦丝巾", style: "织锦", cat: "传统技艺", size: "90×90cm", w: 90, h: 90, level: "国家级", artist: "周双喜", img: "./images/lv_craft_06.jpg" },
+    { name: "自贡灯会灯组", style: "灯彩", cat: "民俗", size: "220×150cm", w: 220, h: 150, level: "国家级", artist: "胡德芳", img: "./images/lv_craft_07.jpg" },
+    { name: "苏州玉雕摆件", style: "玉雕", cat: "传统美术", size: "18×12cm", w: 18, h: 12, level: "国家级", artist: "蒋喜", img: "./images/lv_craft_08.jpg" }
   ];
 
   function lv_craft_size_match(lv_item) {
@@ -808,7 +808,6 @@
         '<article class="lv_craft_card">' +
           '<div class="lv_craft_img">' +
             '<img src="' + lv_esc(lv_item.img) + '" alt="' + lv_esc(lv_item.name) + '" loading="lazy" />' +
-            '<span class="lv_craft_emoji" aria-hidden="true">' + lv_item.emoji + "</span>" +
             '<span class="lv_craft_badge">' + lv_esc(lv_item.level) + "</span>" +
           "</div>" +
           '<div class="lv_craft_body">' +
@@ -958,3 +957,4 @@
     lv_init();
   }
 })(window, document);
+

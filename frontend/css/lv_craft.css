@@ -48,6 +48,24 @@
   color: var(--lv_color_muted);
 }
 
+/* 技艺来源链接：指向对应非遗项目详情 */
+.lv_craft__source {
+  color: var(--lv_color_red_deep, #8c1a14);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.lv_craft__source:hover {
+  color: var(--lv_color_gold_deep, #a9752f);
+}
+
+/* 文创卡片封面：实景图为正方形，统一按 1:1 展示避免裁切 */
+.lv_craft__card .lv_card_item__cover {
+  aspect-ratio: 1 / 1;
+  background: #f2ece0;
+}
+
 .lv_craft__desc {
   flex: 1;
   font-size: 13.5px;

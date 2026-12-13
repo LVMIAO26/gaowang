@@ -255,12 +255,102 @@
     }
   }
 
-  /* 删除确认 */
+  /* 删除确认（自定义弹窗，替代浏览器原生 confirm） */
+  function lv_show_confirm(lv_msg) {
+    return new Promise(function (lv_resolve) {
+      const lv_prev_focus = lv_document.activeElement;
+      const lv_overlay = lv_document.createElement("div");
+      lv_overlay.className = "lv_admin_confirm";
+      lv_overlay.innerHTML =
+        '<div class="lv_admin_confirm__box" role="dialog" aria-modal="true" aria-labelledby="lv_confirm_title" aria-describedby="lv_confirm_msg">' +
+          '<div class="lv_admin_confirm__head">' +
+            '<span class="lv_admin_confirm__icon" aria-hidden="true">!</span>' +
+            '<div>' +
+              '<h3 class="lv_admin_confirm__title" id="lv_confirm_title">删除确认</h3>' +
+              '<p class="lv_admin_confirm__msg" id="lv_confirm_msg">' + lv_esc(lv_msg || "确定删除该条数据吗？") + "</p>" +
+            "</div>" +
+          "</div>" +
+          '<div class="lv_admin_confirm__actions">' +
+            '<button type="button" class="lv_admin_btn lv_admin_btn--ghost" data-lv_confirm="cancel">取消</button>' +
+            '<button type="button" class="lv_admin_btn lv_admin_btn--primary" data-lv_confirm="ok">确定删除</button>' +
+          "</div>" +
+        "</div>";
+
+      lv_document.body.appendChild(lv_overlay);
+      lv_document.body.classList.add("lv_admin_confirm_open");
+
+      const lv_cancel_btn = lv_overlay.querySelector('[data-lv_confirm="cancel"]');
+      const lv_ok_btn = lv_overlay.querySelector('[data-lv_confirm="ok"]');
+      const lv_focus_list = [lv_cancel_btn, lv_ok_btn];
+      let lv_done = false;
+
+      function lv_finish(lv_ok) {
+        if (lv_done) {
+          return;
+        }
+        lv_done = true;
+        lv_document.removeEventListener("keydown", lv_key_handler);
+        lv_overlay.classList.remove("lv_admin_confirm--show");
+        lv_document.body.classList.remove("lv_admin_confirm_open");
+        lv_window.setTimeout(function () {
+          if (lv_overlay.parentNode) {
+            lv_overlay.parentNode.removeChild(lv_overlay);
+          }
+          if (lv_prev_focus && typeof lv_prev_focus.focus === "function") {
+            lv_prev_focus.focus();
+          }
+          lv_resolve(lv_ok);
+        }, 180);
+      }
+
+      function lv_key_handler(lv_event) {
+        if (lv_event.key === "Escape") {
+          lv_event.preventDefault();
+          lv_finish(false);
+          return;
+        }
+        if (lv_event.key !== "Tab") {
+          return;
+        }
+        const lv_index = lv_focus_list.indexOf(lv_document.activeElement);
+        if (lv_event.shiftKey && lv_index <= 0) {
+          lv_event.preventDefault();
+          lv_focus_list[lv_focus_list.length - 1].focus();
+        } else if (!lv_event.shiftKey && lv_index === lv_focus_list.length - 1) {
+          lv_event.preventDefault();
+          lv_focus_list[0].focus();
+        }
+      }
+
+      lv_overlay.addEventListener("click", function (lv_event) {
+        if (lv_event.target === lv_overlay) {
+          lv_finish(false);
+        }
+      });
+      lv_cancel_btn.addEventListener("click", function () {
+        lv_finish(false);
+      });
+      lv_ok_btn.addEventListener("click", function () {
+        lv_finish(true);
+      });
+      lv_document.addEventListener("keydown", lv_key_handler);
+
+      lv_window.requestAnimationFrame(function () {
+        lv_overlay.classList.add("lv_admin_confirm--show");
+      });
+      lv_window.setTimeout(function () {
+        lv_cancel_btn.focus();
+      }, 30);
+    });
+  }
+
   function lv_confirm_delete(lv_msg, lv_on_ok) {
-    if (lv_window.confirm(lv_msg || "确定删除该条数据吗？")) {
-      return lv_on_ok();
-    }
-    return null;
+    return lv_show_confirm(lv_msg || "确定删除该条数据吗？").then(function (lv_ok) {
+      if (lv_ok) {
+        return lv_on_ok();
+      }
+      return null;
+    });
   }
 
   /* 等级标签 */

@@ -1196,6 +1196,94 @@ textarea {
   }
 }
 
+/* ==================== 删除确认弹窗 ==================== */
+.lv_admin_confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: rgba(23, 13, 10, 0.58);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.lv_admin_confirm--show {
+  opacity: 1;
+}
+
+.lv_admin_confirm__box {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 24px 26px 20px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-top: 3px solid var(--lv_admin_red);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffaf1 0%, #f8efe0 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42);
+  transform: translateY(10px) scale(0.97);
+  opacity: 0;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.lv_admin_confirm--show .lv_admin_confirm__box {
+  transform: none;
+  opacity: 1;
+}
+
+.lv_admin_confirm__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lv_admin_confirm__icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(179, 38, 30, 0.28);
+  border-radius: 50%;
+  background: rgba(179, 38, 30, 0.1);
+  color: var(--lv_admin_red);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lv_admin_confirm__title {
+  margin: 0 0 8px;
+  color: var(--lv_admin_text);
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.lv_admin_confirm__msg {
+  margin: 0;
+  color: var(--lv_admin_muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.lv_admin_confirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+body.lv_admin_confirm_open {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lv_admin_menu__item,
   .lv_admin_btn,
@@ -1205,7 +1293,9 @@ textarea {
   .lv_admin_textarea,
   .lv_admin_pager__btn,
   .lv_toast,
-  .lv_admin_modal__dialog {
+  .lv_admin_modal__dialog,
+  .lv_admin_confirm,
+  .lv_admin_confirm__box {
     transition: none;
     animation: none;
   }

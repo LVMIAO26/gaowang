@@ -670,6 +670,16 @@
   word-break: break-word;
 }
 
+/* 解读结论下方的知识库来源标注 */
+.lv_ai__source {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(201, 162, 39, 0.32);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_gold_deep, #a9752f);
+}
+
 /* ---------- 空态 ---------- */
 .lv_detail__empty_actions {
   display: flex;

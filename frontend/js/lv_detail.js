@@ -47,6 +47,7 @@
     ai_result: document.getElementById("lv_ai_result"),
     ai_title: document.getElementById("lv_ai_title"),
     ai_content: document.getElementById("lv_ai_content"),
+    ai_source: document.getElementById("lv_ai_source"),
     ai_clear: document.getElementById("lv_ai_clear")
   };
 
@@ -170,6 +171,29 @@
       "</section>";
   }
 
+  /* 记录浏览历史到本地（供个人中心「最近浏览」使用） */
+  function lv_save_history(lv_detail) {
+    try {
+      const lv_key = "lv_history";
+      let lv_list = JSON.parse(window.localStorage.getItem(lv_key) || "[]");
+      if (!Array.isArray(lv_list)) {
+        lv_list = [];
+      }
+      lv_list = lv_list.filter(function (lv_item) {
+        return Number(lv_item.id) !== Number(lv_detail.id);
+      });
+      lv_list.unshift({
+        id: lv_detail.id,
+        title: lv_detail.title || "",
+        cover: lv_detail.cover_img || "",
+        time: Date.now()
+      });
+      window.localStorage.setItem(lv_key, JSON.stringify(lv_list.slice(0, 10)));
+    } catch (lv_err) {
+      console.error("[lv_detail] 保存浏览记录失败：", lv_err);
+    }
+  }
+
   function lv_render_detail(lv_data) {
     const lv_detail = lv_data.detail;
     lv_state.collected = Boolean(lv_detail.collected);
@@ -194,6 +218,7 @@
     lv_el.crumb.textContent = lv_detail.title || "项目详情";
     lv_set_page_title(lv_detail.title || "项目详情");
     lv_render_fav();
+    lv_save_history(lv_detail);
 
     lv_el.skeleton.hidden = true;
     lv_el.empty.hidden = true;
@@ -296,6 +321,11 @@
     lv_el.ai_result.hidden = false;
     lv_el.ai_title.textContent = lv_item.title || lv_ai_dim_names[lv_state.ai_dim];
     lv_el.ai_content.textContent = lv_item.content || "";
+    if (lv_el.ai_source) {
+      const lv_name = lv_item.title || (lv_el.title ? lv_el.title.textContent : "");
+      lv_el.ai_source.textContent = "知识库来源：本站《" + lv_name + "》条目，解读由 AI 基于该条目生成。";
+      lv_el.ai_source.hidden = false;
+    }
   }
 
   function lv_reset_ai_view() {
@@ -304,6 +334,10 @@
     lv_el.ai_error.textContent = "";
     lv_el.ai_title.textContent = "";
     lv_el.ai_content.textContent = "";
+    if (lv_el.ai_source) {
+      lv_el.ai_source.textContent = "";
+      lv_el.ai_source.hidden = true;
+    }
   }
 
   function lv_switch_dim(lv_dim) {
@@ -334,37 +368,57 @@
     }
 
     lv_reset_ai_view();
+    lv_el.ai_result.hidden = false;
+    lv_el.ai_title.textContent = (lv_el.title ? lv_el.title.textContent : "") || lv_ai_dim_names[lv_dim];
+    lv_el.ai_content.textContent = "";
     lv_set_ai_loading(true);
-    try {
-      const lv_res = await lv_api.post("/api/lv_ai/explain", {
-        heritage_id: lv_state.heritage_id,
-        type: lv_dim
+
+    /* 边生成边显示，避免长时间空白等待 */
+    let lv_text = "";
+    let lv_raf_pending = false;
+    function lv_apply_delta(lv_all) {
+      lv_text = lv_all;
+      if (lv_raf_pending) {
+        return;
+      }
+      lv_raf_pending = true;
+      window.requestAnimationFrame(function () {
+        lv_raf_pending = false;
+        if (lv_state.ai_dim === lv_dim) {
+          lv_el.ai_content.textContent = lv_text;
+        }
       });
-      console.log("[lv_detail] AI 解读接口返回：", lv_res);
-      if (lv_res && lv_res.code === 0 && lv_res.data) {
-        lv_ai_cache[lv_dim] = {
-          title: lv_res.data.title || lv_ai_dim_names[lv_dim],
-          content: lv_res.data.content || ""
-        };
-        if (lv_state.ai_dim === lv_dim) {
-          lv_show_ai_result(lv_ai_cache[lv_dim]);
-        }
-      } else {
-        const lv_msg = (lv_res && lv_res.msg) || "AI 服务暂时不可用，请稍后尝试";
-        console.error("[lv_detail] AI 解读失败：", lv_msg);
-        if (lv_state.ai_dim === lv_dim) {
-          lv_el.ai_error.textContent = lv_msg;
-          lv_el.ai_error.hidden = false;
-        }
-        lv_toast(lv_msg, "error");
+    }
+
+    try {
+      const lv_result = await lv_api.stream(
+        "/api/lv_ai/explain/stream",
+        { heritage_id: lv_state.heritage_id, type: lv_dim },
+        lv_apply_delta
+      );
+      lv_ai_cache[lv_dim] = {
+        title: (lv_el.title ? lv_el.title.textContent : "") || lv_ai_dim_names[lv_dim],
+        content: lv_result
+      };
+      if (lv_state.ai_dim === lv_dim) {
+        lv_show_ai_result(lv_ai_cache[lv_dim]);
       }
     } catch (lv_err) {
       console.error("[lv_detail] AI 解读请求异常：", lv_err);
-      if (lv_state.ai_dim === lv_dim) {
-        lv_el.ai_error.textContent = "AI 服务暂时不可用，请稍后尝试";
-        lv_el.ai_error.hidden = false;
+      if (lv_text.trim()) {
+        if (lv_state.ai_dim === lv_dim) {
+          lv_el.ai_content.textContent = lv_text;
+        }
+        lv_toast("解读中断，可重新点击生成", "error");
+      } else {
+        const lv_msg = (lv_err && lv_err.message) || "AI 服务暂时不可用，请稍后尝试";
+        if (lv_state.ai_dim === lv_dim) {
+          lv_el.ai_error.textContent = lv_msg;
+          lv_el.ai_error.hidden = false;
+          lv_el.ai_result.hidden = true;
+        }
+        lv_toast(lv_msg, "error");
       }
-      lv_toast("AI 服务暂时不可用，请稍后尝试", "error");
     } finally {
       lv_set_ai_loading(false);
     }

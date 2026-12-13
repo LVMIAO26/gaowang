@@ -1,281 +1,348 @@
 /*
-  姓名：【吕淼】 | 学号：【24001010930】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  样式说明：全站顶部导航栏（深墨底 + 鎏金文字，左标识 / 中导航 / 右登录注册）
+  姓名：【吕淼】 | 学号：【24001010930】 |
+  时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+  样式说明：全站顶部导航（与首页导航同款：墨蓝底、毛笔字 Logo 图片、金色下划线、AI 助手胶囊、登录/用户菜单）
 */
 
-.lv_topbar {
+/* =====================================================
+   导航栏
+   ===================================================== */
+.lv_navbar {
+  --lv_nav_gold: #c8963e;
+  --lv_nav_border: #e0d5c5;
+  --lv_nav_text: #2c2c2c;
+  --lv_nav_paper: #fbf7f0;
+  /* 与首页导航保持一致，避免各页正文字体不同导致导航字体不一致 */
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   position: sticky;
   top: 0;
-  z-index: 30;
-  background: rgba(38, 20, 17, 0.94);
-  border-bottom: 1px solid rgba(226, 180, 101, 0.16);
-  box-shadow: 0 10px 26px rgba(20, 8, 6, 0.28);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(26, 26, 46, 0.95);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+  transition: box-shadow 0.3s, background 0.3s;
 }
 
-.lv_topbar__inner {
-  max-width: 1180px;
+.lv_navbar.is_scrolled {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.lv_navbar_inner {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 28px;
-  height: 64px;
+  padding: 0 24px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-/* ---------- 左侧标识 ---------- */
-.lv_topbar__brand {
-  font-size: 24px;
-  letter-spacing: 3px;
-  color: #f3e6cc;
+.lv_navbar_logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   text-decoration: none;
-  white-space: nowrap;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  transition: color 0.25s ease;
 }
 
-.lv_topbar__brand:hover {
-  color: #e7c07a;
+.lv_navbar_logo img {
+  height: 50px;
+  width: auto;
+  display: block;
 }
 
-/* ---------- 中部导航 ---------- */
-.lv_topbar__navwrap {
+.lv_navbar_links {
   display: flex;
   align-items: center;
-}
-
-.lv_topbar__nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  gap: 26px;
   list-style: none;
-  margin: 0;
-  padding: 0;
-  flex-wrap: nowrap;
 }
 
-.lv_topbar__link {
+.lv_navbar_links a {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 13px;
-  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
   letter-spacing: 1px;
-  color: #d8c6ac;
-  text-decoration: none;
   white-space: nowrap;
-  transition: color 0.25s ease;
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
-.lv_topbar__link .iconfont {
-  font-size: 16px;
-  line-height: 1;
-}
-
-.lv_topbar__link::after {
+.lv_navbar_links a::after {
   content: "";
   position: absolute;
-  left: 50%;
-  bottom: 0;
+  left: 0;
+  bottom: -4px;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #e7c07a 0%, #c89643 100%);
-  transform: translateX(-50%);
-  transition: width 0.25s ease;
+  background: var(--lv_nav_gold);
+  transition: width 0.3s;
 }
 
-.lv_topbar__link:hover,
-.lv_topbar__link:focus-visible {
-  color: #e7c07a;
-  outline: none;
+.lv_navbar_links a:hover,
+.lv_navbar_links a.is_active {
+  color: var(--lv_nav_gold);
 }
 
-.lv_topbar__link--active {
-  color: #e7c07a;
+.lv_navbar_links a:hover::after,
+.lv_navbar_links a.is_active::after {
+  width: 100%;
 }
 
-.lv_topbar__link--active::after {
-  width: 22px;
-}
-
-/* AI 助手入口：金色描边胶囊强调，不影响其余导航 */
-.lv_topbar__link--ai {
-  margin-left: 6px;
-  padding: 6px 13px;
-  border: 1px solid rgba(226, 180, 101, 0.45);
-  border-radius: 999px;
-  background: rgba(226, 180, 101, 0.08);
-  color: #e7c07a;
-}
-
-.lv_topbar__link--ai::after {
-  display: none;
-}
-
-.lv_topbar__link--ai:hover,
-.lv_topbar__link--ai:focus-visible {
-  border-color: rgba(231, 192, 122, 0.85);
-  background: rgba(226, 180, 101, 0.18);
-  color: #f3d79b;
-}
-
-.lv_topbar__link--ai.lv_topbar__link--active {
-  border-color: transparent;
-  background: linear-gradient(135deg, #e7c07a 0%, #c89643 100%);
-  color: #33200f;
-}
-
-/* ---------- 中部搜索 ---------- */
-.lv_topbar__search {
-  display: flex;
-  align-items: center;
-  width: 190px;
-  height: 36px;
-  border: 1px solid rgba(226, 180, 101, 0.38);
-  border-radius: 999px;
-  background: rgba(255, 240, 214, 0.05);
-  overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-}
-
-.lv_topbar__search:focus-within {
-  border-color: rgba(231, 192, 122, 0.8);
-  background: rgba(255, 240, 214, 0.09);
-  box-shadow: 0 0 0 3px rgba(226, 180, 101, 0.12);
-}
-
-.lv_topbar__search input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0 4px 0 14px;
-  border: 0;
-  outline: none;
-  background: transparent;
-  font-family: inherit;
-  font-size: 13px;
-  letter-spacing: 1px;
-  color: #f3e6cc;
-}
-
-.lv_topbar__search input::placeholder {
-  color: rgba(216, 198, 172, 0.52);
-}
-
-.lv_topbar__search button {
-  height: 100%;
-  padding: 0 14px;
-  border: 0;
-  background: linear-gradient(135deg, #e7c07a 0%, #c89643 100%);
-  color: #33200f;
-  font-family: inherit;
-  font-size: 13px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: filter 0.2s ease;
-}
-
-.lv_topbar__search button:hover {
-  filter: brightness(1.08);
-}
-
-/* ---------- 右侧按钮 ---------- */
-.lv_topbar__actions {
+.lv_navbar_actions {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
-.lv_topbar__auth {
+.lv_navbar_ai {
+  border: 1px solid rgba(200, 150, 62, 0.65);
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  letter-spacing: 1px;
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  transition: all 0.25s;
+  white-space: nowrap;
 }
 
-.lv_topbar__btn {
-  font-family: inherit;
-  font-size: 14px;
-  letter-spacing: 2px;
-  padding: 7px 20px;
+.lv_navbar_ai:hover,
+.lv_navbar_ai.is_active {
+  background: rgba(200, 150, 62, 0.16);
+  border-color: var(--lv_nav_gold);
+  color: var(--lv_nav_gold);
+}
+
+.lv_navbar_guest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lv_nav_btn {
+  padding: 6px 16px;
   border-radius: 6px;
+  font-size: 13px;
+  letter-spacing: 1px;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  transition: all 0.25s;
 }
 
-.lv_topbar__btn--ghost {
-  color: #e7c07a;
+.lv_nav_btn--ghost {
   background: transparent;
-  border: 1px solid rgba(226, 180, 101, 0.55);
+  border: 1px solid rgba(200, 150, 62, 0.5);
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.lv_topbar__btn--ghost:hover {
-  background: rgba(226, 180, 101, 0.12);
-  transform: translateY(-1px);
+.lv_nav_btn--ghost:hover {
+  border-color: var(--lv_nav_gold);
+  color: var(--lv_nav_gold);
+  background: rgba(200, 150, 62, 0.08);
 }
 
-.lv_topbar__btn--solid {
-  color: #33200f;
-  background: linear-gradient(135deg, #e7c07a 0%, #c89643 100%);
+.lv_nav_btn--gold {
+  background: linear-gradient(135deg, #c8963e, #a5721f);
   border: 1px solid transparent;
-  box-shadow: 0 6px 16px rgba(200, 150, 67, 0.25);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(200, 150, 62, 0.3);
 }
 
-.lv_topbar__btn--solid:hover {
+.lv_nav_btn--gold:hover {
+  background: linear-gradient(135deg, #d9a74a, #c8963e);
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(200, 150, 67, 0.32);
 }
 
-/* 中等偏窄桌面：压缩导航间距，保证单行 */
-@media (max-width: 1280px) and (min-width: 1101px) {
-  .lv_topbar__inner {
-    padding: 0 18px;
+/* 已登录用户 */
+.lv_navbar_user {
+  position: relative;
+  display: none;
+}
+
+.lv_navbar_user.is_show {
+  display: block;
+}
+
+.lv_nav_user_btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  background: rgba(200, 150, 62, 0.1);
+  border: 1px solid rgba(200, 150, 62, 0.3);
+  border-radius: 30px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.lv_nav_user_btn:hover {
+  background: rgba(200, 150, 62, 0.2);
+}
+
+.lv_nav_user_avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lv_nav_gold), #8b1a1a);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lv_nav_user_caret {
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.lv_nav_dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  min-width: 176px;
+  background: #fff;
+  border: 1px solid var(--lv_nav_border);
+  border-radius: 12px;
+  padding: 8px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: none;
+  overflow: hidden;
+}
+
+.lv_nav_dropdown.is_open {
+  display: block;
+}
+
+.lv_nav_dropdown a,
+.lv_nav_dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--lv_nav_text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.lv_nav_dropdown a:hover,
+.lv_nav_dropdown button:hover {
+  background: var(--lv_nav_paper);
+}
+
+.lv_nav_dropdown .lv_nav_dropdown_divider {
+  height: 1px;
+  background: var(--lv_nav_border);
+  margin: 6px 0;
+}
+
+.lv_nav_dropdown .lv_nav_logout {
+  color: #c0392b;
+}
+
+.lv_navbar_menu_btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.lv_navbar_mobile {
+  display: none;
+  padding: 6px 24px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lv_navbar_mobile.is_open {
+  display: block;
+}
+
+.lv_navbar_mobile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lv_navbar_mobile li a {
+  display: block;
+  padding: 11px 4px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.lv_navbar_mobile li a:hover,
+.lv_navbar_mobile li a.is_active {
+  color: var(--lv_nav_gold);
+}
+
+.lv_navbar_mobile_auth {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* 中等屏幕：压缩间距 */
+@media (max-width: 1100px) {
+  .lv_navbar_logo img {
+    height: 42px;
+  }
+
+  .lv_navbar_links {
+    gap: 14px;
+  }
+
+  .lv_navbar_links a {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 960px) {
+  .lv_navbar_ai {
+    display: none;
+  }
+
+  .lv_navbar_links {
     gap: 10px;
   }
-
-  .lv_topbar__link {
-    padding: 8px 9px;
-    font-size: 14px;
-  }
-
-  .lv_topbar__link--ai {
-    padding: 5px 10px;
-  }
-
-  .lv_topbar__search {
-    width: 170px;
-  }
 }
 
-/* ---------- 中等屏幕：居中排布 ---------- */
-@media (max-width: 1100px) {
-  .lv_topbar__inner {
-    height: auto;
-    padding: 10px 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 8px;
+@media (max-width: 900px) {
+  .lv_navbar_links,
+  .lv_navbar_guest,
+  .lv_navbar_user {
+    display: none;
   }
 
-  .lv_topbar__nav {
-    justify-content: center;
-    flex-wrap: wrap;
-    order: 3;
-    width: 100%;
+  .lv_navbar_user.is_show {
+    display: none;
   }
 
-  .lv_topbar__search {
-    width: 220px;
+  .lv_navbar_menu_btn {
+    display: block;
   }
-}
-
-/* 首页快捷入口：AI 助手金色图标底色 */
-.lv_home__entry_icon--gold {
-  background: #b5892f;
 }
 
 /* ---------- 页脚管理端入口 ---------- */
@@ -294,39 +361,4 @@
 
 .lv_footer__admin a:hover {
   color: var(--lv_color_red_deep, #8c1a14);
-}
-
-@media (max-width: 640px) {
-  .lv_topbar__brand {
-    font-size: 20px;
-    letter-spacing: 2px;
-  }
-
-  .lv_topbar__link {
-    padding: 6px 9px;
-    font-size: 14px;
-  }
-
-  .lv_topbar__search {
-    order: 2;
-    width: 100%;
-    max-width: 320px;
-  }
-
-  .lv_topbar__btn {
-    padding: 6px 14px;
-    font-size: 13px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lv_topbar__brand,
-  .lv_topbar__link,
-  .lv_topbar__link::after,
-  .lv_topbar__btn,
-  .lv_topbar__search,
-  .lv_topbar__search button,
-  .lv_footer__admin a {
-    transition: none;
-  }
 }

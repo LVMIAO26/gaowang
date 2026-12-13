@@ -459,9 +459,166 @@
   margin-top: auto;
 }
 
+/* ---------- 三项统计 ---------- */
+.lv_profile__stats {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lv_profile__stats .lv_profile__stat {
+  min-width: 96px;
+  padding: 0 18px;
+}
+
+.lv_profile__stats .lv_profile__stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.lv_profile__stats .lv_profile__stat strong {
+  font-size: 30px;
+}
+
+/* ---------- 资料完善度 ---------- */
+.lv_profile__meter {
+  max-width: 380px;
+  margin-top: 12px;
+}
+
+.lv_profile__meter_bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(111, 92, 76, 0.16);
+  overflow: hidden;
+}
+
+.lv_profile__meter_bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c9a227, #8c1a14);
+  transition: width 0.4s ease;
+}
+
+.lv_profile__meter_text {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--lv_color_muted);
+}
+
+/* ---------- 快捷入口 ---------- */
+.lv_profile__quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lv_profile__quick a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid #ece2d2;
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.7);
+  font-size: 13px;
+  color: var(--lv_color_ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.lv_profile__quick a::after {
+  content: "→";
+  color: var(--lv_color_gold);
+}
+
+.lv_profile__quick a:hover {
+  border-color: var(--lv_color_gold);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+/* ---------- 最近浏览 ---------- */
+.lv_profile__history {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lv_history_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lv_history_grid .lv_empty {
+  grid-column: 1 / -1;
+}
+
+.lv_history_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ece2d2;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lv_history_card:hover {
+  transform: translateY(-3px);
+  border-color: var(--lv_color_gold);
+  box-shadow: 0 10px 22px rgba(62, 39, 35, 0.1);
+}
+
+.lv_history_cover {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f2ece0;
+}
+
+.lv_history_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.lv_history_card:hover .lv_history_cover img {
+  transform: scale(1.04);
+}
+
+.lv_history_title {
+  padding: 10px 12px 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lv_color_ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lv_history_time {
+  padding: 0 12px 12px;
+  font-size: 11.5px;
+  color: #9d8a78;
+}
+
 /* ---------- 响应式 ---------- */
 @media (max-width: 1000px) {
   .lv_collect_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lv_history_grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -499,12 +656,22 @@
     padding: 22px 20px;
   }
 
+  .lv_profile__stats {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
   .lv_profile__stat {
     width: 100%;
     padding: 14px 0 0;
     border-left: 0;
     border-top: 1px dashed rgba(201, 162, 39, 0.45);
     text-align: left;
+  }
+
+  .lv_profile__stats .lv_profile__stat:first-child {
+    padding-left: 0;
+    border-top: 0;
   }
 
   .lv_profile__stat strong {
@@ -514,6 +681,10 @@
   }
 
   .lv_collect_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lv_history_grid {
     grid-template-columns: 1fr;
   }
 

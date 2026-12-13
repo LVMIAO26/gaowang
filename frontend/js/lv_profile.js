@@ -32,7 +32,13 @@
     collect_list: document.getElementById("lv_collect_list"),
     collect_total: document.getElementById("lv_collect_total"),
     collect_pager: document.getElementById("lv_collect_pager"),
-    logout: document.getElementById("lv_logout_btn")
+    logout: document.getElementById("lv_logout_btn"),
+    days: document.getElementById("lv_profile_days"),
+    history_count: document.getElementById("lv_profile_history_count"),
+    meter_fill: document.getElementById("lv_profile_meter_fill"),
+    meter_text: document.getElementById("lv_profile_meter_text"),
+    history_list: document.getElementById("lv_history_list"),
+    history_clear: document.getElementById("lv_history_clear")
   };
 
   function lv_set_error(lv_msg) {
@@ -50,6 +56,94 @@
     return "lv_tag--city";
   }
 
+  /* ---------- 加入天数 / 资料完善度 ---------- */
+  function lv_days_since(lv_time) {
+    if (!lv_time) {
+      return 0;
+    }
+    const lv_start = new Date(String(lv_time).replace(/-/g, "/")).getTime();
+    if (!lv_start) {
+      return 0;
+    }
+    return Math.max(0, Math.floor((Date.now() - lv_start) / 86400000));
+  }
+
+  function lv_update_meter(lv_user, lv_collect_count) {
+    let lv_score = 0;
+    if (lv_user.username) {
+      lv_score += 30;
+    }
+    if (lv_user.email) {
+      lv_score += 40;
+    }
+    if (Number(lv_collect_count) > 0) {
+      lv_score += 30;
+    }
+    if (lv_el.meter_fill) {
+      lv_el.meter_fill.style.width = lv_score + "%";
+    }
+    if (lv_el.meter_text) {
+      lv_el.meter_text.textContent = "资料完善度 " + lv_score + "%" + (lv_score >= 100 ? " · 已完善" : "");
+    }
+  }
+
+  /* ---------- 最近浏览（本地记录，详情页写入） ---------- */
+  function lv_read_history() {
+    try {
+      const lv_raw = JSON.parse(window.localStorage.getItem("lv_history") || "[]");
+      return Array.isArray(lv_raw) ? lv_raw : [];
+    } catch (lv_err) {
+      console.error("[lv_profile] 浏览记录解析失败：", lv_err);
+      return [];
+    }
+  }
+
+  function lv_history_time(lv_ts) {
+    const lv_date = new Date(Number(lv_ts) || 0);
+    if (!lv_date.getTime()) {
+      return "--";
+    }
+    const lv_pad = function (lv_num) {
+      return lv_num < 10 ? "0" + lv_num : String(lv_num);
+    };
+    return (
+      lv_date.getMonth() + 1 + "-" + lv_pad(lv_date.getDate()) + " " +
+      lv_pad(lv_date.getHours()) + ":" + lv_pad(lv_date.getMinutes())
+    );
+  }
+
+  function lv_render_history() {
+    if (!lv_el.history_list) {
+      return;
+    }
+    const lv_list = lv_read_history().slice(0, 8);
+    if (lv_el.history_count) {
+      lv_el.history_count.textContent = String(lv_list.length);
+    }
+
+    if (!lv_list.length) {
+      lv_el.history_list.innerHTML =
+        '<div class="lv_empty">' +
+        "<p>还没有浏览记录，去项目库逛逛吧</p>" +
+        '<a class="lv_btn lv_btn--sm" href="./list.html">浏览项目库</a>' +
+        "</div>";
+      return;
+    }
+
+    lv_el.history_list.innerHTML = lv_list
+      .map(function (lv_item) {
+        const lv_cover = lv_item.cover || "./images/lv_cover_01.svg";
+        return (
+          '<a class="lv_history_card" href="./detail.html?id=' + encodeURIComponent(lv_item.id) + '">' +
+          '<span class="lv_history_cover"><img src="' + lv_escape_html(lv_cover) + '" alt="' + lv_escape_html(lv_item.title || "非遗项目") + '" loading="lazy" /></span>' +
+          '<span class="lv_history_title">' + lv_escape_html(lv_item.title || "未命名项目") + "</span>" +
+          '<span class="lv_history_time">浏览于 ' + lv_history_time(lv_item.time) + "</span>" +
+          "</a>"
+        );
+      })
+      .join("");
+  }
+
   /* ---------- 个人信息 ---------- */
   function lv_render_profile(lv_user, lv_collect_count) {
     const lv_name = lv_user.username || "非遗用户";
@@ -62,6 +156,10 @@
     lv_el.since.textContent = "注册时间：" + (lv_format_date(lv_user.create_time) || "--");
     lv_el.email.textContent = "邮箱：" + (lv_user.email || "未填写");
     lv_el.collect_count.textContent = String(Number(lv_collect_count) || 0);
+    if (lv_el.days) {
+      lv_el.days.textContent = String(lv_days_since(lv_user.create_time));
+    }
+    lv_update_meter(lv_user, lv_collect_count);
 
     if (!lv_el.email_input.value) {
       lv_el.email_input.value = lv_user.email || "";
@@ -268,6 +366,14 @@
   });
 
   /* ---------- 退出登录 ---------- */
+  if (lv_el.history_clear) {
+    lv_el.history_clear.addEventListener("click", function () {
+      window.localStorage.removeItem("lv_history");
+      lv_render_history();
+      lv_toast("浏览记录已清空");
+    });
+  }
+
   lv_el.logout.addEventListener("click", function () {
     console.log("[lv_profile] 退出登录");
     lv_api.clearAuth();
@@ -277,6 +383,7 @@
     }, 500);
   });
 
+  lv_render_history();
   lv_load_profile();
   lv_load_collects(1);
 })();
