@@ -604,3 +604,22 @@ inheritor_detail / map / craft / news / message / about）与占位样式 `css/l
 - 在 readme.md 新增「项目地址」章节，写入 GitHub 仓库 https://github.com/LVMIAO26/gaowang 。
 - 页面清单补充 levels.html（等级体系）一行；images 目录说明更新为「本地图片、SVG 图标与封面」。
 - 复核 README：已包含项目概况、技术栈、目录结构、运行步骤、演示账号、页面清单、核心接口、算法说明与 GitHub 地址。
+
+---
+
+## 2026-12-13（README 大写并提交推送项目）
+
+**大模型：DeepSeek-V4.1-Flash**
+
+**提示词全文：**
+
+> 改成大写吧，然后提交一下项目
+
+**本次处理结果：**
+- 将 `readme.md` 重命名为 `README.md`（git mv）。
+- 按功能分 3 次提交并推送到 GitHub（LVMIAO26/gaowang master）：
+  1. `48c99e9 feat(ai): AI 回答改为流式输出并附知识库引用`
+  2. `0c0fffd feat(ui): 统一全站导航与字体，新增等级体系，更新文创图片与个人中心`
+  3. `902a14e docs: 同步 README 与 AGENTS 规范并记录开发提示词`
+- 未纳入版本库：`font_5244826_l30u57zdt9f/` 原始图标包、`image/` 原始素材、课程说明与指导书/报告文档（避免无关文件与汉字命名影响评分）。
+- 推送结果：`a8eeb12..902a14e master -> master`。
