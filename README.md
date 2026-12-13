@@ -10,6 +10,10 @@
 AI 深度解读与个人中心；后台提供分类、项目、传承人管理与数据统计仪表盘。
 所有第三方资源（Swiper、ECharts、animate.css）均已下载到本地使用，页面无任何 CDN 引用。
 
+## 项目地址
+
+- GitHub：<https://github.com/LVMIAO26/gaowang>
+
 ## 快速开始
 
 1. 安装后端依赖（首次）：
@@ -61,11 +65,12 @@ AI 深度解读与个人中心；后台提供分类、项目、传承人管理�
 | `detail.html` | 项目详情 | `?id=` 取数、工艺步骤、传承人、收藏、AI 解读、相关推荐 |
 | `ai.html` | AI 非遗助手 | 对话式问答、项目聚焦、快捷提问、会话记录 |
 | `login.html` / `register.html` | 登录 / 注册 | 表单校验、MD5 密码、token 写入 localStorage |
-| `profile.html` | 个人中心 | 资料与邮箱修改、我的收藏、管理端入口 |
+| `profile.html` | 个人中心 | 资料与邮箱修改、完善度、我的收藏、最近浏览、快捷入口、管理端入口 |
 | `inheritor.html` | 传承档案 | 传承人列表、搜索、分页 |
 | `inheritor_detail.html` | 传承人详情 | `?id=` 取数、代表项目、同分类传承人 |
 | `map.html` | 地图探索 | ECharts 中国地图、省份项目分布与筛选 |
-| `craft.html` | 非遗文创 | 8 个非遗文创方向与参与方式 |
+| `craft.html` | 非遗文创 | 8 类非遗文创产品、技艺来源与参与方式 |
+| `levels.html` | 等级体系 | 四级名录、本站收录统计、认定流程与代表项目 |
 | `news.html` | 资讯中心 | 10 条真实非遗资讯、分类筛选、来源链接 |
 | `message.html` | 互动留言 | 登录后发布留言、留言列表与分页 |
 | `about.html` | 关于我们 | 项目简介、数据来源、技术栈与作者信息 |
@@ -91,7 +96,7 @@ AI 深度解读与个人中心；后台提供分类、项目、传承人管理�
 │   ├── css/                      # 样式与本地化第三方样式
 │   ├── js/                       # 公共脚本、页面脚本与本地化第三方脚本
 │   ├── fonts/                    # 图标字体目录
-│   └── images/                   # 本地 SVG 封面与头像
+│   └── images/                   # 本地图片、SVG 图标与封面
 ├── backend/                      # 后端（Express + MySQL）
 │   ├── server.js                 # 服务入口（端口 9930，静态托管 frontend）
 │   ├── config/                   # 数据库连接与连接池
@@ -121,8 +126,8 @@ AI 深度解读与个人中心；后台提供分类、项目、传承人管理�
 - 注册 / 登录：`POST /api/lv_user/register`、`POST /api/lv_user/login`
 - 个人资料：`GET/PUT /api/lv_user/profile`
 - 收藏：`POST /api/lv_collect/toggle`、`GET /api/lv_collect/list`
-- AI 解读：`POST /api/lv_ai/explain`（硅基流动 deepseek-ai/DeepSeek-V4-Flash）
-- AI 助手：`POST /api/lv_ai/chat`（多轮对话，可传 `heritage_id` 聚焦项目）
+- AI 解读：`POST /api/lv_ai/explain`、`POST /api/lv_ai/explain/stream`（SSE 流式，硅基流动 `deepseek-ai/DeepSeek-V4.1-Flash`）
+- AI 助手：`POST /api/lv_ai/chat`、`POST /api/lv_ai/chat/stream`（多轮对话，可传 `heritage_id` 聚焦项目，回答附知识库引用）
 - 后台增删改查：`/api/lv_admin/category`、`/api/lv_admin/heritage`、`/api/lv_admin/master`
 - 后台统计：`GET /api/lv_admin/stat`
 
