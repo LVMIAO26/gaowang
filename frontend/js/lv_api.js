@@ -145,6 +145,101 @@
     return lv_data;
   }
 
+  /* 流式请求：服务端以 SSE 逐段返回 { delta } 文本，onDelta 收到累计全文，onRefs 收到知识库引用 */
+  async function lv_stream_request(lv_path, lv_body, lv_on_delta, lv_on_refs) {
+    const lv_controller = new AbortController();
+    const lv_timer = setTimeout(function () {
+      lv_controller.abort();
+    }, 150000);
+
+    console.log("[lv_api] STREAM", lv_path, lv_body);
+
+    let lv_resp = null;
+    try {
+      lv_resp = await fetch(lv_path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lv_body || {}),
+        signal: lv_controller.signal
+      });
+    } catch (lv_err) {
+      clearTimeout(lv_timer);
+      console.error("[lv_api] 流式连接失败：", lv_err);
+      throw new Error("网络请求失败，请检查后端服务是否启动");
+    }
+
+    if (!lv_resp.ok || !lv_resp.body) {
+      clearTimeout(lv_timer);
+      console.error("[lv_api] 流式响应异常，HTTP 状态：", lv_resp.status);
+      throw new Error("服务响应异常，请稍后重试");
+    }
+
+    const lv_reader = lv_resp.body.getReader();
+    const lv_decoder = new TextDecoder();
+    let lv_buffer = "";
+    let lv_text = "";
+    let lv_error = "";
+
+    try {
+      while (true) {
+        const lv_chunk = await lv_reader.read();
+        if (lv_chunk.done) {
+          break;
+        }
+        lv_buffer += lv_decoder.decode(lv_chunk.value, { stream: true });
+
+        let lv_line_end = lv_buffer.indexOf("\n");
+        while (lv_line_end > -1) {
+          const lv_line = lv_buffer.slice(0, lv_line_end).trim();
+          lv_buffer = lv_buffer.slice(lv_line_end + 1);
+          lv_line_end = lv_buffer.indexOf("\n");
+
+          if (!lv_line || lv_line.indexOf("data:") !== 0) {
+            continue;
+          }
+          const lv_raw = lv_line.slice(5).trim();
+          if (!lv_raw) {
+            continue;
+          }
+
+          let lv_obj = null;
+          try {
+            lv_obj = JSON.parse(lv_raw);
+          } catch (lv_parse_err) {
+            console.error("[lv_api] 流数据解析失败：", lv_raw);
+            continue;
+          }
+          if (lv_obj.error) {
+            lv_error = String(lv_obj.error);
+            continue;
+          }
+          if (Array.isArray(lv_obj.refs) && typeof lv_on_refs === "function") {
+            lv_on_refs(lv_obj.refs);
+            continue;
+          }
+          if (typeof lv_obj.delta === "string" && lv_obj.delta) {
+            lv_text += lv_obj.delta;
+            if (typeof lv_on_delta === "function") {
+              lv_on_delta(lv_text, lv_obj.delta);
+            }
+          }
+        }
+      }
+    } finally {
+      clearTimeout(lv_timer);
+    }
+
+    console.log("[lv_api] 流式结束，字符数：", lv_text.length, lv_error ? "错误：" + lv_error : "");
+
+    if (!lv_text.trim()) {
+      throw new Error(lv_error || "AI 服务暂时不可用，请稍后尝试");
+    }
+    if (lv_error) {
+      console.error("[lv_api] 流式返回中断：", lv_error);
+    }
+    return lv_text;
+  }
+
   const lv_api = {
     tokenKey: lv_token_key,
     userKey: lv_user_key,
@@ -165,7 +260,8 @@
     },
     del: function (lv_path) {
       return lv_request(lv_path, { method: "DELETE" });
-    }
+    },
+    stream: lv_stream_request
   };
 
   lv_window.lv_api = lv_api;

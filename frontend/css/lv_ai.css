@@ -162,6 +162,24 @@
   flex-direction: row-reverse;
 }
 
+/* 气泡 + 知识库引用的纵向容器 */
+.lv_ai_body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 78%;
+}
+
+.lv_ai_msg--user .lv_ai_body {
+  align-items: flex-end;
+}
+
+.lv_ai_body .lv_ai_bubble {
+  max-width: 100%;
+}
+
 .lv_ai_avatar {
   flex-shrink: 0;
   width: 36px;
@@ -221,6 +239,37 @@
   color: var(--lv_color_red_deep);
 }
 
+/* 回答下方引用的知识库条目 */
+.lv_ai_refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-left: 2px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.lv_ai_refs__label {
+  color: var(--lv_color_gold_deep, #a9752f);
+}
+
+.lv_ai_refs__item {
+  padding: 3px 10px;
+  border: 1px solid rgba(201, 162, 39, 0.42);
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.08);
+  color: var(--lv_color_gold_deep, #a9752f);
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.lv_ai_refs__item:hover {
+  border-color: rgba(201, 162, 39, 0.8);
+  background: rgba(201, 162, 39, 0.18);
+  color: var(--lv_color_red_deep, #8c1a14);
+}
+
 /* 思考中的三点动画 */
 .lv_ai_bubble--typing {
   display: inline-flex;
@@ -255,6 +304,29 @@
   30% {
     opacity: 1;
     transform: translateY(-5px);
+  }
+}
+
+/* 流式输出时的闪烁光标 */
+.lv_ai_msg--streaming .lv_ai_bubble::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: var(--lv_color_red_deep, #8c1a14);
+  animation: lv_ai_caret 0.9s steps(1, end) infinite;
+}
+
+@keyframes lv_ai_caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 

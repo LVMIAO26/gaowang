@@ -28,7 +28,7 @@
         return lv_index + 1 + ". " + lv_q;
       })
       .join("\n") +
-    "\n\n回答基于本站非遗资料生成，仅供参考。";
+    "\n\n回答基于本站非遗资料生成，回答下方会标注引用的知识库条目，点击可查看项目详情。";
 
   const lv_el = {
     heritage: lv_document.getElementById("lv_ai_heritage"),
@@ -110,7 +110,21 @@
             );
           })
           .map(function (lv_msg) {
-            return { role: lv_msg.role, content: lv_msg.content, error: Boolean(lv_msg.error) };
+            const lv_refs = Array.isArray(lv_msg.refs)
+              ? lv_msg.refs
+                  .filter(function (lv_ref) {
+                    return lv_ref && lv_ref.id && lv_ref.title;
+                  })
+                  .map(function (lv_ref) {
+                    return { id: lv_ref.id, title: lv_ref.title };
+                  })
+              : [];
+            return {
+              role: lv_msg.role,
+              content: lv_msg.content,
+              error: Boolean(lv_msg.error),
+              refs: lv_refs
+            };
           });
       }
       if (lv_parsed && lv_parsed.heritage_id) {
@@ -133,16 +147,36 @@
     );
   }
 
+  function lv_refs_html(lv_msg) {
+    if (lv_msg.role !== "assistant" || !Array.isArray(lv_msg.refs) || !lv_msg.refs.length) {
+      return "";
+    }
+    const lv_links = lv_msg.refs
+      .map(function (lv_ref) {
+        return (
+          '<a class="lv_ai_refs__item" href="./detail.html?id=' +
+          encodeURIComponent(lv_ref.id) +
+          '">' + lv_escape(lv_ref.title) + "</a>"
+        );
+      })
+      .join("");
+    return '<div class="lv_ai_refs"><span class="lv_ai_refs__label">知识库来源</span>' + lv_links + "</div>";
+  }
+
   function lv_message_html(lv_msg) {
     const lv_is_user = lv_msg.role === "user";
     const lv_class =
       "lv_ai_msg " +
       (lv_is_user ? "lv_ai_msg--user" : "lv_ai_msg--bot") +
-      (lv_msg.error ? " lv_ai_msg--error" : "");
+      (lv_msg.error ? " lv_ai_msg--error" : "") +
+      (lv_msg.streaming ? " lv_ai_msg--streaming" : "");
     return (
       '<div class="' + lv_class + '">' +
       lv_avatar_html(lv_msg.role) +
-      '<div class="lv_ai_bubble">' + lv_escape(lv_msg.content) + "</div>" +
+      '<div class="lv_ai_body">' +
+        '<div class="lv_ai_bubble">' + lv_escape(lv_msg.content) + "</div>" +
+        lv_refs_html(lv_msg) +
+      "</div>" +
       "</div>"
     );
   }
@@ -151,7 +185,7 @@
     return (
       '<div class="lv_ai_msg lv_ai_msg--bot lv_ai_msg--typing" aria-label="AI 正在思考">' +
       lv_avatar_html("assistant") +
-      '<div class="lv_ai_bubble lv_ai_bubble--typing"><span></span><span></span><span></span></div>' +
+      '<div class="lv_ai_body"><div class="lv_ai_bubble lv_ai_bubble--typing"><span></span><span></span><span></span></div></div>' +
       "</div>"
     );
   }
@@ -163,8 +197,12 @@
   }
 
   function lv_render() {
+    const lv_has_streaming = lv_state.messages.some(function (lv_msg) {
+      return lv_msg.streaming;
+    });
     lv_el.messages.innerHTML =
-      lv_state.messages.map(lv_message_html).join("") + (lv_state.sending ? lv_typing_html() : "");
+      lv_state.messages.map(lv_message_html).join("") +
+      (lv_state.sending && !lv_has_streaming ? lv_typing_html() : "");
     lv_scroll_bottom();
   }
 
@@ -225,9 +263,6 @@
     lv_state.messages.push({ role: "user", content: lv_content });
     lv_el.input.value = "";
     lv_update_count();
-    lv_set_sending(true);
-    lv_render();
-    lv_save_session();
 
     const lv_payload = {
       messages: lv_state.messages
@@ -243,23 +278,47 @@
       lv_payload.heritage_id = Number(lv_state.heritage_id);
     }
 
-    try {
-      const lv_res = await lv_window.lv_api.post("/api/lv_ai/chat", lv_payload);
-      console.log("[lv_ai] 对话响应：", lv_res);
-      if (lv_res && lv_res.code === 0 && lv_res.data && lv_res.data.reply) {
-        lv_state.messages.push({ role: "assistant", content: String(lv_res.data.reply) });
-      } else {
-        console.error("[lv_ai] 对话失败：", lv_res);
-        lv_state.messages.push({
-          role: "assistant",
-          content: (lv_res && lv_res.msg) || lv_default_error,
-          error: true
-        });
+    /* 先插入一条空的 AI 消息，边接收边填充，首字出现即可读 */
+    const lv_reply_msg = { role: "assistant", content: "", streaming: true };
+    lv_state.messages.push(lv_reply_msg);
+    lv_set_sending(true);
+    lv_render();
+    lv_save_session();
+
+    let lv_raf_pending = false;
+    function lv_apply_delta(lv_all) {
+      lv_reply_msg.content = lv_all;
+      if (lv_raf_pending) {
+        return;
       }
+      lv_raf_pending = true;
+      lv_window.requestAnimationFrame(function () {
+        lv_raf_pending = false;
+        lv_render();
+      });
+    }
+
+    try {
+      const lv_reply = await lv_window.lv_api.stream(
+        "/api/lv_ai/chat/stream",
+        lv_payload,
+        lv_apply_delta,
+        function (lv_refs) {
+          lv_reply_msg.refs = lv_refs;
+          lv_render();
+        }
+      );
+      lv_reply_msg.content = lv_reply;
     } catch (lv_err) {
       console.error("[lv_ai] 对话请求异常：", lv_err);
-      lv_state.messages.push({ role: "assistant", content: lv_default_error, error: true });
+      if (lv_reply_msg.content && lv_reply_msg.content.trim()) {
+        lv_toast("回答中断，可重新发送该问题", "error");
+      } else {
+        lv_reply_msg.content = (lv_err && lv_err.message) || lv_default_error;
+        lv_reply_msg.error = true;
+      }
     } finally {
+      delete lv_reply_msg.streaming;
       lv_set_sending(false);
       lv_render();
       lv_save_session();
